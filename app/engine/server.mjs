@@ -408,7 +408,7 @@ function runJob(job) {
     args.push(CFG.codex.imageFlag, quote(local && !r.startsWith('..') ? path.join(cwd, r) : abs)) })
   const stdin = CFG.codex.promptFromStdin !== false
   args.push(stdin ? '-' : quote(job.prompt))
-  job.status = 'running'; job.startedAt = now(); job.command = `${CFG.codex.bin} ${args.join(' ')}`; saveJobs()
+  delete job.waitNote; job.status = 'running'; job.startedAt = now(); job.command = `${CFG.codex.bin} ${args.join(' ')}`; saveJobs()
   const jd = path.join(DIR.state, 'jobs', job.id); ensure(jd); fs.writeFileSync(path.join(jd, 'prompt.md'), job.prompt)
   let p
   try { p = spawn(CFG.codex.bin, args, { cwd, shell: true, env: process.env }) } catch (e) { return finish(job, 'failed', String(e.message)) }
@@ -446,7 +446,7 @@ function finish(job, status, extra = '') {
   if (status === 'cancelled') { try { fs.writeFileSync(path.join(DIR.state, 'jobs', job.id, 'log.txt'), job.log) } catch { /* */ } saveJobs(); pump(); return }
   if (status === 'failed' && LIMIT.test(job.log.slice(-3000))) { // not the job's fault: put it back and pause the queue
     pausedUntil = Math.max(pausedUntil, limitTime(job.log.slice(-3000))); pauseReason = 'Codex usage limit'
-    job.status = 'queued'; job.log += `\n[engine] Codex usage limit: queue paused until ${new Date(pausedUntil).toLocaleString('en-IN')}; this job will run again then.`
+    job.status = 'queued'; job.waitNote = `Codex usage limit: Codex said try again at ${new Date(pausedUntil).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}`; job.log += `\n[engine] Codex usage limit: queue paused until ${new Date(pausedUntil).toLocaleString('en-IN')}; this job will run again then.`
     try { fs.writeFileSync(path.join(DIR.state, 'jobs', job.id, 'log.txt'), job.log) } catch { /* */ }
     saveJobs(); clearTimeout(finish.t); finish.t = setTimeout(() => { pausedUntil = 0; pauseReason = ''; pump() }, Math.max(1000, pausedUntil - Date.now())); return
   }
@@ -660,7 +660,9 @@ app.get('/api/queue', h(() => ({ held, pausedUntil: pausedUntil > Date.now() ? n
   running: jobs.filter((j) => j.status === 'running').length, queued: jobs.filter((j) => j.status === 'queued').length })))
 // run one waiting job now, whatever the queue is doing (paused, usage-limit wait, or both slots busy)
 app.post('/api/jobs/:id/run', h((req) => { const j = jobs.find((x) => x.id === req.params.id); if (!j) throw new Error('Job not found')
-  if (j.status !== 'queued') throw new Error('Only a waiting job can be started'); runJob(j); return { ok: true, id: j.id, status: j.status } }))
+  if (j.status !== 'queued') throw new Error('Only a waiting job can be started')
+  if (pausedUntil > Date.now() && !req.body?.force) { const e = new Error(`Codex has hit its usage limit and said to try again at ${new Date(pausedUntil).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}. Running now will most likely be refused and the job comes back to the queue.`); e.status = 409; e.code = 'limit'; throw e }
+  runJob(j); return { ok: true, id: j.id, status: j.status } }))
 app.post('/api/jobs/:id/cancel', h((req) => { const j = jobs.find((x) => x.id === req.params.id); if (!j) throw new Error('Job not found')
   if (j.status === 'queued') { j.status = 'cancelled'; j.finishedAt = now(); saveJobs() } else killJob(j); return { ok: true } }))
 // clear the Codex queue: every waiting job is cancelled; with {running:true} the running ones are stopped too
