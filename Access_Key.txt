@@ -1,2 +1,0 @@
-[engine]   Team address: http://10.20.136.48:4317
-[engine]   Access key:   8ab9-6ooo-8lyi-gr7c
