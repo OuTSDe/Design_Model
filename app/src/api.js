@@ -12,6 +12,8 @@ export function connect(engine, key) { try { localStorage.setItem('de.engine', (
 const withKey = (u) => (KEY ? u + (u.includes('?') ? '&' : '?') + 'k=' + encodeURIComponent(KEY) : u)
 // engine answers contain '/files/…' links; point them at the engine and add the key
 export const fix = (v) => typeof v === 'string' ? (v.startsWith('/files/') || v.startsWith('/thumb/') ? withKey(ENGINE + v) : v) : Array.isArray(v) ? v.map(fix) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, fix(x)])) : v
+// 30 Nov: grids show a small 400 px preview (made once by the engine) instead of the full photo or render; click opens the full one
+export const small = (u) => (typeof u === 'string' && /\/files\/[^?]+\.(png|jpe?g|webp)(\?|$)/i.test(u) ? u.replace('/files/', '/thumb/') : u)
 export const engineUrl = (u) => (u.startsWith('/') ? ENGINE + u : u)
 export const headers = (h = {}) => (KEY ? { ...h, 'x-engine-key': KEY } : h)
 export class NeedKey extends Error {}

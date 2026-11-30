@@ -5,7 +5,7 @@ import React, { useEffect, useState } from 'react'
 import { STYLE_NAMES } from './Library.jsx'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { Page, Card, Button, Badge, Field, Input, Textarea, Select, useLoad, useNotify, dt } from '../components/ui.jsx'
-import { api } from '../api.js'
+import { api, small } from '../api.js'
 import { JobRow, inr } from './Project.jsx'
 
 export function FieldInput({ f, value, onChange }) {
@@ -113,7 +113,7 @@ function SlotImage({ url, label, busy, onFiles, onOpen, onRemove }) {
   const [over, setOver] = useState(false)
   return <div className={'slot-img' + (over ? ' over' : '') + (url ? '' : ' empty')} onDragOver={(e) => { e.preventDefault(); setOver(true) }} onDragLeave={() => setOver(false)}
     onDrop={(e) => { e.preventDefault(); setOver(false); const f = [...e.dataTransfer.files].filter((x) => x.type.startsWith('image/')); const u = e.dataTransfer.getData('text/uri-list'); onFiles(f.slice(0, 1), !f.length && u ? [u] : []) }}>
-    {url ? <><img src={url} alt="" onClick={() => onOpen(url)} /><button className="thumb-x" title="Remove" onClick={onRemove}>×</button></>
+    {url ? <><img src={small(url)} loading="lazy" decoding="async" alt="" onClick={() => onOpen(url)} /><button className="thumb-x" title="Remove" onClick={onRemove}>×</button></>
       : <label className="slot-add">{busy ? 'Uploading…' : `+ ${label}`}<input type="file" accept="image/*" hidden onChange={(e) => { onFiles([...e.target.files].slice(0, 1)); e.target.value = '' }} /></label>}
     <span className="slot-tag">{label}</span>
   </div>

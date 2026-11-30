@@ -44,7 +44,7 @@ export default function Vendors() {
       <span className="small muted">{vs.length} vendor{vs.length === 1 ? '' : 's'}</span></div></Card>
     {!vs.length && <div className="empty"><h3>No vendors yet</h3>Add one with "+ Vendor", or run "Find vendor products" on a room.</div>}
     <div className="vendor-grid">{vs.map((v) => <div key={v.id} className="vendor-card" onClick={() => nav('/vendors/' + v.id)}>
-      <div className="vendor-thumbs">{v.thumbs?.length ? v.thumbs.map((t) => <img key={t} src={t} alt="" />) : <div className="lib-ph">No assets yet</div>}</div>
+      <div className="vendor-thumbs">{v.thumbs?.length ? v.thumbs.map((t) => <img key={t} src={t} alt="" loading="lazy" decoding="async" />) : <div className="lib-ph">No assets yet</div>}</div>
       <div className="lib-body"><div className="row between"><b>{v.name}</b>{v.price_band && <Badge>{v.price_band}</Badge>}</div>
         <div className="small muted">{[v.area, v.city].filter(Boolean).join(', ') || 'Location not set'}</div>
         <div className="small">{(v.categories?.length ? v.categories : v.groups || []).join(' · ')}</div>

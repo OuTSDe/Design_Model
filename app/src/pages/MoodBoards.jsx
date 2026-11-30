@@ -6,7 +6,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Page, Card, Button, Seg, Input, Textarea, Select, Badge, useLoad, useNotify, cx, dt } from '../components/ui.jsx'
-import { api } from '../api.js'
+import { api, small } from '../api.js'
 
 const W = 1600, H = 1000
 const money = (n) => (n == null || n === '' ? '' : '₹' + Number(n).toLocaleString('en-IN'))
@@ -85,7 +85,7 @@ export function MoodBoard() {
             <div className="mb-pick">{(Pr.data || []).map((a) => <button key={a.id} className="mb-prod" title={`${a.name} · ${a.vendor}`} onClick={() => add({ type: 'product', assetId: a.id, src: a.thumb, label: a.name, vendor: a.vendor, price_inr: a.price_inr, transport_inr: a.transport_inr, w: 210, h: 280 })}>
               {a.thumb ? <img src={a.thumb} alt="" loading="lazy" /> : <span className="small muted">No photo</span>}<span className="small">{a.name}</span><span className="small muted">{a.vendor} · {money(a.price_inr)}{all ? ` · fit ${a.fit}` : ''}</span></button>)}
               {Pr.data && !Pr.data.length && <p className="small muted">{all ? 'No products in the library yet.' : `No product is tagged for ${D.style.name} in this room yet. The vendor products are tagged by Codex after they are collected (Vendors page).`}</p>}</div></>}
-          {tab === 'photos' && <div className="mb-pick">{(Ph.data || []).map((p) => <button key={p.img} className="mb-prod" onClick={() => add({ type: 'image', src: p.url, file: p.file, role: 'reference', w: 420, h: 480 })}><img src={p.url} alt="" loading="lazy" /><span className="small muted">{p.img} · {p.space}</span></button>)}
+          {tab === 'photos' && <div className="mb-pick">{(Ph.data || []).map((p) => <button key={p.img} className="mb-prod" onClick={() => add({ type: 'image', src: p.url, file: p.file, role: 'reference', w: 420, h: 480 })}><img src={small(p.url)} alt="" loading="lazy" decoding="async" /><span className="small muted">{p.img} · {p.space}</span></button>)}
             {Ph.data && !Ph.data.length && <p className="small muted">No team photo has this style first yet.</p>}</div>}
         </Card>
       </div>
@@ -121,7 +121,7 @@ function Rounds({ D, base, busy, run, frame, setFrame }) {
   return <Card title={`Renders${D.frame ? ` of frame ${D.frame.index}` : ''} · ${(D.rounds || []).length} round${(D.rounds || []).length === 1 ? '' : 's'}`} actions={<>
     {!D.frame && <Select value={frame} onChange={(e) => setFrame(e.target.value)} options={D.room.frames.map((f) => ({ value: f.id, label: `${f.name}${f.base ? '' : ' (no base render yet)'}` }))} />}
     <Button variant="primary" size="sm" disabled={busy} onClick={() => run(() => api.post(`${base}/render`, { frame: D.frame?.id || frame }), () => 'Codex is rendering this frame from the board. The render appears here when it is done.')}>{busy ? 'Rendering…' : (D.rounds || []).length ? 'Render again' : 'Render'}</Button></>}>
-    {D.frame && <div className="row" style={{ gap: 12, alignItems: 'flex-start', marginBottom: 10 }}>{D.frame.base ? <img src={D.frame.base} alt="" style={{ width: 220, borderRadius: 6 }} /> : null}
+    {D.frame && <div className="row" style={{ gap: 12, alignItems: 'flex-start', marginBottom: 10 }}>{D.frame.base ? <img src={small(D.frame.base)} loading="lazy" decoding="async" alt="" style={{ width: 220, borderRadius: 6 }} /> : null}
       <p className="small muted" style={{ margin: 0 }}>{D.frame.base ? `The base render of frame ${D.frame.index} (${D.frame.name}): the render keeps its walls, openings and camera.` : `Frame ${D.frame.index} (${D.frame.name}) has no base render yet: add one in the typology's Template, or Codex composes the view itself.`}</p></div>}
     {busy && <p className="small muted" style={{ marginTop: 0 }}>Codex is rendering (a few minutes). This page refreshes itself.</p>}
     {!rounds.length && !busy && <p className="small muted" style={{ margin: 0 }}>No render yet. Make the board as you want the room, then Render. Codex keeps the architecture of the typology's base render for the chosen view, uses the products on the board and follows the reference photo.</p>}

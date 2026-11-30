@@ -11,9 +11,13 @@ import { TAXONOMY, COMMON_FIELDS, flattenTaxonomy } from './taxonomy.mjs'
 export function createAssets(ctx) {
   const { ROOT, DIR, ensure, readJson, writeJson, safe, slug, now, rel, fileUrl, IMG } = ctx, thumbUrl = ctx.thumbUrl || fileUrl
   const TAXF = path.join(DIR.library, 'taxonomy.json')
-  const tax = () => readJson(TAXF) || TAXONOMY
-  const nodes = () => flattenTaxonomy(tax())
-  const node = (id) => nodes().find((n) => n.id === id)
+  // 30 Nov: the taxonomy was read and flattened again for every product shown (1,700 times per library list).
+  // It is now kept for 10 s, and dropped at once when it is saved.
+  let TM = null
+  const memo = () => { if (!TM || Date.now() - TM.at > 10000) { const tree = readJson(TAXF) || TAXONOMY; const list = flattenTaxonomy(tree); TM = { at: Date.now(), tree, list, map: new Map(list.map((n) => [n.id, n])) } } return TM }
+  const tax = () => memo().tree
+  const nodes = () => memo().list
+  const node = (id) => memo().map.get(id)
   const folderOf = (n) => path.join(DIR.library, ...n.names.map((x) => safe(x).replace(/\//g, '-')))
 
   function seed() {
@@ -168,7 +172,7 @@ export function createAssets(ctx) {
   /* ── HTTP ── */
   function routes(app, h, upload, fetchImage, queue) {
     app.get('/api/taxonomy', h(() => ({ tree: tax(), nodes: nodes(), common: COMMON_FIELDS })))
-    app.put('/api/taxonomy', h((req) => { const t = req.body; if (!Array.isArray(t?.groups) || !t.groups.length) throw new Error('taxonomy needs groups'); flattenTaxonomy(t); writeJson(TAXF, t); seed(); return { ok: true } }))
+    app.put('/api/taxonomy', h((req) => { const t = req.body; if (!Array.isArray(t?.groups) || !t.groups.length) throw new Error('taxonomy needs groups'); flattenTaxonomy(t); writeJson(TAXF, t); TM = null; seed(); return { ok: true } }))
     app.get('/api/assets', h((req) => {
       const { cat, vendor, style, q } = req.query; const min = Number(req.query.min || 0.6); const vm = vendorsMap()
       let list = scan()

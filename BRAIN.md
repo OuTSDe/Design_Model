@@ -140,3 +140,24 @@ Updated 12 Nov 2026.
 - **Pause all** (`POST /api/queue/pause`): nothing starts by itself; running jobs are stopped and put back in the queue (they restart from the beginning when run; files already written are kept). The pause is kept across restarts in `.engine/queue.json`. **Resume queue** (`POST /api/queue/resume`) clears it and the usage-limit wait. `GET /api/queue` gives the state; `/api/summary` has `held` and the Overview shows a note.
 - Why jobs sat in the queue: `maxParallelJobs` is 2, and vendor-tag/-scrape jobs can run for 90–180 min, holding both slots; a Codex usage limit also pauses the queue (an hour if Codex gives no time), and that was not shown on the Jobs page.
 - 30 Nov (later): "Run starts, then the job comes back to waiting" was the Codex usage limit, not a fault in the link to Codex: Codex refused at once ("try again at 5:41 PM") and the engine put the job back. A job put back for the limit now carries `waitNote` (shown in orange on the job), and Run during a usage-limit wait asks first ("Run it anyway?", `{ force: true }`).
+- 30 Nov (evening): waiting jobs start by themselves whenever a slot is free (unless the team paused the queue). Three fixes: (1) during a Codex usage-limit wait the engine tries one job every 15 min (`LIMIT_RECHECK`; env `LIMIT_RECHECK_MS` for tests) and any job that gets an answer from Codex ends the wait, because Codex often frees up before the time it gives (on 30 Nov it said 5:41 PM but accepted jobs at 3:52 PM); (2) a 30 s safety-net timer calls `pump()`; (3) `.engine/jobs.json` keeps only the last 6,000 characters of each log (whole log in `.engine/jobs/<id>/log.txt`), so saving it no longer stalls the engine for 20–30 s after every job (it had grown to 5.7 MB).
+
+## 30 Nov — speed: why pages were slow, and what changed
+Measured on a copy the size of the real one (1,700 products, 6 vendors, 225 reference photos, 182 renders), counting Google Drive file operations per request (each one is slow on the Drive):
+| Request | Before | After |
+|---|---|---|
+| Typology page `/api/typologies/4bhk` | 4,439 Drive ops, 14.2 s | 0, 0.03 s |
+| Vendors list | 1,716 ops, 6.0 s | 0, 0.006 s |
+| Library list `/api/assets` (polled every 15 s) | 1,708 ops, 6.0 s | 0, 0.04 s |
+| Survey / survey takers | 647 / 320 ops, 2.1 / 1.0 s | 0, under 0.01 s |
+| References, Mood boards, Typologies, Vocabulary | 130–360 ops, 0.4–1.2 s each | 0, under 0.04 s |
+| All 33 page requests | 13,195 ops, 44 s | 10 ops, 0.3 s |
+Causes and fixes:
+- **No memory of the Drive.** New `engine/drivecache.mjs` (installed at the top of server.mjs): remembers folder listings (and answers "does this file exist?" from them), small text files (.json .md .txt .csv) and file dates, for files inside Design_Model only. Any write, copy, rename, delete or new folder by the engine forgets the affected entries at once; entries older than 60 s (`DRIVE_CACHE_MS`) are answered at once and re-read in the background, so files added on the Drive by hand show within about a minute. A finished Codex job forgets its folder. Engine page: "Google Drive memory" card with **Re-read the Drive now** (`POST /api/drive-cache/clear`, also resets the asset index); `GET /api/drive-cache` gives counts. Tests: `/tmp`-style unit checks in the session; the smoke test calls the clear endpoint after writing files straight into the folder (they stand for files added by hand).
+- **Taxonomy read per product.** `assets.mjs` read and flattened `Library/taxonomy.json` for every product shown (1,700× per list). Now kept 10 s with a lookup map; dropped when the taxonomy is saved.
+- **`ensure()` created folders that already existed** (a Drive operation each time): now checks first.
+- **Sidebar Codex check** started `codex --version` every 15 s on every page: now at most every 2 min (20 s after a failure).
+- **One-product Codex jobs re-read the whole library**: asset-tag / asset-standardise now refresh only that product's folder.
+- **Big answers uncompressed**: JSON over 16 KB is sent gzip-compressed (library list 1.28 MB → about 66 KB on the test copy).
+- **Full-size images in grids**: typology frames, style covers, project strips, vocabulary photos, room thumbnails, library grid, mood board photo picker and the frame's base render now show the 400 px preview (`small()` in `src/api.js` turns `/files/…` into `/thumb/…`), lazy-loaded; the full image opens on click. A 4 BHK style page was about 18 MB of renders.
+- **Browser caching**: `/files/…?v=<date>` and `/thumb/…?v=` links are kept by the browser (the link changes when the file does); other thumbnails for an hour (was a week, which could show an old preview).

@@ -12,7 +12,10 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'design-model-'))
 const B = 'http://127.0.0.1:4317'
 let failed = 0
 const ok = (cond, msg) => { console.log(`${cond ? 'ok  ' : 'FAIL'} ${msg}`); if (!cond) failed++ }
-const j = async (url, opt = {}) => { const r = await fetch(B + url, { ...opt, headers: { 'content-type': 'application/json', ...(opt.headers || {}) } }); return { status: r.status, body: await r.json().catch(() => ({})) } }
+// files this test writes straight into the folder are like files added on the Drive by hand: the engine is told to re-read the Drive
+let dirty = false
+for (const k of ['writeFileSync', 'mkdirSync', 'copyFileSync', 'rmSync', 'renameSync', 'unlinkSync']) { const o = fs[k]; fs[k] = (...a) => { dirty = true; return o.apply(fs, a) } }
+const j = async (url, opt = {}) => { if (dirty) { dirty = false; await fetch(B + '/api/drive-cache/clear', { method: 'POST' }) } const r = await fetch(B + url, { ...opt, headers: { 'content-type': 'application/json', ...(opt.headers || {}) } }); return { status: r.status, body: await r.json().catch(() => ({})) } }
 
 const engine = spawn(process.execPath, [path.join(here, 'server.mjs')], { env: { ...process.env, DESIGN_MODEL: tmp, SMOKE: '1' }, stdio: ['ignore', 'pipe', 'pipe'] })
 let out = ''; engine.stdout.on('data', (d) => (out += d)); engine.stderr.on('data', (d) => (out += d))

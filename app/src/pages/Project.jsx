@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { Page, Card, Button, Badge, Seg, Field, Input, Textarea, Select, KV, Stat, useLoad, useNotify, dt } from '../components/ui.jsx'
-import { api, roomUrl } from '../api.js'
+import { api, roomUrl, small } from '../api.js'
 import ImageDrop from '../components/ImageDrop.jsx'
 import { EMBED, toCrm } from '../embed.js'
 
@@ -70,7 +70,7 @@ function Rooms({ p, vocab, jobs, reload, reloadJobs, save }) {
       {groups.map((g) => <div key={g}><div className="label" style={{ margin: '6px 0' }}>{g}</div>
         {p.rooms.filter((x) => (x.group || 'Rooms') === g).map((x) => { const thumb = x.renders.at(-1) || x.principal[0]
           return <button key={x.id} className={'room-btn' + (x.id === r?.id ? ' on' : '')} onClick={() => setSel(x.id)}>
-            {thumb ? <img src={thumb.url} alt="" /> : <span className="room-ph">{x.name[0]}</span>}
+            {thumb ? <img src={small(thumb.url)} loading="lazy" decoding="async" alt="" /> : <span className="room-ph">{x.name[0]}</span>}
             <span><b>{x.name}</b><small>{x.principal.length} refs · {x.frames?.length ? `${x.blank.length}/${x.frames.length} frames` : x.blank.length ? 'blank ✓' : 'no blank'} · {x.renders.length} renders</small></span></button> })}</div>)}
     </Card>
     {r && <RoomPanel key={r.id} p={p} r={r} vocab={vocab} jobs={jobs.filter((j) => j.roomId === r.id)} reload={reload} reloadJobs={reloadJobs} save={save} />}
@@ -125,7 +125,7 @@ function RoomPanel({ p, r, vocab, jobs, reload, reloadJobs, save }) {
     {r.references.length > 0 && <Card title={`References found · ${r.references.length}`} actions={<span className="small muted">Saved in expanded/ and in the Asset library</span>}>
       {groups.map((g) => <div key={g} style={{ marginBottom: 14 }}><div className="label">{g}</div>
         <div className="thumbs">{r.references.filter((x) => x.element === g).map((x) => <div key={x.file} className="thumb" title={x.title}>
-          <img src={x.url} alt="" onClick={() => setFull(x.url)} /><div className="thumb-cap">{topStyles(x.styles)}</div></div>)}</div></div>)}
+          <img src={small(x.url)} loading="lazy" decoding="async" alt="" onClick={() => setFull(x.url)} /><div className="thumb-cap">{topStyles(x.styles)}</div></div>)}</div></div>)}
     </Card>}
 
     {r.products.length > 0 && <Card title={`Vendor products · ${r.products.length}`} pad={false}><Products list={r.products} onOpen={setFull} /></Card>}
@@ -154,7 +154,7 @@ export const inr = (n) => (n ? '₹' + Number(n).toLocaleString('en-IN') : 'On r
 export function Products({ list, onOpen, showRoom }) {
   return <div style={{ overflowX: "auto" }}><table className="table dense"><thead><tr><th></th><th>Product</th><th>Element</th><th>Vendor</th><th>Price</th><th>Size (mm)</th><th>Material · finish</th><th>Lead time</th><th>Images</th></tr></thead>
     <tbody>{list.map((x) => <tr key={(x.dir || '') + x.id}>
-      <td style={{ width: 64 }}>{x.imageUrls?.[0] ? <img src={x.imageUrls[0].url} alt="" className="prod-img" onClick={() => onOpen?.(x.imageUrls[0].url)} /> : null}</td>
+      <td style={{ width: 64 }}>{x.imageUrls?.[0] ? <img src={small(x.imageUrls[0].url)} loading="lazy" decoding="async" alt="" className="prod-img" onClick={() => onOpen?.(x.imageUrls[0].url)} /> : null}</td>
       <td><b>{x.url ? <a href={x.url} target="_blank" rel="noreferrer">{x.name}</a> : x.name}</b><div className="small muted">{topStyles(x.styles)}</div></td>
       <td className="small">{x.element}{showRoom && x.room ? <div className="muted">{x.room}</div> : null}</td><td className="small">{x.vendor}</td>
       <td className="small"><b>{inr(x.price_inr)}</b><div className="muted">{x.price_note}</div></td><td className="small">{x.dimensions_mm}</td>
@@ -163,7 +163,7 @@ export function Products({ list, onOpen, showRoom }) {
 }
 
 const Thumbs = ({ list, onOpen, onRemove, big }) => list.length ? <div className={'thumbs' + (big ? ' big' : '')}>{list.map((f) => <div key={f.name} className="thumb">
-  <img src={f.url} alt="" onClick={() => onOpen(f.url)} /><button className="thumb-x" title="Remove" onClick={() => onRemove(f)}>×</button></div>)}</div> : null
+  <img src={small(f.url)} loading="lazy" decoding="async" alt="" onClick={() => onOpen(f.url)} /><button className="thumb-x" title="Remove" onClick={() => onRemove(f)}>×</button></div>)}</div> : null
 
 function Needs({ n }) {
   return <div><div className="row between"><div className="label">{n.style ? 'Palette' : ''}</div>

@@ -3,7 +3,7 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { Page, Card, Seg, Select, Input, Badge, Button, useLoad, useNotify } from '../components/ui.jsx'
-import { api } from '../api.js'
+import { api, small } from '../api.js'
 import { topStyles, inr } from './Project.jsx'
 
 export const priceLine = (a) => (a.price_inr ? `${inr(a.price_inr)}${a.price_unit ? ' / ' + a.price_unit : ''}` : 'Price on request')
@@ -86,7 +86,7 @@ function Refs() {
       <div style={{ flex: 1, minWidth: 180 }}><Input placeholder="Search element, material…" value={q} onChange={(e) => setQ(e.target.value)} /></div>
       <span className="small muted">{list.length} of {items.length} references found by Codex for rooms</span></div></Card>
     <div className="lib-grid">{list.map((x) => <div key={x.id} className="lib-card">
-      {x.url ? <img src={x.url} alt="" onClick={() => setFull(x.url)} /> : <div className="lib-ph">–</div>}
+      {x.url ? <img src={small(x.url)} loading="lazy" decoding="async" alt="" onClick={() => setFull(x.url)} /> : <div className="lib-ph">–</div>}
       <div className="lib-body"><b>{x.element}</b><div className="small muted">{x.title}</div>
         <div className="row gap-s" style={{ margin: '6px 0' }}>{(x.colours || []).slice(0, 6).map((c) => <span key={c} className="swatch" style={{ background: c }} title={c} />)}</div>
         <div className="small" style={{ textTransform: 'capitalize' }}>{topStyles(x.styles)}</div>

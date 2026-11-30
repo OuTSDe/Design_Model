@@ -6,11 +6,11 @@
 import React, { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { Page, Card, Button, Badge, Input, Textarea, Select, Field, useLoad, useNotify, cx } from '../components/ui.jsx'
-import { api, engineUrl } from '../api.js'
+import { api, engineUrl, small } from '../api.js'
 
 const GROUPS = ['Primary', 'Secondary', 'Transitional']
 const sft = (n) => (n ? Number(n).toLocaleString('en-IN') + ' sft' : '')
-const Plan = ({ url }) => { const [ok, setOk] = useState(true); return url && ok ? <img className="ty-plan" src={engineUrl(url)} alt="" onError={() => setOk(false)} /> : <div className="ty-plan ty-plan-none">Plan</div> }
+const Plan = ({ url }) => { const [ok, setOk] = useState(true); return url && ok ? <img className="ty-plan" src={engineUrl(url)} loading="lazy" decoding="async" alt="" onError={() => setOk(false)} /> : <div className="ty-plan ty-plan-none">Plan</div> }
 
 export default function Typologies() {
   const L = useLoad('/api/typologies'), nav = useNavigate(), notify = useNotify(), [name, setName] = useState('')
@@ -20,7 +20,7 @@ export default function Typologies() {
       <Plan url={t.planUrl} />
       <div className="row between"><h3>{t.name}</h3><Badge tone={t.styleCount ? 'good' : ''}>{t.styleCount} {t.styleCount === 1 ? 'style' : 'styles'} with renders</Badge></div>
       <p className="small muted">{[sft(t.saleable), t.baths && t.baths + ' baths', t.rooms.length + ' rooms', t.frameCount + ' frames'].filter(Boolean).join(' · ')}</p>
-      <div className="ty-strip">{t.rooms.flatMap((r) => r.frames.filter((f) => f.image).map((f) => <img key={r.id + f.id} src={f.image} alt="" title={`${r.name} · ${f.name}`} />)).slice(0, 6)}</div>
+      <div className="ty-strip">{t.rooms.flatMap((r) => r.frames.filter((f) => f.image).map((f) => <img key={r.id + f.id} src={small(f.image)} loading="lazy" decoding="async" alt="" title={`${r.name} · ${f.name}`} />)).slice(0, 6)}</div>
     </a>)}</div>
     <Card title="New typology"><div className="row" style={{ gap: 8 }}><Input placeholder="Name, for example 3 BHK Garden Residence" value={name} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && name.trim() && add()} style={{ maxWidth: 380 }} />
       <Button onClick={add} disabled={!name.trim()}>Add typology</Button></div><p className="small muted" style={{ marginBottom: 0 }}>It starts with the usual rooms for its number of bedrooms and one frame per room; change them inside.</p></Card>
@@ -34,7 +34,7 @@ export function TypologyStyles() {
   if (L.error) return <Page back="/typology" title="Typology"><div className="note">{L.error}</div></Page>
   if (!t) return <Page title="Loading…" />
   const Card1 = ({ c, to }) => <a className="ty-scard" onClick={() => nav(to)}>
-    {c.cover ? <img src={c.cover} alt="" /> : <div className="ty-scover">{c.blend ? '+ ' + c.secondary : c.name}</div>}
+    {c.cover ? <img src={small(c.cover)} loading="lazy" decoding="async" alt="" /> : <div className="ty-scover">{c.blend ? '+ ' + c.secondary : c.name}</div>}
     <div className="ty-sbody"><b>{c.blend ? `+ ${c.secondary}` : `${c.name}`}</b><span className="small muted">{c.template ? 'Base renders of every space' : c.blend ? `${c.name}` : 'On its own'}</span>
       <div className="ty-bar"><span style={{ width: (c.frameCount ? (100 * c.ownCount) / c.frameCount : 0) + '%' }} /></div><span className="small muted">{c.ownCount}/{c.frameCount} base renders</span></div></a>
   return <Page back="/typology" title={t.name} subtitle={`${[sft(t.saleable), t.baths && t.baths + ' baths', t.rooms.length + ' rooms', t.frameCount + ' frames'].filter(Boolean).join(' · ')}. Every style has its own base renders for the same rooms and frames. The styles and combinations come from the Space vocabulary.`}
@@ -84,10 +84,10 @@ export function Typology() {
         {/* 26 Nov (Sanath): on a style page a frame opens its mood board (this typology, style, room and frame); the
             template page keeps choosing the base render here */}
         {sid ? <div className="ty-shot ty-open" title="Open the mood board of this frame" onClick={() => { if (dirty) { notify('Save the typology first', 'bad'); return } nav(`/moodboards/${t.id}/${sid}/${r.id}~${f.id}`) }}>
-            {f.image ? <img src={f.image} alt="" style={f.fallback ? { opacity: .45 } : null} /> : <span>No base render yet</span>}
+            {f.image ? <img src={small(f.image)} loading="lazy" decoding="async" alt="" style={f.fallback ? { opacity: .45 } : null} /> : <span>No base render yet</span>}
             <span className="sv-no">Frame {fi + 1}</span>{f.fallback && <span className="ty-fb">{f.fallbackFrom === 'primary' ? 'From the primary style' : 'From the template'}</span>}
             <span className="ty-mb">Open the mood board →</span></div>
-          : <label className="ty-shot">{f.image ? <img src={f.image} alt="" style={f.fallback ? { opacity: .45 } : null} /> : <span>{busy === r.id + f.id ? 'Adding…' : 'Drop or choose the base render'}</span>}
+          : <label className="ty-shot">{f.image ? <img src={small(f.image)} loading="lazy" decoding="async" alt="" style={f.fallback ? { opacity: .45 } : null} /> : <span>{busy === r.id + f.id ? 'Adding…' : 'Drop or choose the base render'}</span>}
           <input type="file" accept="image/*" hidden onChange={(e) => { up(r, f, [...e.target.files].slice(0, 1)); e.target.value = '' }} />
           <span className="sv-no">Frame {fi + 1}</span></label>}
         <Input value={f.name} placeholder="What the camera sees" onChange={(e) => edit((x) => { x.rooms[ri].frames[fi].name = e.target.value })} />

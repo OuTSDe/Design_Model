@@ -3,7 +3,7 @@
 // second one (a blend, folder styles/<primary>--<secondary>), with its own brief, style.md and references.
 import React, { useEffect, useState } from 'react'
 import { Page, Card, Button, Badge, Field, Textarea, useLoad, useNotify } from '../components/ui.jsx'
-import { api } from '../api.js'
+import { api, small } from '../api.js'
 import ImageDrop from '../components/ImageDrop.jsx'
 
 export default function Vocabulary() {
@@ -44,7 +44,7 @@ export default function Vocabulary() {
     <div className="split-r split">
       <Card title="Styles" actions={<><Button size="sm" variant="ghost" onClick={() => setOpen(Object.fromEntries(primaries.map((x) => [x.id, true])))}>Show all</Button><Button size="sm" variant="ghost" onClick={() => setOpen({})}>Hide all</Button></>}>
         {primaries.map((b) => { const kids = blendsOf(b.id), isOpen = !!open[b.id], Row = (x, sub) => <button key={x.id} className={'room-btn' + (x.id === s?.id ? ' on' : '') + (sub ? ' vf-sub' : '')} onClick={() => setSel(x.id)}>
-          {x.renderRef[0] ? <img src={x.renderRef[0].url} alt="" /> : <span className="room-ph">{(sub ? list.find((y) => y.id === x.secondary)?.name : x.name)?.[0]}</span>}
+          {x.renderRef[0] ? <img src={small(x.renderRef[0].url)} loading="lazy" decoding="async" alt="" /> : <span className="room-ph">{(sub ? list.find((y) => y.id === x.secondary)?.name : x.name)?.[0]}</span>}
           <span><b>{sub ? `+ ${list.find((y) => y.id === x.secondary)?.name || x.secondary}` : x.name}</b><small>{busyFor(x.id) ? (busyFor(x.id).status === 'running' ? 'Codex searching Pinterest… · ' : 'queued · ') : ''}{x.renderRef.length} render refs · {x.moodboardRef.length} board refs{/placeholder/i.test(x.brief) ? ' · brief to write' : ''}</small></span></button>
           return <div key={b.id} className={'vf' + (isOpen ? ' open' : '')}>
             <div className="vf-head"><button className="vf-caret" title={isOpen ? 'Show less' : 'Show more'} onClick={() => setOpen((o) => ({ ...o, [b.id]: !o[b.id] }))}>{isOpen ? '▾' : '▸'}</button>{Row(b, false)}{kids.length > 0 && !isOpen && <span className="vf-count" onClick={() => setOpen((o) => ({ ...o, [b.id]: true }))}>{kids.length}</span>}</div>
@@ -71,10 +71,10 @@ export default function Vocabulary() {
         <div className="grid g2" style={{ marginBottom: 0 }}>
           <Card title={`Render reference · ${s.renderRef.length}`} actions={<span className="small muted">Light and frame to follow</span>}>
             <ImageDrop url={`/api/vocabulary/${s.id}/render-ref`} onDone={V.reload} hint="1 to 3 renders whose light and framing this style must follow." />
-            <div className="thumbs">{s.renderRef.map((f) => <div key={f.name} className="thumb"><img src={f.url} alt="" /></div>)}</div></Card>
+            <div className="thumbs">{s.renderRef.map((f) => <div key={f.name} className="thumb"><img src={small(f.url)} loading="lazy" decoding="async" alt="" /></div>)}</div></Card>
           <Card title={`Mood-board reference · ${s.moodboardRef.length}`} actions={<span className="small muted">How a board should look</span>}>
             <ImageDrop url={`/api/vocabulary/${s.id}/moodboard-ref`} onDone={V.reload} hint="Examples of an OuTSDe mood board for this style." />
-            <div className="thumbs">{s.moodboardRef.map((f) => <div key={f.name} className="thumb"><img src={f.url} alt="" /></div>)}</div></Card>
+            <div className="thumbs">{s.moodboardRef.map((f) => <div key={f.name} className="thumb"><img src={small(f.url)} loading="lazy" decoding="async" alt="" /></div>)}</div></Card>
         </div>
       </div>}
     </div>

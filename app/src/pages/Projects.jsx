@@ -4,7 +4,7 @@
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Page, Card, Button, Badge, Select, Input, useLoad, useNotify, d } from '../components/ui.jsx'
-import { api } from '../api.js'
+import { api, small } from '../api.js'
 
 const STYLE_TONE = ['good', '', '']
 export default function Projects() {
@@ -25,7 +25,7 @@ export default function Projects() {
     {groups.map(({ t, list }) => { const ty = t && typs.find((x) => x.id === t.id)
       return <Card key={t?.id || 'none'} title={t ? `${t.name} · ${list.length} ${list.length === 1 ? 'buyer' : 'buyers'}` : `Typology not known · ${list.length}`}
         actions={t && <span className="small muted">{ty.readyCount}/{ty.frameCount} frames have a base render · <a onClick={() => nav('/typology/' + t.id)} style={{ cursor: 'pointer' }}>Open typology</a></span>}>
-        {ty && <div className="ty-strip wide">{ty.frames.map((f, i) => f.image ? <img key={i} src={f.image} alt="" title={`${f.room} · ${f.name}`} /> : <span key={i} className="ty-miss" title={`${f.room} · ${f.name}: no base render yet`}>{f.room}<br />{f.name}</span>)}</div>}
+        {ty && <div className="ty-strip wide">{ty.frames.map((f, i) => f.image ? <img key={i} src={small(f.image)} loading="lazy" decoding="async" alt="" title={`${f.room} · ${f.name}`} /> : <span key={i} className="ty-miss" title={`${f.room} · ${f.name}: no base render yet`}>{f.room}<br />{f.name}</span>)}</div>}
         <div className="tk-list">{list.map((s) => <div key={s.id} className="tk-row">
           <div className="tk-who"><b>{s.buyer || 'Buyer'}</b>
             <div className="small muted">{[s.unitRef, s.unit && s.unit !== s.unitRef && 'unit ' + s.unit, s.floor && 'floor ' + s.floor, s.residence].filter(Boolean).join(' · ') || 'no unit yet'}</div>
@@ -42,7 +42,7 @@ export default function Projects() {
     <h3 style={{ margin: '28px 0 10px' }}>Project folders</h3>
     {!loading && !data?.length && <div className="empty">No projects yet. Start one above, or from the Overview: Ready for design.</div>}
     <div className="mod-cards">{(data || []).map((p) => <a key={p.id} className="mod-card" style={{ '--c': 'var(--m-accord)', cursor: 'pointer' }} onClick={() => nav('/projects/' + encodeURIComponent(p.id))}>
-      {p.cover && <img src={p.cover} alt="" className="proj-cover" />}
+      {p.cover && <img src={small(p.cover)} loading="lazy" decoding="async" alt="" className="proj-cover" />}
       <div className="row between"><h3>{p.name}</h3><Badge>{p.status}</Badge></div>
       <p className="small muted">{p.type} · floor {p.floor} · {[p.stylePriorities || p.persona, p.intensity || p.palette].filter(Boolean).join(' · ') || 'no persona yet'}</p>
       <p className="small">{p.roomCount} rooms · {p.frameCount ?? 0} frames · {p.refCount} references · {p.renderCount} renders</p></a>)}</div>

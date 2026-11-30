@@ -9,6 +9,7 @@ import express from 'express'
 import multer from 'multer'
 import fs from 'node:fs'
 import fsp from 'node:fs/promises'
+import zlib from 'node:zlib'
 import path from 'node:path'
 import { spawn } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
@@ -25,12 +26,15 @@ import { createPinBrowser } from './pinbrowser.mjs'
 import { createMoodboards } from './moodboard.mjs'
 import { createVendorImport } from './vendorimport.mjs'
 import { SURVEY_STYLES } from './survey.mjs'
+import { installDriveCache } from './drivecache.mjs'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const APP = path.resolve(HERE, '..')
 // Design_Model: the folder that holds app/, or DESIGN_MODEL when the launcher runs the app from a local copy
 // (npm cannot install into the Google Drive H: disk, so the code runs from C: and the data stays in Drive).
 const ROOT = process.env.DESIGN_MODEL ? path.resolve(process.env.DESIGN_MODEL) : path.resolve(APP, '..')
+// 30 Nov: remember Drive folder listings and small text files (see drivecache.mjs); forgotten on every write, and after a minute
+const DC = installDriveCache(ROOT, { ttl: Number(process.env.DRIVE_CACHE_MS) || 60000 })
 const CFG = JSON.parse(fs.readFileSync(path.join(HERE, 'config.json'), 'utf8'))
 const EXPORT = path.resolve(ROOT, CFG.accordExport)
 const DIR = { vocab: path.join(ROOT, 'Vocabulary'), styles: path.join(ROOT, 'Vocabulary', 'styles'), projects: path.join(ROOT, 'Projects'),
@@ -38,7 +42,7 @@ const DIR = { vocab: path.join(ROOT, 'Vocabulary'), styles: path.join(ROOT, 'Voc
 const IMG = /\.(png|jpe?g|webp|gif|avif)$/i
 
 /* ── small file helpers ─────────────────────────────────────── */
-const ensure = (p) => fs.mkdirSync(p, { recursive: true })
+const ensure = (p) => { if (!fs.existsSync(p)) fs.mkdirSync(p, { recursive: true }) }
 const readJson = (p, dflt = null) => { try { return JSON.parse(fs.readFileSync(p, 'utf8').replace(/^\uFEFF/, '')) } catch { return dflt } } // Codex on Windows may write a BOM
 const writeJson = (p, v) => { ensure(path.dirname(p)); fs.writeFileSync(p + '.tmp', JSON.stringify(v, null, 2)); fs.renameSync(p + '.tmp', p) }
 const readText = (p, dflt = '') => { try { return fs.readFileSync(p, 'utf8') } catch { return dflt } }
@@ -179,11 +183,19 @@ function limitTime(log) {
     const mins = t.match(/(\d+)\s*(minute|min|hour|hr)/i); if (mins) return now.getTime() + Number(mins[1]) * (/h/i.test(mins[2]) ? 3600e3 : 60e3) + 30e3 }
   return now.getTime() + 60 * 60e3
 }
-const saveJobs = () => writeJson(JOBS, jobs.slice(0, 500))
+// 30 Nov: the job list on the Drive keeps only the end of each log (the whole log is in .engine/jobs/<id>/log.txt), so saving it is quick
+const saveJobs = () => writeJson(JOBS, jobs.slice(0, 500).map((j) => (j.log && j.log.length > 6000 ? { ...j, log: '…\n' + j.log.slice(-6000) } : j)))
 const fill = (tpl, v) => tpl.replace(/\{\{(\w+)\}\}/g, (_, k) => (v[k] ?? '').toString())
 const quote = (s) => (process.platform === 'win32' ? `"${String(s).replace(/"/g, '\\"')}"` : `'${String(s).replace(/'/g, `'\\''`)}'`)
 
+// 30 Nov: the sidebar asks every 15 s; starting the codex program each time took seconds on Windows. Asked at most every 2 min.
+let codexMemo = null
 function codexCheck() {
+  if (codexMemo && Date.now() - codexMemo.at < 120000) return codexMemo.p
+  const p = codexCheckNow(); codexMemo = { at: Date.now(), p }; p.then((r) => { if (!r.ok) codexMemo.at = Date.now() - 100000 }) // a failure is asked again after 20 s
+  return p
+}
+function codexCheckNow() {
   return new Promise((res) => {
     let out = ''; const p = spawn(CFG.codex.bin, ['--version'], { shell: process.platform === 'win32' })
     p.stdout.on('data', (d) => (out += d)); p.stderr.on('data', (d) => (out += d))
@@ -328,7 +340,9 @@ function addToLibrary(items) { const L = lib(); const ids = new Set(L.items.map(
 const listVendors = () => A.listVendors()
 function afterJob(job) {
   // 25 Nov: re-read the whole library only after jobs that write asset files themselves (tagging saves in place)
-  if (/^asset-|vendor-research|find-|research-room/.test(job.type)) A.invalidate()
+  // 30 Nov: a job on one product (tag, standardise) refreshes only that product's folder, not all 1,700 products
+  if (/^asset-/.test(job.type) && job.assetId && A.byId(job.assetId)) A.forgetDir(A.byId(job.assetId)._dir)
+  else if (/^asset-|vendor-research|find-|research-room/.test(job.type)) A.invalidate()
   if (job.type === 'render-board') { boards.afterRender(job); return }
   if (job.type === 'vendor-tag') { const n = vendorImport.afterTag(job); job.log += `\n[engine] tagged ${n} product(s)`; return }
   if (job.type === 'vendor-discover') { vendorImport.afterDiscover(job).then((n) => { job.log += `\n[engine] ${n} new vendor(s) wait for approval`; saveJobs() }).catch((e) => { job.log += '\n[engine] ' + e.message; saveJobs() }); return }
@@ -367,12 +381,28 @@ function afterJob(job) {
   }
 }
 
+// Waiting jobs start by themselves whenever a slot is free, unless the team paused the queue.
+// During a Codex usage-limit wait one job is tried every 15 minutes (Codex often frees up before the time it gives).
+let probing = false
 function pump() {
   const max = CFG.maxParallelJobs || 1
   const q = jobs.filter((j) => j.status === 'queued').reverse()
-  if (held || pausedUntil > Date.now()) return
-  while (!draining && running.size < max && q.length) runJob(q.shift())
+  if (held) return
+  if (pausedUntil > Date.now() && !probing) return
+  const lim = probing ? 1 : max
+  while (!draining && running.size < lim && q.length) runJob(q.shift())
 }
+const LIMIT_RECHECK = Number(process.env.LIMIT_RECHECK_MS) || 15 * 60 * 1000
+function limitTimer() {
+  clearTimeout(limitTimer.t)
+  if (!(pausedUntil > Date.now())) return
+  limitTimer.t = setTimeout(() => {
+    if (Date.now() >= pausedUntil) { pausedUntil = 0; pauseReason = ''; probing = false } else probing = true
+    pump()
+  }, Math.max(1000, Math.min(pausedUntil - Date.now(), LIMIT_RECHECK)))
+}
+// safety net: every 30 s, start waiting jobs if a slot is free
+setInterval(() => { try { pump() } catch { /* */ } }, 30000).unref?.()
 // Codex's Windows sandbox cannot set itself up inside the Google Drive H: disk, so each job works in a local scratch copy
 // of its folder (in %TEMP%) and the engine copies new or changed files back into Design_Model when it ends.
 const WORK = path.join(os.tmpdir(), 'AccordDesignEngine-work')
@@ -442,14 +472,17 @@ function holdJob(job) {
   return true
 }
 function finish(job, status, extra = '') {
+  try { DC.forget(path.join(ROOT, job.cwd || '.')) } catch { /* */ } // whatever the job wrote in its folder is read fresh
   job.status = status; job.finishedAt = now(); job.log += extra
   if (status === 'cancelled') { try { fs.writeFileSync(path.join(DIR.state, 'jobs', job.id, 'log.txt'), job.log) } catch { /* */ } saveJobs(); pump(); return }
   if (status === 'failed' && LIMIT.test(job.log.slice(-3000))) { // not the job's fault: put it back and pause the queue
-    pausedUntil = Math.max(pausedUntil, limitTime(job.log.slice(-3000))); pauseReason = 'Codex usage limit'
-    job.status = 'queued'; job.waitNote = `Codex usage limit: Codex said try again at ${new Date(pausedUntil).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}`; job.log += `\n[engine] Codex usage limit: queue paused until ${new Date(pausedUntil).toLocaleString('en-IN')}; this job will run again then.`
+    pausedUntil = Math.max(pausedUntil, limitTime(job.log.slice(-3000))); pauseReason = 'Codex usage limit'; probing = false
+    job.status = 'queued'; job.waitNote = `Codex usage limit: Codex said try again at ${new Date(pausedUntil).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })} (the engine checks every 15 min)`; job.log += `\n[engine] Codex usage limit: queue paused until ${new Date(pausedUntil).toLocaleString('en-IN')}; this job will run again then.`
     try { fs.writeFileSync(path.join(DIR.state, 'jobs', job.id, 'log.txt'), job.log) } catch { /* */ }
-    saveJobs(); clearTimeout(finish.t); finish.t = setTimeout(() => { pausedUntil = 0; pauseReason = ''; pump() }, Math.max(1000, pausedUntil - Date.now())); return
+    saveJobs(); limitTimer(); pump(); return
   }
+  // a job got an answer from Codex (done, or failed for another reason): the usage-limit wait is over
+  if (pausedUntil || probing) { pausedUntil = 0; pauseReason = ''; probing = false; clearTimeout(limitTimer.t) }
   if (status === 'done') { try { afterJob(job) } catch (e) { job.log += '\n[engine] could not read the results: ' + e.message } }
   fs.writeFileSync(path.join(DIR.state, 'jobs', job.id, 'log.txt'), job.log)
   // a failed Codex step is tried once more before the pipeline stops
@@ -523,10 +556,19 @@ app.use((req, res, next) => {
   next()
 })
 app.use(express.json({ limit: '4mb' }))
+// 30 Nov: big answers (the library list is over 1 MB) are sent compressed: much quicker for the other laptops on the network
+app.use((req, res, next) => {
+  if (!/\bgzip\b/.test(req.headers['accept-encoding'] || '')) return next()
+  const json = res.json.bind(res)
+  res.json = (v) => { const body = Buffer.from(JSON.stringify(v)); if (body.length < 16384) return json(v)
+    res.set({ 'content-type': 'application/json; charset=utf-8', 'content-encoding': 'gzip', vary: 'Accept-Encoding' }); return res.send(zlib.gzipSync(body, { level: 4 })) }
+  next()
+})
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 40 * 1024 * 1024 } })
 const h = (fn) => async (req, res) => { try { const v = await fn(req, res); if (v !== undefined) res.json(v) } catch (e) { res.status(400).json({ error: e.message }) } }
 
-app.use('/files', express.static(ROOT, { dotfiles: 'deny', index: false }))
+// 30 Nov: a link with ?v=<file date> changes whenever the file does, so the browser may keep it (no trip to the Drive on every visit)
+app.use('/files', (req, res, next) => { if (req.query.v) res.set('cache-control', 'private, max-age=31536000, immutable'); next() }, express.static(ROOT, { dotfiles: 'deny', index: false, setHeaders: (res) => { if (!res.get('cache-control')) res.set('cache-control', 'private, no-cache') } }))
 { const TH = path.join(os.tmpdir(), 'AccordDesignEngine-thumbs'); let sharp = null, tried = false, busy = 0; const waiters = []
   const slot = () => new Promise((r) => { if (busy < 4) { busy++; r() } else waiters.push(r) }), done = () => { const n = waiters.shift(); if (n) n(); else busy-- }
   app.get(/^\/thumb\/(.+)$/, async (req, res) => {
@@ -535,9 +577,9 @@ app.use('/files', express.static(ROOT, { dotfiles: 'deny', index: false }))
     if (!tried) { tried = true; try { sharp = (await import('sharp')).default } catch { sharp = null } }
     if (!sharp) return res.sendFile(f) // no image tool installed yet: the full photo
     const st = fs.statSync(f), key = crypto.createHash('sha1').update(f + '|' + st.mtimeMs + '|' + st.size).digest('hex'), out = path.join(TH, key + '.jpg')
-    if (fs.existsSync(out)) return res.set('cache-control', 'private, max-age=604800').sendFile(out)
+    if (fs.existsSync(out)) return res.set('cache-control', req.query.v ? 'private, max-age=31536000, immutable' : 'private, max-age=3600').sendFile(out)
     await slot(); try { ensure(TH); await sharp(f, { failOn: 'none' }).rotate().resize(400, 400, { fit: 'inside', withoutEnlargement: true }).flatten({ background: '#ffffff' }).jpeg({ quality: 78 }).toFile(out)
-      res.set('cache-control', 'private, max-age=604800').sendFile(out) } catch { res.sendFile(f) } finally { done() } }) }
+      res.set('cache-control', req.query.v ? 'private, max-age=31536000, immutable' : 'private, max-age=3600').sendFile(out) } catch { res.sendFile(f) } finally { done() } }) }
 
 app.get('/api/health', h(async () => ({ engine: '0.6.0', root: ROOT, codexCommand: `${CFG.codex.bin} ${CFG.codex.args.join(' ')} ${CFG.codex.imageFlag} <image> … ${CFG.codex.promptFromStdin !== false ? '-' : '"<prompt>"'}`, export: fs.existsSync(EXPORT) ? EXPORT : null, codex: await codexCheck(), jobs: { running: running.size, queued: jobs.filter((j) => j.status === 'queued').length } })))
 
@@ -650,7 +692,7 @@ app.post('/api/jobs', h((req) => { if (busyRoom(req.body.projectId, req.body.roo
 app.post('/api/jobs/:id/rerun', h((req) => { const o = jobs.find((x) => x.id === req.params.id); if (!o) throw new Error('Job not found')
   const j = buildJob(o.type, { projectId: o.projectId, roomId: o.roomId, styleId: o.styleId, assetId: o.assetId, prompt: req.body?.prompt }); if (req.body?.promptOverride) j.prompt = req.body.promptOverride
   j.rerunOf = o.id; jobs.unshift(j); saveJobs(); pump(); return j }))
-app.post('/api/queue/resume', h(() => { pausedUntil = 0; pauseReason = ''; setHeld(false); pump(); return { ok: true } }))
+app.post('/api/queue/resume', h(() => { pausedUntil = 0; pauseReason = ''; probing = false; clearTimeout(limitTimer.t); setHeld(false); pump(); return { ok: true } }))
 // pause everything: nothing starts by itself; running jobs are stopped and go back to the queue (unless { running: false })
 app.post('/api/queue/pause', h((req) => { setHeld(true); let stopped = 0
   if (req.body?.running !== false) for (const j of jobs) if (j.status === 'running' && holdJob(j)) stopped++
@@ -812,7 +854,11 @@ vendorImport = createVendorImport({ app, ROOT, DIR, h, readJson, writeJson, ensu
         if (t.id === '5bhk' && /full floor/i.test(t.name)) t.name = '5 BHK Duplex' }
       T.updatedAt = now(); writeJson(F, T); console.log(`Typologies: added ${added} room(s) / view(s).`) }
     mg.typologyRooms1123 = now(); writeJson(MIG, mg) } }
-if (process.env.SMOKE) app.post('/api/jobs-apply-test', h((req) => { const jb = jobs.find((x) => x.id === req.body?.id); if (!jb) throw new Error('No job'); afterJob(jb); return { ok: true } })) // tests only
+if (process.env.PERF) app.get('/api/_perf', (req, res) => { const t = [...(globalThis.__trace || new Map())].sort((x, y) => y[1] - x[1]).slice(0, 12); if (req.query.reset) globalThis.__trace?.clear(); res.json({ fs: globalThis.__fsCount || 0, trace: t }) }) // speed tests only
+// the memory of Drive folders and small files (drivecache.mjs): how full it is, and "re-read the Drive now" for files added by hand
+app.get('/api/drive-cache', h(() => DC.stats()))
+app.post('/api/drive-cache/clear', h(() => { DC.clear(); A.invalidate(); return { ok: true } }))
+if (process.env.SMOKE) app.post('/api/jobs-apply-test', h((req) => { const jb = jobs.find((x) => x.id === req.body?.id); if (!jb) throw new Error('No job'); DC.forget(path.join(ROOT, jb.cwd || '.')); afterJob(jb); return { ok: true } })) // tests only
 app.locals.queueCheck = (sid) => { if (jobs.some((j) => j.type === 'reference-check' && j.styleId === sid && ['queued', 'running'].includes(j.status))) return
   jobs.unshift(buildJob('reference-check', { styleId: sid })); saveJobs(); pump() }
 // "find for every style": one job per survey style
