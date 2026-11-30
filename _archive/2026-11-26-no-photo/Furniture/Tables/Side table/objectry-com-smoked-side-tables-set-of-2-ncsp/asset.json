@@ -1,0 +1,23 @@
+{
+  "id": "objectry-com-smoked-side-tables-set-of-2-ncsp",
+  "category": "furniture/tables/side-table",
+  "vendor_id": "objectry-com",
+  "fields": {
+    "name": "Smoked Side Tables - Set of 2",
+    "model": "WWSTSO11",
+    "collection": "Table",
+    "price_inr": 45750,
+    "price_unit": "piece",
+    "price_type": "Starting from",
+    "colours_available": [
+      "Two-tone Wood",
+      "Black and White"
+    ],
+    "availability": "In stock",
+    "url": "https://objectry.com/products/smoked-side-tables-set-of-2",
+    "notes": "A set of two side tables that bring a new life to your existing or new furniture. It adds a character to a room that has it all. Can be used as bedside tables or end tables for either side of your couch.\nNo. of items: 1U = 2N"
+  },
+  "source": "vendor-site",
+  "createdAt": "2026-11-23T09:08:25.887Z",
+  "updatedAt": "2026-11-23T09:08:25.887Z"
+}

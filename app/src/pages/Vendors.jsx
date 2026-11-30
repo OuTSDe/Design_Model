@@ -1,8 +1,8 @@
 // Vendors and products: every vendor with location, categories and price range; a vendor's page is their own library,
 // grouped by the same folders as the asset library.
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { Page, Card, Badge, Button, Field, Input, Textarea, Select, Modal, KV, useLoad, useNotify } from '../components/ui.jsx'
+import { Page, Card, Badge, Button, Field, Input, Textarea, Select, Modal, KV, Seg, useLoad, useNotify, dt } from '../components/ui.jsx'
 import { api } from '../api.js'
 import { AssetCard } from './Library.jsx'
 import { inr } from './Project.jsx'
@@ -35,6 +35,9 @@ export default function Vendors() {
   const create = async () => { try { const v = await api.post('/api/vendors', nv); setNv(null); nav('/vendors/' + v.id) } catch (e) { notify(e.message, 'bad') } }
   return <Page title={<>Vendors <em>and products</em></>} subtitle="Every vendor with their location, what they supply and their price range. Open a vendor to see their own library; everything they send is collected in the asset library with the same fixed form."
     actions={<Button variant="primary" onClick={() => setNv({ ...blank })}>+ Vendor</Button>}>
+    <Sources onDone={V.reload} />
+    <Candidates onDone={V.reload} />
+    <Schedule />
     <Card><div className="row gap-s" style={{ flexWrap: 'wrap' }}>
       <div style={{ flex: 1, minWidth: 200 }}><Input placeholder="Search vendor, city, area…" value={q} onChange={(e) => setQ(e.target.value)} /></div>
       <div style={{ width: 230 }}><Select value={grp} onChange={(e) => setGrp(e.target.value)} placeholder="Everything they supply" options={GROUPS} /></div>
@@ -75,4 +78,57 @@ export function Vendor() {
       <div className="lib-grid">{list.map((a) => <AssetCard key={a.id} a={a} onClick={() => nav('/library/asset/' + encodeURIComponent(a.id))} />)}</div></div>)}
     <Modal wide open={!!edit} onClose={() => setEdit(null)} title={'Edit ' + v.name} footer={<><Button onClick={() => setEdit(null)}>Cancel</Button><Button variant="primary" onClick={save}>Save</Button></>}>{edit && <VendorForm v={edit} setV={setEdit} />}</Modal>
   </Page>
+}
+
+// 23 Nov: the vendor sites the team gave (each collected into the library, then tagged with styles by Codex)
+function Sources({ onDone }) {
+  const S = useLoad('/api/vendor-sources'), notify = useNotify(), [text, setText] = useState(''), [busy, setBusy] = useState(false)
+  const live = (S.data || []).some((x) => ['reading', 'saving', 'codex'].includes(x.status?.state) || x.busy)
+  useEffect(() => { const t = setInterval(() => { S.reload(); if (live) onDone?.() }, live ? 6000 : 60000); return () => clearInterval(t) }, [live]) // eslint-disable-line
+  const run = async (fn, ok) => { setBusy(true); try { const r = await fn(); notify(ok(r)); S.reload() } catch (e) { notify(e.message, 'bad') } setBusy(false) }
+  return <Card title={`Vendor sites · ${(S.data || []).length}`} actions={<Button size="sm" variant="primary" disabled={busy || live || !(S.data || []).length} onClick={() => run(() => api.post('/api/vendor-sources-import-all'), (r) => `Collecting ${r.started} vendor site(s)`)}>Collect all</Button>}>
+    <p className="small muted" style={{ marginTop: 0 }}>Every furniture, lighting and decor product of these sites goes into the asset library with its price, sizes, material and link. Shopify stores are read from their catalogue; other sites from their own category and product pages (photos, price, sizes). A site behind a bot check cannot be read: ask the vendor for their catalogue instead. Then Codex tags each product with the styles it suits and reads the vendor's delivery terms for the transport charge. Mood boards only offer products tagged for their style.</p>
+    <table className="table"><thead><tr><th>Vendor</th><th>Site</th><th>How</th><th>Products</th><th>With photos</th><th>Tagged</th><th>Transport</th><th>Status</th><th /></tr></thead><tbody>
+      {(S.data || []).map((x) => <tr key={x.id}><td><b>{x.name}</b></td><td className="small"><a href={x.url} target="_blank" rel="noreferrer">{x.url.replace(/^https?:\/\/(www\.)?/, '').slice(0, 40)}</a></td>
+        <td className="small">{x.kind === 'shopify' ? 'Store catalogue' : x.kind === 'web' ? 'Site pages' : x.kind === 'codex' ? 'Codex browses' : '–'}</td><td>{x.products}</td><td>{x.photos ?? '–'}</td><td>{x.tagged}{x.products ? ` / ${x.products}` : ''}</td>
+        <td className="small">{x.shipping?.rule || '–'}</td><td className="small">{x.status?.msg || (x.busy ? 'Codex is working on it…' : x.lastImport ? 'Collected ' + dt(x.lastImport) : 'Not collected yet')}</td>
+        <td><Button size="sm" disabled={busy || x.busy || ['reading', 'saving'].includes(x.status?.state)} onClick={() => run(() => api.post(`/api/vendor-sources/${x.id}/import`), () => `Collecting ${x.name}`)}>{x.lastImport ? 'Collect again' : 'Collect'}</Button></td></tr>)}
+    </tbody></table>
+    <div className="row gap-s" style={{ marginTop: 10 }}><div style={{ flex: 1 }}><Textarea rows={2} placeholder="Paste more vendor links (one per line)" value={text} onChange={(e) => setText(e.target.value)} /></div>
+      <Button size="sm" disabled={busy || !text.trim()} onClick={() => run(() => api.post('/api/vendor-sources', { text }), (r) => { setText(''); return `${r.added} site(s) added` })}>Add sites</Button></div>
+  </Card>
+}
+// new vendors Codex found that match the team's reference photos: nothing is collected until the team approves one
+function Candidates({ onDone }) {
+  const C = useLoad('/api/vendor-candidates'), J = useLoad('/api/jobs'), notify = useNotify(), [busy, setBusy] = useState(false), [showOld, setShowOld] = useState(false)
+  const searching = (J.data?.jobs || J.data || []).some?.((j) => j.type === 'vendor-discover' && ['queued', 'running'].includes(j.status))
+  useEffect(() => { if (!searching) return; const t = setInterval(() => { C.reload(); J.reload() }, 15000); return () => clearInterval(t) }, [searching]) // eslint-disable-line
+  const run = async (fn, ok) => { setBusy(true); try { await fn(); notify(ok); C.reload(); J.reload(); onDone?.() } catch (e) { notify(e.message, 'bad') } setBusy(false) }
+  const list = C.data || [], waiting = list.filter((x) => x.status === 'waiting'), old = list.filter((x) => x.status !== 'waiting')
+  return <Card title={`New vendors · ${waiting.length} waiting for approval`} actions={<Button size="sm" variant="primary" disabled={busy || searching} onClick={() => run(() => api.post('/api/vendor-candidates/find', { count: 10 }), 'Codex is looking for vendors that match the team\'s reference photos. They appear here for approval.')}>{searching ? 'Searching…' : 'Find new vendors'}</Button>}>
+    <p className="small muted" style={{ marginTop: 0 }}>Codex studies the team's reference photos and looks on the web for vendors whose work matches them. Approve a vendor to collect its whole catalogue; set it aside to never see it again.</p>
+    {!waiting.length && <p className="small muted">{searching ? 'Searching (this takes a while)…' : 'Nothing waiting.'}</p>}
+    <div className="vd-cands">{waiting.map((c) => <div key={c.id} className="vd-cand">
+      <div className="row" style={{ justifyContent: 'space-between' }}><b>{c.name}</b><span className="small muted">{c.city}</span></div>
+      <a className="small" href={c.url} target="_blank" rel="noreferrer">{c.website.replace(/^https?:\/\//, '')}</a>
+      <div className="vd-samples">{c.samples.filter((x) => x.image).map((x) => <a key={x.file} href={x.url || c.url} target="_blank" rel="noreferrer" title={`${x.name}${x.price_inr ? ' · ₹' + x.price_inr : ''}`}><img src={x.image} alt="" loading="lazy" /></a>)}</div>
+      <p className="small" style={{ margin: '4px 0' }}>{c.why}</p>
+      <p className="small muted" style={{ margin: '4px 0' }}>{[c.styles?.join(', '), c.categories?.join(', '), c.price_band].filter(Boolean).join(' · ')}</p>
+      <div className="row gap-s"><Button size="sm" variant="primary" disabled={busy} onClick={() => run(() => api.post(`/api/vendor-candidates/${c.id}/approve`), `${c.name} approved: collecting its catalogue`)}>Approve and collect</Button>
+        <Button size="sm" variant="ghost" disabled={busy} onClick={() => run(() => api.post(`/api/vendor-candidates/${c.id}/reject`), 'Set aside')}>Set aside</Button></div>
+    </div>)}</div>
+    {old.length > 0 && <><a className="small" style={{ cursor: 'pointer' }} onClick={() => setShowOld(!showOld)}>{showOld ? 'Hide' : 'Show'} {old.length} decided before</a>
+      {showOld && <p className="small muted">{old.map((c) => `${c.name} (${c.status})`).join(' · ')}</p>}</>}
+  </Card>
+}
+// the schedule: off until the team turns it on; everything it finds waits for approval
+function Schedule() {
+  const S = useLoad('/api/schedule'), notify = useNotify(), opts = [{ value: 'off', label: 'Off' }, { value: 'weekly', label: 'Weekly' }, { value: 'daily', label: 'Daily' }]
+  const set = async (k, v) => { try { await api.put('/api/schedule', { [k]: v }); S.reload(); notify(v === 'off' ? 'Schedule off' : `Scheduled ${v}`) } catch (e) { notify(e.message, 'bad') } }
+  if (!S.data) return null
+  return <Card title="Search on a schedule">
+    <p className="small muted" style={{ marginTop: 0 }}>Once the engine knows the team's style well, it can search by itself. Everything it finds still waits for your approval.</p>
+    <div className="row gap-s" style={{ alignItems: 'center', marginBottom: 8 }}><span style={{ minWidth: 260 }}>New vendors on the web</span><Seg options={opts} value={S.data.vendors} onChange={(v) => set('vendors', v)} />{S.data.last?.vendors && <span className="small muted">last {dt(S.data.last.vendors)}</span>}</div>
+    <div className="row gap-s" style={{ alignItems: 'center' }}><span style={{ minWidth: 260 }}>New Pinterest references (every style)</span><Seg options={opts} value={S.data.pinterest} onChange={(v) => set('pinterest', v)} />{S.data.last?.pinterest && <span className="small muted">last {dt(S.data.last.pinterest)}</span>}</div>
+  </Card>
 }

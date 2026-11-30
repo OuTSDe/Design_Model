@@ -13,10 +13,18 @@ import path from 'node:path'
 import { spawn } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import os from 'node:os'
+import crypto from 'node:crypto'
 import XLSX from 'xlsx'
 import { STYLES, briefFor, styleMdFor, roomsFor } from './seed.mjs'
 import { createAssets } from './assets.mjs'
 import { createCrm } from './crm.mjs'
+import { createSurvey } from './survey.mjs'
+import { createTypology } from './typology.mjs'
+import { createRefHunt, HUNT_SPACES } from './refhunt.mjs'
+import { createPinBrowser } from './pinbrowser.mjs'
+import { createMoodboards } from './moodboard.mjs'
+import { createVendorImport } from './vendorimport.mjs'
+import { SURVEY_STYLES } from './survey.mjs'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const APP = path.resolve(HERE, '..')
@@ -31,7 +39,7 @@ const IMG = /\.(png|jpe?g|webp|gif|avif)$/i
 
 /* ── small file helpers ─────────────────────────────────────── */
 const ensure = (p) => fs.mkdirSync(p, { recursive: true })
-const readJson = (p, dflt = null) => { try { return JSON.parse(fs.readFileSync(p, 'utf8')) } catch { return dflt } }
+const readJson = (p, dflt = null) => { try { return JSON.parse(fs.readFileSync(p, 'utf8').replace(/^\uFEFF/, '')) } catch { return dflt } } // Codex on Windows may write a BOM
 const writeJson = (p, v) => { ensure(path.dirname(p)); fs.writeFileSync(p + '.tmp', JSON.stringify(v, null, 2)); fs.renameSync(p + '.tmp', p) }
 const readText = (p, dflt = '') => { try { return fs.readFileSync(p, 'utf8') } catch { return dflt } }
 const safe = (s) => String(s || '').replace(/[<>:"/\\|?*\x00-\x1f]/g, '').replace(/\s+/g, ' ').trim().slice(0, 80)
@@ -39,17 +47,26 @@ const slug = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').re
 const now = () => new Date().toISOString()
 const rel = (p) => path.relative(ROOT, p).split(path.sep).join('/')
 const fileUrl = (p) => '/files/' + rel(p).split('/').map(encodeURIComponent).join('/')
+// 25 Nov: a small preview of a photo (400 px JPEG, made once and kept on this laptop, not in the Drive)
+const thumbUrl = (p) => '/thumb/' + rel(p).split('/').map(encodeURIComponent).join('/')
 const inside = (base, p) => { const r = path.relative(base, p); return r && !r.startsWith('..') && !path.isAbsolute(r) }
 const images = (dir) => { try { return fs.readdirSync(dir).filter((f) => IMG.test(f)).sort().map((f) => ({ name: f, url: fileUrl(path.join(dir, f)), path: path.join(dir, f) })) } catch { return [] } }
 
-const A = createAssets({ ROOT, DIR, ensure, readJson, writeJson, safe, slug, now, rel, fileUrl, IMG })
+const A = createAssets({ ROOT, DIR, ensure, readJson, writeJson, safe, slug, now, rel, fileUrl, thumbUrl, IMG })
 
 /* ── first run: vocabulary and folders ──────────────────────── */
 function seedVocabulary() {
   ;[DIR.styles, DIR.projects, DIR.library, DIR.vendors, DIR.state].forEach(ensure)
   const sj = path.join(DIR.vocab, 'styles.json')
   if (!fs.existsSync(sj)) writeJson(sj, { note: 'The Accord styles. category 2 = shared furniture pool. Edit names or add styles here; each id has a folder in styles/.', styles: STYLES })
-  const all = flatStyles()
+  // 20 Nov: only the seven styles of the style survey stay in the list; the others are hidden (their folders are kept)
+  const sv = readJson(sj, {}); if ((sv.set || 1) < 2) { writeJson(path.join(DIR.vocab, 'styles.before-7.json'), sv)
+    writeJson(sj, { ...sv, set: 2, note: 'The Accord styles. category 2 = shared furniture pool. hidden: true = not in the list (folder kept). blends = a primary style with the essence of a secondary one (folder styles/<primary>--<secondary>).',
+      styles: (sv.styles || STYLES).map((x) => (KEEP_STYLES.includes(x.id) ? { ...x, hidden: undefined } : { ...x, hidden: true })), blends: sv.blends || [] }) }
+  // 20 Nov (later): Industrial out of the list; Farm House and Biophilic are secondary only (an essence, never a primary)
+  const s3 = readJson(sj, {}); if ((s3.set || 1) < 3) { writeJson(path.join(DIR.vocab, 'styles.before-4.json'), s3)
+    writeJson(sj, { ...s3, set: 3, styles: (s3.styles || []).map((x) => (x.id === 'industrial' ? { ...x, hidden: true } : SECONDARY_ONLY.includes(x.id) ? { ...x, role: 'secondary' } : x)) }) }
+  const all = flatStyles().filter((s) => !s.hidden)
   for (const s of all) {
     const d = path.join(DIR.styles, s.id); ensure(path.join(d, 'render-ref')); ensure(path.join(d, 'moodboard-ref'))
     if (!fs.existsSync(path.join(d, 'brief.md'))) fs.writeFileSync(path.join(d, 'brief.md'), briefFor(s))
@@ -59,12 +76,29 @@ function seedVocabulary() {
   const readme = path.join(ROOT, 'README.md')
   if (!fs.existsSync(readme)) fs.writeFileSync(readme, '# Design_Model\n\nThe Accord Design Engine. See DESIGN_ENGINE_SPEC.md, and app/README.md to run it.\n')
 }
+const KEEP_STYLES = ['modern', 'contemporary', 'mid-century-modern', 'farm-house', 'traditional', 'biophilic'] // Industrial out (21 Nov)
+const SECONDARY_ONLY = ['farm-house', 'biophilic'] // set 3: an essence only, never a primary (role: 'secondary' in styles.json)
+// every style (hidden ones too, so old projects still find theirs), plus the blends: a primary style with the essence
+// of a secondary one, id "<primary>--<secondary>", its own folder in styles/
 function flatStyles() {
-  const list = readJson(path.join(DIR.vocab, 'styles.json'), { styles: STYLES }).styles || STYLES
+  const sj = readJson(path.join(DIR.vocab, 'styles.json'), { styles: STYLES }), list = sj.styles || STYLES
   const out = []
-  list.forEach((s) => { out.push({ ...s, parent: null }); (s.subs || []).forEach((x) => out.push({ ...x, category: s.category, parent: s.id })) })
+  list.forEach((s) => { out.push({ ...s, parent: null }); (s.subs || []).forEach((x) => out.push({ ...x, category: s.category, parent: s.id, ...(s.hidden ? { hidden: true } : {}) })) })
+  for (const b of sj.blends || []) { const P = out.find((x) => x.id === b.primary), S = out.find((x) => x.id === b.secondary); if (!P || !S) continue
+    out.push({ id: `${P.id}--${S.id}`, name: `${P.name} with ${S.name}`, category: P.category, parent: null, blend: true, primary: P.id, secondary: S.id, ...(P.hidden || S.hidden || P.role === 'secondary' ? { hidden: true } : {}) }) }
   return out
 }
+const blendBrief = (P, S) => `# ${P.name}, with an essence of ${S.name}
+
+_Primarily ${P.name} (about 70%), with an essence of ${S.name} (about 30%). This is a placeholder: write what this combination means to OuTSDe, or press "Write brief" and Codex writes it from both styles' briefs._
+
+## What stays ${P.name} (the primary)
+- The structure, base palette and main furniture forms.
+
+## What ${S.name} brings (the essence)
+- A few chosen elements: accents, a material, one or two pieces, the lighting.
+`
+const blendStyleMd = (P, S, pMd) => pMd.replace(/^# .*$/m, `# ${P.name} with an essence of ${S.name} · render values`).trim() + `\n- secondary essence: ${S.name}, in a few chosen elements only; the render reads as ${P.name}\n`
 
 /* ── Accord export (read-only) ──────────────────────────────── */
 let accordCache = { mtime: 0, data: null }
@@ -90,11 +124,14 @@ function readAccordExport() {
       occupant: c.occupant || '', familyProfile: c.familyProfile || '', purpose: c.purpose || '', type: u.type || c.config || '', area: u.area || '', floor: u.floor ?? Math.floor(Number(c.unit) / 100), pos: u.pos || '', band: u.band || '' }
   }).sort((a, b) => Number(a.unit) - Number(b.unit))
   const sessions = sheetRows(wb, 'accordSessions').filter((s) => s.id).map((s) => ({ id: s.id, buyer: s.buyer, unitRef: s.unitRef, recordId: s.recordId, residence: s.residence,
-    persona: s.persona || '', palette: s.palette || '', register: s.register || '', coherence: s.coherence ?? '', configId: s.configId || '', screen: s.screen || '', by: s.by || '', unit: s.unit || '', floor: s.floor || '', updatedAt: s.updatedAt || s.startedAt || '' }))
+    persona: s.persona || '', palette: s.palette || '', register: s.register || '', coherence: s.coherence ?? '', configId: s.configId || '', screen: s.screen || '', by: s.by || '', unit: s.unit || '', floor: s.floor || '', updatedAt: s.updatedAt || s.startedAt || '',
+    ...SURVEY_FIELDS(s) }))
   const data = { ok: true, path: EXPORT, exportedAt: new Date(st.mtimeMs).toISOString(), clients, sessions }
   accordCache = { mtime: st.mtimeMs, data }
   return data
 }
+// what the style survey saved on a session (1st, 2nd and 3rd style, design intensity)
+const SURVEY_FIELDS = (s) => ({ style: s.style || '', style1: s.style1 || '', style2: s.style2 || '', style3: s.style3 || '', styleMix: s.styleMix || '', intensity: s.intensity || '', intensityPct: s.intensityPct ?? '', startedAt: s.startedAt || '' })
 const sessionsOf = (acc, c) => acc.sessions.filter((s) => (c.clientId && s.recordId === c.clientId) || String(s.unitRef || '').replace(/\D/g, '') === String(c.unit))
   .sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)))
 
@@ -129,6 +166,10 @@ const running = new Map()
 let draining = false // set by "restart when idle"
 // Codex usage limit: the whole queue waits until the time Codex gives ("try again at 1:26 PM"), then carries on by itself
 let pausedUntil = 0, pauseReason = ''
+// 30 Nov: the team can pause the whole queue (kept across restarts). While paused nothing starts by itself; Run on a job starts that one.
+const QSTATE = path.join(DIR.state, 'queue.json')
+let held = !!readJson(QSTATE)?.held
+const setHeld = (v) => { held = v; writeJson(QSTATE, { held: v, at: now() }) }
 const LIMIT = /usage limit|rate limit|too many requests|quota/i
 function limitTime(log) {
   const m = log.match(/try again (?:at|in) ([^\n.]+)/i); const now = new Date()
@@ -155,16 +196,17 @@ function codexCheck() {
 // 13 Nov: vendor products come before the mood board, so the generated board shows the real, priced pieces
 const PIPELINE = ['research-room', 'find-references', 'vendor-research', 'compose-moodboard', 'render-room']
 const JOB_LABEL = { 'research-room': 'Research the room', 'find-references': 'Find references', 'compose-moodboard': 'Make the mood board', 'vendor-research': 'Find vendor products',
-  'render-room': 'Render', 'style-references': 'Style references', 'style-brief': 'Style brief and render values', 'find-principal': 'Principal references (Pinterest)', 'make-blank': 'Blank view (Codex)', 'asset-tag': 'Research and tag', 'asset-standardise': 'Standardise images', 'analyse-reference': 'Research the room', ping: 'Test Codex', free: 'Free prompt' }
+  'render-room': 'Render', 'style-references': 'Style references', 'survey-images': 'Survey photos (Pinterest)', 'reference-hunt': 'Reference images (Pinterest)', 'reference-check': 'Check Pinterest finds against the team\'s photos', 'render-board': 'Render from the mood board', 'vendor-scrape': 'Collect a vendor\'s catalogue', 'vendor-tag': 'Tag vendor products with styles', 'vendor-discover': 'Find new vendors that match the references', 'style-brief': 'Style brief and render values', 'find-principal': 'Principal references (Pinterest)', 'make-blank': 'Blank view (Codex)', 'asset-tag': 'Research and tag', 'asset-standardise': 'Standardise images', 'analyse-reference': 'Research the room', ping: 'Test Codex', free: 'Free prompt' }
 const seq = (dir, prefix, ext) => { const n = (fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.startsWith(prefix) && f.endsWith(ext)).length : 0) + 1; return `${prefix}${String(n).padStart(3, '0')}${ext}` }
 
 const RULES = `
 
-Working rules (from the engine): work ONLY inside the current folder and use relative paths; never write to H:\\ or any Google Drive path, the engine copies your results there. Keep temporary files in a _tmp folder and delete it at the end. Batch downloads in one script. If one image or product fails, skip it and carry on; finish with whatever you have rather than stopping.`
+Working rules (from the engine): work ONLY inside the current folder and use relative paths; never write to any Google Drive path (H:\\, G:\\ or any "My Drive" folder): the engine copies your results there. Keep temporary files in a _tmp folder and delete it at the end. Batch downloads in one script. If one image or product fails, skip it and carry on; finish with whatever you have rather than stopping.`
 const busyRoom = (projectId, roomId) => roomId && jobs.some((j) => j.projectId === projectId && j.roomId === roomId && ['queued', 'running'].includes(j.status))
-function buildJob(type, { projectId, roomId, prompt, output, then, styleId, assetId } = {}) {
+function buildJob(type, { projectId, roomId, prompt, output, then, styleId, assetId, ext, frame: boardFrame, first } = {}) {
   if (type === 'analyse-reference') type = 'research-room'
-  const tplPath = path.join(HERE, 'prompts', type + '.md')
+  let frame = ''; if (type.startsWith('render-room@')) { frame = type.slice('render-room@'.length); type = 'render-room' } // one render per frame (blank view)
+  let tplPath = path.join(HERE, 'prompts', type + '.md')
   if (!fs.existsSync(tplPath)) throw new Error('No prompt template for ' + type)
   let cwd = DIR.state, imgs = [], out = '', v = { prompt: prompt || '' }
   const id = 'J' + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 4).toUpperCase()
@@ -174,17 +216,37 @@ function buildJob(type, { projectId, roomId, prompt, output, then, styleId, asse
     const n = A.node(a.category), fa = A.full(a)
     const have = (n?.slots || []).filter((sl) => A.imgFile(a._dir, 'images', sl.key))
     Object.assign(v, { assetName: a.fields?.name || a.id, category: (n?.names || [a.category]).join(' / '), vendor: fa.vendor || a.vendor_id || '(unknown)', city: fa.city || '',
-      fields: JSON.stringify(a.fields || {}, null, 1), styleIds: flatStyles().map((x) => `${x.id} (${x.name}, Cat ${x.category})`).join(', '),
+      fields: JSON.stringify(a.fields || {}, null, 1), styleIds: flatStyles().filter((x) => !x.hidden).map((x) => `${x.id} (${x.name}, Cat ${x.category})`).join(', '),
       slotSpec: have.map((sl) => `- images/${path.basename(A.imgFile(a._dir, 'images', sl.key))} → std/${sl.key}.png : ${sl.label}. Make it: ${sl.std}`).join('\n') || '(no images yet)' })
     if (type === 'asset-standardise' && !have.length) throw new Error('Upload at least one image for this asset first.')
     imgs = have.slice(0, 6).map((sl) => [sl.label, A.imgFile(a._dir, 'images', sl.key)])
     cwd = a._dir; out = type === 'asset-tag' ? 'tags.json' : ''
   }
+  if (type === 'survey-images') { // Pinterest photos for the style survey's answers (all, or only the missing ones)
+    const items = survey.missing(!!prompt); if (!items.length) throw new Error('Every answer already has a photo. Use "Find all again" to replace them.')
+    ensure(survey.IMG); cwd = survey.IMG; out = `_found/${id}.json`; v.output = out; v.prompt = ''; v.items = JSON.stringify(items, null, 1)
+  }
+  if (type === 'reference-hunt') { // 21 Nov: study the team's photos of a style, then find new ones on Pinterest (they wait for approval)
+    const r = refhunt.jobFor(styleId, Math.max(10, Math.min(150, Number(prompt) || 100))); cwd = path.join(ROOT, r.cwd); out = 'candidates.json'
+    Object.assign(v, r.vars, { prompt: '' }); imgs = r.images.map((im) => ['the team\'s ' + (r.vars.style || r.vars.space) + ' reference', path.join(ROOT, im)])
+    if (r.template) tplPath = path.join(HERE, 'prompts', r.template + '.md') // a hunt for one space
+  }
+  // 23 Nov: mood-board renders and the vendor collection jobs (engine/moodboard.mjs, engine/vendorimport.mjs)
+  if (type === 'render-board') { const [tid, sid, rid] = String(ext || '').split('/'); const r = boards.renderJob({ tid, sid, rid, frame: boardFrame }); cwd = r.cwd; out = r.out; Object.assign(v, r.vars); imgs = r.images }
+  if (type === 'vendor-scrape') { const r = vendorImport.scrapeJob(ext); cwd = r.cwd; out = r.out; Object.assign(v, r.vars) }
+  if (type === 'vendor-discover') { const r = vendorImport.discoverJob(Number(ext) || 10); cwd = r.cwd; out = r.out; Object.assign(v, r.vars); imgs = r.images }
+  if (type === 'vendor-tag') { const r = vendorImport.tagJob(ext, first); cwd = r.cwd; out = r.out; Object.assign(v, r.vars); imgs = r.images }
+  if (type === 'reference-check') { // 21 Nov (evening): Codex looks at the Pinterest downloads next to the team's photos; only matches go on
+    const r = refhunt.checkJob(styleId); cwd = path.join(ROOT, r.cwd); out = 'decisions.json'
+    Object.assign(v, r.vars, { prompt: '' }); imgs = r.images.map((im) => ['the team\'s ' + r.vars.group + ' reference', path.join(ROOT, im)])
+  }
   if (type === 'style-references' || type === 'style-brief') {
     const st = flatStyles().find((x) => x.id === styleId); if (!st) throw new Error('Unknown style')
     const sd = path.join(DIR.styles, st.id); ensure(path.join(sd, 'render-ref')); ensure(path.join(sd, 'moodboard-ref'))
     Object.assign(v, { style: st.name, styleId: st.id, category: st.category, parentNote: st.parent ? ', a kind of ' + (flatStyles().find((x) => x.id === st.parent)?.name || st.parent) : '',
-      brief: readText(path.join(sd, 'brief.md'), '(none)'), styleMd: readText(path.join(sd, 'style.md'), '(none)') })
+      brief: readText(path.join(sd, 'brief.md'), '(none)'), styleMd: readText(path.join(sd, 'style.md'), '(none)'), blendNote: '' })
+    if (st.blend) { const P = flatStyles().find((x) => x.id === st.primary), S = flatStyles().find((x) => x.id === st.secondary)
+      v.blendNote = `\nThis is a BLEND: primarily ${P.name} (about 70%), with an essence of ${S.name} (about 30%). Keep ${P.name}'s structure, base palette and furniture forms; bring ${S.name} in through a few chosen elements (accents, a material, one or two pieces, the lighting). The result must read as ${P.name} first.\n\nThe ${P.name} brief:\n${readText(path.join(DIR.styles, P.id, 'brief.md'), '(none)')}\n\nThe ${S.name} brief:\n${readText(path.join(DIR.styles, S.id, 'brief.md'), '(none)')}\n` }
     cwd = sd; out = type === 'style-brief' ? 'brief.md' : 'sources.json'
     if (type === 'style-brief') { // keep the first version of each file before Codex rewrites it
       ;['brief.md', 'style.md'].forEach((f) => { const b = path.join(sd, f.replace('.md', '.original.md')); if (!fs.existsSync(b) && fs.existsSync(path.join(sd, f))) fs.copyFileSync(path.join(sd, f), b) })
@@ -203,7 +265,7 @@ function buildJob(type, { projectId, roomId, prompt, output, then, styleId, asse
       const d = roomDir(projectId, roomId)
       Object.assign(v, { room: r.name, roomGroup: r.group || '', style: st?.name || '', styleId: st?.id || '', category: st?.category || '',
         brief: readText(path.join(sd, 'brief.md'), '(none)'), styleMd: readText(path.join(sd, 'style.md'), '(none)'),
-        styleIds: flatStyles().map((s) => s.id).join(', '), roomDir: d, vendorsDir: DIR.vendors, jobId: id })
+        styleIds: flatStyles().filter((s) => !s.hidden).map((s) => s.id).join(', '), roomDir: d, vendorsDir: DIR.vendors, jobId: id })
       cwd = d
       const principal = images(path.join(d, 'principal'))
       if (type === 'find-principal') { out = '' }
@@ -243,17 +305,19 @@ function buildJob(type, { projectId, roomId, prompt, output, then, styleId, asse
         cwd = DIR.library; out = `_runs/${id}.json`; v.output = out
       }
       if (type === 'render-room') {
-        const blank = images(path.join(d, 'blank'))[0]; if (!blank) throw new Error('Upload a blank view for this room first.')
+        const blanks = images(path.join(d, 'blank')), blank = (frame && blanks.find((b) => b.name === frame)) || blanks[0]; if (!blank) throw new Error('Upload a blank view for this room first.')
+        if (frame && blank.name !== frame) throw new Error(`The frame ${frame} is no longer in this room`)
+        const fr = (r.frames || []).find((x) => blank.name.startsWith(`frame-${x.id}.`)); if (fr) v.notes += `\n\nFrame: ${fr.name} (${r.name}). Keep this camera exactly.`
         const board = images(path.join(d, 'moodboard')); const refs = board.length ? board.slice(-1) : principal.slice(0, 3)
         if (!refs.length) throw new Error('Make a mood board (or add principal references) first.')
         imgs = [['blank view (keep this architecture and camera)', blank.path], ...refs.map((i) => [board.length ? 'mood board' : 'reference', i.path]),
           ...images(path.join(sd, 'render-ref')).slice(0, 2).map((i) => ['render reference (light and frame)', i.path])]
-        out = 'renders/' + (output || seq(path.join(d, 'renders'), 'r', '.png')); v.output = out
+        const stem = path.parse(blank.name).name.replace(/^frame-/, ''); out = 'renders/' + (output || seq(path.join(d, 'renders'), blanks.length > 1 ? `r-${stem}-` : 'r', '.png')); v.output = out
       }
     }
   }
   v.imageList = imgs.length ? imgs.map((x, i) => `${i + 1}. ${x[0]} (${path.basename(x[1])})`).join('\n') : '(none)'
-  return { id, type, label: (JOB_LABEL[type] || type) + (assetId ? ' · ' + (A.byId(assetId)?.fields?.name || assetId) : '') + (styleId ? ' · ' + (flatStyles().find((x) => x.id === styleId)?.name || styleId) : ''), styleId: styleId || '', projectId: projectId || '', roomId: roomId || '', status: 'queued', createdAt: now(), cwd: rel(cwd) || '.',
+  return { id, type, frame, label: (JOB_LABEL[type] || type) + (frame ? ' · ' + frame.replace(/^frame-|\.\w+$/g, '') : '') + (assetId ? ' · ' + (A.byId(assetId)?.fields?.name || assetId) : '') + (type === 'render-board' ? ' · ' + String(ext).split('/').join(' · ') : type === 'vendor-scrape' ? ' · ' + ext : type === 'vendor-tag' ? ' · ' + String(ext).split('|')[0] : '') + (styleId ? ' · ' + (flatStyles().find((x) => x.id === styleId)?.name || SURVEY_STYLES[styleId] || (HUNT_SPACES.find((x) => 'space-' + x[0] === styleId)?.[1]) || styleId) : ''), ext: ext || '', ...(boardFrame ? { frame: boardFrame } : {}), styleId: styleId || '', projectId: projectId || '', roomId: roomId || '', status: 'queued', createdAt: now(), cwd: rel(cwd) || '.',
     extra: extra.map((x) => ({ from: rel(x.from), to: x.to })), assetId: assetId || '', images: imgs.map((x) => rel(x[1])), prompt: fill(fs.readFileSync(tplPath, 'utf8'), v) + RULES, output: out, then: then || [], attempt: 1, log: '' }
 }
 
@@ -263,7 +327,13 @@ const lib = () => readJson(LIB, { note: 'Asset database: every reference and ven
 function addToLibrary(items) { const L = lib(); const ids = new Set(L.items.map((x) => x.id)); items.forEach((x) => { if (ids.has(x.id)) L.items[L.items.findIndex((y) => y.id === x.id)] = x; else L.items.push(x) }); writeJson(LIB, L) }
 const listVendors = () => A.listVendors()
 function afterJob(job) {
-  A.invalidate()
+  // 25 Nov: re-read the whole library only after jobs that write asset files themselves (tagging saves in place)
+  if (/^asset-|vendor-research|find-|research-room/.test(job.type)) A.invalidate()
+  if (job.type === 'render-board') { boards.afterRender(job); return }
+  if (job.type === 'vendor-tag') { const n = vendorImport.afterTag(job); job.log += `\n[engine] tagged ${n} product(s)`; return }
+  if (job.type === 'vendor-discover') { vendorImport.afterDiscover(job).then((n) => { job.log += `\n[engine] ${n} new vendor(s) wait for approval`; saveJobs() }).catch((e) => { job.log += '\n[engine] ' + e.message; saveJobs() }); return }
+  if (job.type === 'vendor-scrape') { vendorImport.afterScrape(job).then((n) => { job.log += `\n[engine] saved ${n} product(s) from the site`; saveJobs() }).catch((e) => { job.log += '\n[engine] could not save the products: ' + e.message; saveJobs() }); return }
+  if (job.type === 'reference-check') { const r = refhunt.applyCheck(job.styleId); job.log += `\n[engine] kept ${r.kept} matching image(s) for approval; deleted ${r.dropped} that did not match` }
   if (job.type === 'asset-tag') {
     const a = A.byId(job.assetId); const t = a && readJson(path.join(a._dir, 'tags.json'))
     if (t) A.saveAsset({ ...a, ai: { ...t, taggedAt: now(), job: job.id }, fields: A.cleanFields({ ...(t.fields_found || {}), ...a.fields }, A.node(a.category)) })
@@ -300,7 +370,7 @@ function afterJob(job) {
 function pump() {
   const max = CFG.maxParallelJobs || 1
   const q = jobs.filter((j) => j.status === 'queued').reverse()
-  if (pausedUntil > Date.now()) return
+  if (held || pausedUntil > Date.now()) return
   while (!draining && running.size < max && q.length) runJob(q.shift())
 }
 // Codex's Windows sandbox cannot set itself up inside the Google Drive H: disk, so each job works in a local scratch copy
@@ -330,7 +400,7 @@ function runJob(job) {
   const cwd = local ? path.join(WORK, job.id) : src
   if (local) { fs.rmSync(cwd, { recursive: true, force: true }); ensure(cwd)
     // a room folder is small: copy it all. The Vendors folder grows with images: copy only its JSON so Codex can merge vendor.json.
-    copyTree(src, cwd, src === DIR.vendors || src === DIR.library ? (f) => f.endsWith('.json') : () => true)
+    copyTree(src, cwd, src === DIR.vendors || src === DIR.library || job.type === 'reference-hunt' ? (f) => f.endsWith('.json') || f.endsWith('.md') : () => true)
     ;(job.extra || []).forEach((x) => { try { const to = path.join(cwd, x.to); ensure(path.dirname(to)); fs.copyFileSync(path.join(ROOT, x.from), to) } catch { /* skip */ } }) }
   job.workdir = cwd; const started = Date.now() - 1000
   const args = [...CFG.codex.args]
@@ -349,10 +419,11 @@ function runJob(job) {
   // Codex that exits at once (not installed, not logged in) closes its input early: note it on the job, never crash the engine
   p.stdin.on('error', (e) => add('\n[engine] could not send the prompt to Codex: ' + e.code))
   if (stdin) { p.stdin.write(job.prompt); p.stdin.end() }
-  const t = setTimeout(() => { add('\n[engine] timed out'); p.kill() }, (CFG.codex.timeoutMinutes || 20) * 60000)
+  const t = setTimeout(() => { add('\n[engine] timed out'); p.kill() }, (['reference-hunt', 'reference-check', 'vendor-scrape', 'vendor-tag', 'vendor-discover'].includes(job.type) ? Math.max(job.type === 'vendor-scrape' ? 180 : 90, CFG.codex.timeoutMinutes || 20) : (CFG.codex.timeoutMinutes || 20)) * 60000) // a 100-image hunt needs longer
   p.on('close', (code) => { clearTimeout(t); running.delete(job.id)
     if (local) { try { const n = copyBack(cwd, src, started); add(`\n[engine] copied ${n} file(s) back to ${job.cwd}`); fs.rmSync(cwd, { recursive: true, force: true }) } catch (e) { add('\n[engine] copy back failed: ' + e.message + ' (the files are still in ' + cwd + ')') } }
     const outOk = !job.output || fs.existsSync(path.join(src, job.output))
+    if (job.pauseReq) { job.pauseReq = false; job.status = 'queued'; delete job.startedAt; job.log += '\n[engine] paused by the team: stopped and put back in the queue (it starts again from the beginning)'; saveJobs(); return }
     if (job.cancelReq) return finish(job, 'cancelled', '\n[engine] cancelled by the team')
     finish(job, code === 0 && outOk ? 'done' : 'failed', code === 0 && !outOk ? `\n[engine] Codex finished but ${job.output} was not written.` : '') })
 }
@@ -360,6 +431,13 @@ function runJob(job) {
 function killJob(job) {
   const p = running.get(job.id); if (!p) return false
   job.cancelReq = true
+  if (process.platform === 'win32' && p.pid) { try { spawn('taskkill', ['/pid', String(p.pid), '/T', '/F'], { shell: false }) } catch { p.kill() } } else p.kill()
+  return true
+}
+// pause a running job: stop it and put it back in the queue (not cancelled, not retried)
+function holdJob(job) {
+  const p = running.get(job.id); if (!p) return false
+  job.pauseReq = true
   if (process.platform === 'win32' && p.pid) { try { spawn('taskkill', ['/pid', String(p.pid), '/T', '/F'], { shell: false }) } catch { p.kill() } } else p.kill()
   return true
 }
@@ -375,9 +453,9 @@ function finish(job, status, extra = '') {
   if (status === 'done') { try { afterJob(job) } catch (e) { job.log += '\n[engine] could not read the results: ' + e.message } }
   fs.writeFileSync(path.join(DIR.state, 'jobs', job.id, 'log.txt'), job.log)
   // a failed Codex step is tried once more before the pipeline stops
-  const RETRY = ['asset-tag', 'asset-standardise', 'find-principal', 'research-room', 'find-references', 'compose-moodboard', 'vendor-research', 'make-blank', 'render-room', 'style-references', 'style-brief']
+  const RETRY = ['vendor-discover', 'render-board', 'vendor-scrape', 'vendor-tag', 'reference-check', 'reference-hunt', 'survey-images', 'asset-tag', 'asset-standardise', 'find-principal', 'research-room', 'find-references', 'compose-moodboard', 'vendor-research', 'make-blank', 'render-room', 'style-references', 'style-brief']
   if (status === 'failed' && RETRY.includes(job.type) && (job.attempt || 1) < 2) {
-    try { const again = buildJob(job.type, { projectId: job.projectId, roomId: job.roomId, styleId: job.styleId, assetId: job.assetId, then: job.then }); again.attempt = (job.attempt || 1) + 1; again.retryOf = job.id; jobs.unshift(again) } catch (e) { job.log += '\n[engine] could not retry: ' + e.message }
+    try { const again = buildJob(job.frame ? `${job.type}@${job.frame}` : job.type, { projectId: job.projectId, roomId: job.roomId, styleId: job.styleId, assetId: job.assetId, then: job.then }); again.attempt = (job.attempt || 1) + 1; again.retryOf = job.id; jobs.unshift(again) } catch (e) { job.log += '\n[engine] could not retry: ' + e.message }
   }
   // pipeline: queue the next step when this one worked
   if (status === 'done' && job.then?.length) {
@@ -424,7 +502,7 @@ const KEYF = path.join(DIR.state, 'access-key.txt')
 if (!CFG.accessKey && fs.existsSync(KEYF)) CFG.accessKey = fs.readFileSync(KEYF, 'utf8').trim()
 if (SERVER && !CFG.accessKey) { CFG.accessKey = Array.from({ length: 4 }, () => Math.random().toString(36).slice(2, 6)).join('-'); ensure(DIR.state); fs.writeFileSync(KEYF, CFG.accessKey) }
 const cookieOf = (req, k) => decodeURIComponent((String(req.headers.cookie || '').split(/;\s*/).find((x) => x.startsWith(k + '=')) || '').slice(k.length + 1))
-let crmLink = null // set below, once the routes exist
+let crmLink = null, survey = null, typo = null, refhunt = null, boards = null, vendorImport = null // set below, once the routes exist
 const isLocal = (req) => ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket.remoteAddress) && !req.headers['x-forwarded-for'] && !req.headers['tailscale-user-login']
 const sameOrigin = (req, o) => { try { return new URL(o).host === req.headers.host } catch { return false } }
 app.use((req, res, next) => {
@@ -441,7 +519,7 @@ app.use((req, res, next) => {
   // The key comes as a header, ?k= or the de_k cookie (set by the Connect screen); someone signed in to the test CRM on this server also counts.
   const k = req.headers['x-engine-key'] || req.query.k || cookieOf(req, 'de_k')
   req.engineOk = !CFG.accessKey || isLocal(req) || k === CFG.accessKey || !!crmLink?.userOf(req)
-  if (!req.engineOk && (req.path.startsWith('/api') || req.path.startsWith('/files'))) return res.status(401).json({ error: 'Access key needed', needKey: true })
+  if (!req.engineOk && (req.path.startsWith('/api') || req.path.startsWith('/files') || req.path.startsWith('/thumb'))) return res.status(401).json({ error: 'Access key needed', needKey: true })
   next()
 })
 app.use(express.json({ limit: '4mb' }))
@@ -449,6 +527,17 @@ const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 40 
 const h = (fn) => async (req, res) => { try { const v = await fn(req, res); if (v !== undefined) res.json(v) } catch (e) { res.status(400).json({ error: e.message }) } }
 
 app.use('/files', express.static(ROOT, { dotfiles: 'deny', index: false }))
+{ const TH = path.join(os.tmpdir(), 'AccordDesignEngine-thumbs'); let sharp = null, tried = false, busy = 0; const waiters = []
+  const slot = () => new Promise((r) => { if (busy < 4) { busy++; r() } else waiters.push(r) }), done = () => { const n = waiters.shift(); if (n) n(); else busy-- }
+  app.get(/^\/thumb\/(.+)$/, async (req, res) => {
+    let f; try { f = path.join(ROOT, decodeURIComponent(req.params[0])) } catch { return res.status(400).end() }
+    if (!f.startsWith(ROOT + path.sep) || /(^|[\\/])\./.test(path.relative(ROOT, f)) || !IMG.test(f) || !fs.existsSync(f)) return res.status(404).end()
+    if (!tried) { tried = true; try { sharp = (await import('sharp')).default } catch { sharp = null } }
+    if (!sharp) return res.sendFile(f) // no image tool installed yet: the full photo
+    const st = fs.statSync(f), key = crypto.createHash('sha1').update(f + '|' + st.mtimeMs + '|' + st.size).digest('hex'), out = path.join(TH, key + '.jpg')
+    if (fs.existsSync(out)) return res.set('cache-control', 'private, max-age=604800').sendFile(out)
+    await slot(); try { ensure(TH); await sharp(f, { failOn: 'none' }).rotate().resize(400, 400, { fit: 'inside', withoutEnlargement: true }).flatten({ background: '#ffffff' }).jpeg({ quality: 78 }).toFile(out)
+      res.set('cache-control', 'private, max-age=604800').sendFile(out) } catch { res.sendFile(f) } finally { done() } }) }
 
 app.get('/api/health', h(async () => ({ engine: '0.6.0', root: ROOT, codexCommand: `${CFG.codex.bin} ${CFG.codex.args.join(' ')} ${CFG.codex.imageFlag} <image> … ${CFG.codex.promptFromStdin !== false ? '-' : '"<prompt>"'}`, export: fs.existsSync(EXPORT) ? EXPORT : null, codex: await codexCheck(), jobs: { running: running.size, queued: jobs.filter((j) => j.status === 'queued').length } })))
 
@@ -458,7 +547,7 @@ app.get('/api/accord', h(() => {
 }))
 
 app.get('/api/projects', h(() => listProjects().map((p) => { const x = hydrate(p)
-  return { ...p, roomCount: x.rooms.length, refCount: x.rooms.reduce((s, r) => s + r.principal.length, 0), renderCount: x.rooms.reduce((s, r) => s + r.renders.length, 0),
+  return { ...p, roomCount: x.rooms.length, frameCount: x.rooms.reduce((s, r) => s + r.blank.length, 0), refCount: x.rooms.reduce((s, r) => s + r.principal.length, 0), renderCount: x.rooms.reduce((s, r) => s + r.renders.length, 0),
     cover: x.rooms.flatMap((r) => r.renders.concat(r.principal))[0]?.url || null } })))
 
 app.post('/api/projects', h((req) => {
@@ -478,9 +567,11 @@ app.get('/api/projects/:id', h((req) => { const p = readJson(path.join(projDir(r
 
 app.put('/api/projects/:id', h((req) => {
   const p = readJson(path.join(projDir(req.params.id), 'project.json')); if (!p) throw new Error('Project not found')
+  const before = Object.fromEntries((p.rooms || []).map((r) => [r.id, r])) // frames and Accord room ids stay with their rooms
   const allowed = ['status', 'designer', 'style', 'brief', 'rooms', 'persona', 'palette']
   allowed.forEach((k) => { if (req.body[k] !== undefined) p[k] = req.body[k] })
-  p.rooms = (p.rooms || []).map((r) => ({ id: slug(r.id || r.name), name: String(r.name || '').slice(0, 60), group: r.group || '', style: r.style || '', notes: String(r.notes || '').slice(0, 4000) })).filter((r) => r.id)
+  p.rooms = (p.rooms || []).map((r) => { const id = slug(r.id || r.name), old = before[id] || {}
+    return { id, name: String(r.name || '').slice(0, 60), group: r.group || '', style: r.style || '', notes: String(r.notes || '').slice(0, 4000), ...(old.frames ? { frames: old.frames } : {}), ...(old.crmRoomId ? { crmRoomId: old.crmRoomId } : {}) } }).filter((r) => r.id)
   p.rooms.forEach((r) => roomFolders(p.id, r))
   return hydrate(saveProject(p))
 }))
@@ -504,6 +595,36 @@ app.delete('/api/projects/:id/rooms/:room/:kind/:file', h((req) => {
 }))
 
 // vocabulary
+// a blend: primary style + the essence of a secondary one (made once, with its own brief, style.md and references)
+app.post('/api/vocabulary-blend', h((req) => { const all = flatStyles(), P = all.find((x) => x.id === req.body?.primary && !x.blend && !x.hidden), S = all.find((x) => x.id === req.body?.secondary && !x.blend && !x.hidden)
+  if (!P || !S) throw new Error('Choose a primary and a secondary style'); if (P.role === 'secondary') throw new Error(`${P.name} is a secondary style only`); if (P.id === S.id) throw new Error('The secondary style must be a different one')
+  addBlend(P, S); return flatStyles().find((x) => x.id === `${P.id}--${S.id}`) }))
+function addBlend(P, S) { const sj = path.join(DIR.vocab, 'styles.json'), cur = readJson(sj, { styles: STYLES }), id = `${P.id}--${S.id}`
+  if (!(cur.blends || []).some((b) => b.primary === P.id && b.secondary === S.id)) writeJson(sj, { ...cur, blends: [...(cur.blends || []), { primary: P.id, secondary: S.id, createdAt: now() }] })
+  const d = path.join(DIR.styles, id); ensure(path.join(d, 'render-ref')); ensure(path.join(d, 'moodboard-ref'))
+  if (!fs.existsSync(path.join(d, 'brief.md'))) fs.writeFileSync(path.join(d, 'brief.md'), blendBrief(P, S))
+  if (!fs.existsSync(path.join(d, 'style.md'))) fs.writeFileSync(path.join(d, 'style.md'), blendStyleMd(P, S, readText(path.join(DIR.styles, P.id, 'style.md'), styleMdFor(P)))) }
+// a blend leaves the list; its folder (brief, references) stays
+app.delete('/api/vocabulary-blend/:id', h((req) => { const sj = path.join(DIR.vocab, 'styles.json'), cur = readJson(sj, { styles: STYLES })
+  const blends = (cur.blends || []).filter((b) => `${b.primary}--${b.secondary}` !== req.params.id); if (blends.length === (cur.blends || []).length) throw new Error('Blend not found')
+  writeJson(sj, { ...cur, blends }); return { ok: true } }))
+// delete a style from the list (20 Nov): it is hidden, with its blends; its folder (brief, references) stays and it can
+// be brought back. Old projects that use it keep working.
+const setHidden = (id, hidden) => { const sj = path.join(DIR.vocab, 'styles.json'), cur = readJson(sj, { styles: STYLES }); let hit = false
+  const styles = (cur.styles || STYLES).map((x) => { if (x.id === id) { hit = true; return { ...x, hidden: hidden || undefined } }
+    const subs = (x.subs || []).map((y) => { if (y.id === id) { hit = true; return { ...y, hidden: hidden || undefined } } return y }); return x.subs ? { ...x, subs } : x })
+  if (!hit) throw new Error('Style not found'); writeJson(sj, { ...cur, styles }) }
+app.delete('/api/vocabulary-style/:id', h((req) => { const all = flatStyles(), st = all.find((x) => x.id === req.params.id && !x.blend); if (!st) throw new Error('Style not found')
+  if (all.filter((x) => !x.blend && !x.hidden && x.id !== st.id).length < 1) throw new Error('Keep at least one style'); setHidden(st.id, true); return { ok: true } }))
+// primary (a folder of its own) or secondary only (an essence in other styles' combinations)
+app.put('/api/vocabulary-style/:id/role', h((req) => { const role = req.body?.role === 'secondary' ? 'secondary' : 'primary', sj = path.join(DIR.vocab, 'styles.json'), cur = readJson(sj, { styles: STYLES })
+  if (!(cur.styles || []).some((x) => x.id === req.params.id)) throw new Error('Style not found')
+  if (role === 'secondary' && flatStyles().filter((x) => !x.blend && !x.hidden && !x.parent && x.role !== 'secondary' && x.id !== req.params.id).length < 1) throw new Error('Keep at least one primary style')
+  writeJson(sj, { ...cur, styles: cur.styles.map((x) => (x.id === req.params.id ? { ...x, role: role === 'secondary' ? 'secondary' : undefined } : x)) }); return flatStyles().find((x) => x.id === req.params.id) }))
+app.post('/api/vocabulary-style/:id/restore', h((req) => { setHidden(req.params.id, false); const st = flatStyles().find((x) => x.id === req.params.id)
+  const d = path.join(DIR.styles, st.id); ensure(path.join(d, 'render-ref')); ensure(path.join(d, 'moodboard-ref'))
+  if (!fs.existsSync(path.join(d, 'brief.md'))) fs.writeFileSync(path.join(d, 'brief.md'), briefFor(st)); if (!fs.existsSync(path.join(d, 'style.md'))) fs.writeFileSync(path.join(d, 'style.md'), styleMdFor(st))
+  return st }))
 app.get('/api/vocabulary', h(() => flatStyles().map((s) => { const d = path.join(DIR.styles, s.id)
   return { ...s, brief: readText(path.join(d, 'brief.md')), styleMd: readText(path.join(d, 'style.md')), renderRef: images(path.join(d, 'render-ref')), moodboardRef: images(path.join(d, 'moodboard-ref')) } })))
 app.put('/api/vocabulary/:style', h((req) => {
@@ -529,7 +650,17 @@ app.post('/api/jobs', h((req) => { if (busyRoom(req.body.projectId, req.body.roo
 app.post('/api/jobs/:id/rerun', h((req) => { const o = jobs.find((x) => x.id === req.params.id); if (!o) throw new Error('Job not found')
   const j = buildJob(o.type, { projectId: o.projectId, roomId: o.roomId, styleId: o.styleId, assetId: o.assetId, prompt: req.body?.prompt }); if (req.body?.promptOverride) j.prompt = req.body.promptOverride
   j.rerunOf = o.id; jobs.unshift(j); saveJobs(); pump(); return j }))
-app.post('/api/queue/resume', h(() => { pausedUntil = 0; pauseReason = ''; pump(); return { ok: true } }))
+app.post('/api/queue/resume', h(() => { pausedUntil = 0; pauseReason = ''; setHeld(false); pump(); return { ok: true } }))
+// pause everything: nothing starts by itself; running jobs are stopped and go back to the queue (unless { running: false })
+app.post('/api/queue/pause', h((req) => { setHeld(true); let stopped = 0
+  if (req.body?.running !== false) for (const j of jobs) if (j.status === 'running' && holdJob(j)) stopped++
+  return { ok: true, stopped } }))
+// the queue's state, for the Codex jobs page
+app.get('/api/queue', h(() => ({ held, pausedUntil: pausedUntil > Date.now() ? new Date(pausedUntil).toISOString() : null, pauseReason, draining, max: CFG.maxParallelJobs || 1,
+  running: jobs.filter((j) => j.status === 'running').length, queued: jobs.filter((j) => j.status === 'queued').length })))
+// run one waiting job now, whatever the queue is doing (paused, usage-limit wait, or both slots busy)
+app.post('/api/jobs/:id/run', h((req) => { const j = jobs.find((x) => x.id === req.params.id); if (!j) throw new Error('Job not found')
+  if (j.status !== 'queued') throw new Error('Only a waiting job can be started'); runJob(j); return { ok: true, id: j.id, status: j.status } }))
 app.post('/api/jobs/:id/cancel', h((req) => { const j = jobs.find((x) => x.id === req.params.id); if (!j) throw new Error('Job not found')
   if (j.status === 'queued') { j.status = 'cancelled'; j.finishedAt = now(); saveJobs() } else killJob(j); return { ok: true } }))
 // clear the Codex queue: every waiting job is cancelled; with {running:true} the running ones are stopped too
@@ -548,7 +679,7 @@ app.post('/api/jobs-clear', h((req) => { const st = req.body?.statuses || ['done
 
 // Codex fills a style's render and mood-board references (one style, or every style with { all: true })
 app.post('/api/vocabulary-find', h((req) => {
-  const ids = req.body.all ? flatStyles().map((s) => s.id) : [req.body.styleId]
+  const ids = req.body.all ? flatStyles().filter((s) => !s.hidden).map((s) => s.id) : [req.body.styleId]
   const busy = new Set(jobs.filter((j) => j.type === (req.body.kind === 'brief' ? 'style-brief' : 'style-references') && ['queued', 'running'].includes(j.status)).map((j) => j.styleId))
   const made = ids.filter((id) => !busy.has(id)).map((id) => { const j = buildJob(req.body.kind === 'brief' ? 'style-brief' : 'style-references', { styleId: id }); jobs.unshift(j); return j.id })
   saveJobs(); pump(); return { queued: made.length, skipped: ids.length - made.length }
@@ -567,10 +698,127 @@ app.post('/api/pipeline', h((req) => { const { projectId, roomId, from = PIPELIN
   if (busyRoom(projectId, roomId)) throw new Error('Codex is already working on this room. Wait for it, or cancel it in Codex jobs.')
   let steps = Array.isArray(only) && only.length ? only : PIPELINE.slice(PIPELINE.indexOf(from)); if (to) steps = steps.slice(0, steps.indexOf(to) + 1)
   const pr = readJson(path.join(projDir(projectId), 'project.json')); const d = roomDir(projectId, roomId)
-  if (!images(path.join(d, 'blank')).length && !steps.includes('make-blank')) steps = steps.filter((x) => x !== 'render-room') // no blank view yet: stop at the mood board
+  const blanks = images(path.join(d, 'blank'))
+  if (!blanks.length && !steps.includes('make-blank')) steps = steps.filter((x) => x !== 'render-room') // no blank view yet: stop at the mood board
+  else if (blanks.length > 1) steps = steps.flatMap((x) => (x === 'render-room' ? blanks.map((b) => `render-room@${b.name}`) : [x])) // a render for every frame
   if (!steps.length) throw new Error('Nothing to run')
   const j = buildJob(steps[0], { projectId, roomId, then: steps.slice(1) }); jobs.unshift(j); saveJobs(); pump(); return { ...j, steps, project: pr?.name } }))
 
+// typologies (engine/typology.mjs): every apartment type, its rooms and the frames each room is rendered from
+typo = createTypology({ app, ROOT, readJson, writeJson, ensure, slug, now, h, upload, fetchImage, fileUrl, roomsFor, styles: flatStyles })
+// everyone who took the style survey (Accord experience sessions), with the typology they chose and their styles
+function takers() {
+  const a = readAccord(), projects = listProjects()
+  return (a.sessions || []).filter((s) => s.style1 || s.styleMix || s.persona).map((s) => {
+    const c = a.clients.find((x) => sessionsOf(a, x).some((y) => y.id === s.id)) || null
+    const t = typo.match(s.residence, s.configId, c?.type)
+    const p = projects.find((x) => x.session === s.id) || (c && projects.find((x) => x.bookingId === c.bookingId)) || null
+    return { id: s.id, buyer: s.buyer || c?.name || '', unitRef: s.unitRef || '', residence: s.residence || '', unit: s.unit || c?.unit || '', floor: s.floor || c?.floor || '', updatedAt: s.updatedAt || '',
+      persona: s.persona, palette: s.palette, register: s.register, style: s.style, style1: s.style1, style2: s.style2, style3: s.style3, styleMix: s.styleMix, intensity: s.intensity, intensityPct: s.intensityPct, screen: s.screen,
+      booking: c ? { bookingId: c.bookingId, clientId: c.clientId, unit: c.unit, title: c.title, name: c.name, status: c.status, type: c.type, area: c.area, floor: c.floor, familyProfile: c.familyProfile, purpose: c.purpose } : null,
+      typology: t ? { id: t.id, name: t.name } : null, projectId: p?.id || null }
+  }).sort((x, y) => String(y.updatedAt).localeCompare(String(x.updatedAt)))
+}
+app.get('/api/survey-takers', h(() => ({ takers: takers(), typologies: typo.all().map((t) => ({ id: t.id, name: t.name, frameCount: t.frameCount, readyCount: t.readyCount,
+  frames: t.rooms.flatMap((r) => r.frames.map((f) => ({ room: r.name, name: f.name, image: f.image }))) })) })))
+const STYLE_IDS = () => new Set(flatStyles().map((x) => x.id))
+// a project for one survey taker: the typology's rooms and frames, the survey's styles
+app.post('/api/projects/from-session', h((req) => {
+  const s = takers().find((x) => x.id === req.body?.sessionId); if (!s) throw new Error('Survey session not found')
+  if (s.projectId) return readJson(path.join(projDir(s.projectId), 'project.json'))
+  const tid = req.body?.typologyId || s.typology?.id; if (!tid) throw new Error('Choose the typology for this buyer first')
+  const t = typo.one(tid), b = s.booking || {}
+  let id = safe(`${s.unit || b.unit || s.unitRef || t.name} ${s.buyer || 'buyer'}`); if (fs.existsSync(path.join(projDir(id), 'project.json'))) id = safe(id + ' ' + s.id)
+  // the buyer's highest-ranked primary style, with the essence of their next style, when that combination exists
+  const fl = flatStyles(), ranked = [s.style || slug(s.style1), slug(s.style2), slug(s.style3)].filter(Boolean), isP = (id) => fl.some((x) => x.id === id && !x.blend && !x.hidden && x.role !== 'secondary')
+  const pri = ranked.find(isP) || '', sec = ranked.find((id) => id !== pri && fl.some((x) => x.id === id && !x.hidden)), blend = pri && sec ? `${pri}--${sec}` : ''
+  const ids = STYLE_IDS(), style = ids.has(blend) && !fl.find((x) => x.id === blend)?.hidden ? blend : pri || (ids.has(s.style) ? s.style : '')
+  const p = { id, name: `Residence ${s.unit || b.unit || s.unitRef || ''} · ${s.buyer || b.name || 'Buyer'}`.replace(/\s+·/, ' ·'), client: [b.title, s.buyer || b.name].filter(Boolean).join(' '), bookingId: b.bookingId || '', clientId: b.clientId || '',
+    unit: s.unit || b.unit || '', type: t.name, typology: t.id, area: b.area || t.saleable || '', floor: s.floor || b.floor || '', band: '', status: 'Brief', designer: req.body?.designer || '', createdAt: now(),
+    session: s.id, persona: s.persona || '', palette: s.palette || '', register: s.register || '', sessionScreen: s.screen || '', style, suggestedStyle: style,
+    stylePriorities: s.styleMix || [s.style1, s.style2, s.style3].filter(Boolean).join(' · '), intensity: s.intensity || '', intensityPct: s.intensityPct ?? '',
+    brief: [s.styleMix && `Style survey: ${s.styleMix}`, s.intensity && `Design intensity: ${s.intensity} (${s.intensityPct}% towards maximal)`].filter(Boolean).join('\n\n'), rooms: typo.roomsOf(t.id) }
+  ensure(projDir(id)); p.rooms.forEach((r) => roomFolders(id, r)); const copied = typo.copyFrames(t.id, p, roomDir); saveProject(p)
+  return { ...p, framesCopied: copied }
+}))
+// take the frames (base renders) from the project's typology again: new or changed frames are copied
+app.post('/api/projects/:id/frames', h((req) => { const p = readJson(path.join(projDir(req.params.id), 'project.json')); if (!p) throw new Error('Project not found')
+  const tid = req.body?.typologyId || p.typology || typo.match(p.type)?.id; if (!tid) throw new Error('This project has no typology. Choose one.')
+  const t = typo.one(tid), have = new Set(p.rooms.map((r) => r.id)); p.typology = t.id
+  typo.roomsOf(t.id).forEach((r) => { if (!have.has(r.id)) p.rooms.push(r) }); p.rooms.forEach((r) => roomFolders(p.id, r))
+  const copied = typo.copyFrames(t.id, p, roomDir); saveProject(p); return { ...hydrate(p), framesCopied: copied } }))
+
+// the style survey of the Accord experience (engine/survey.mjs): questions, answer photos, style weights
+// every space of the apartments (the rooms of all typologies, once each), for tagging the survey's photos
+const allSpaces = () => { const seen = new Map(); for (const t of typo.all()) for (const r of t.rooms) if (!seen.has(r.id)) seen.set(r.id, { id: r.id, name: r.name }); return [...seen.values()] }
+survey = createSurvey({ app, ROOT, DIR, HERE, readJson, writeJson, ensure, now, h, upload, fetchImage, spaces: allSpaces })
+// reference images from Pinterest, waiting for approval (engine/refhunt.mjs)
+refhunt = createRefHunt({ app, ROOT, h, readJson, writeJson, ensure, now, fileUrl, survey, SURVEY_STYLES, spaces: allSpaces, fetchImage,
+  pinBrowser: createPinBrowser(process.env.LOCALAPPDATA ? path.join(process.env.LOCALAPPDATA, 'AccordDesignEngine-pinterest') : path.join(os.tmpdir(), 'AccordDesignEngine-pinterest')) })
+// queue the check by hand (also used when a search's check job failed), and apply a decisions.json that is already there
+app.post('/api/references/check/:style', h((req) => { const sid = req.params.style; if (jobs.some((j) => j.type === 'reference-check' && j.styleId === sid && ['queued', 'running'].includes(j.status))) throw new Error('Already checking')
+  const jb = buildJob('reference-check', { styleId: sid }); jobs.unshift(jb); saveJobs(); pump(); return jb }))
+app.post('/api/references/review/:style/apply', h((req) => refhunt.applyCheck(req.params.style)))
+// 23 Nov: mood boards per typology × style × space, and the vendor collection importer
+const queueJob = (type, opts) => { const j = buildJob(type, opts); jobs.unshift(j); saveJobs(); pump(); return j }
+boards = createMoodboards({ app, ROOT, h, upload, readJson, writeJson, ensure, now, fileUrl, A, typo, survey, styles: flatStyles, queue: queueJob, jobs: () => jobs })
+vendorImport = createVendorImport({ app, ROOT, DIR, h, readJson, writeJson, ensure, now, slug, A, fetchImage, queue: queueJob, jobs: () => jobs, fileUrl,
+  // the team's reference photos a vendor search studies: a few of each style's 1st-priority photos
+  studyPhotos: (n) => { const pool = (survey.load().styleData?.pool || survey.load().pool || []).filter((x) => !x.off), by = {}; pool.forEach((x) => { const f = Object.entries(x.styles || {}).sort((a, b) => b[1] - a[1])[0]?.[0]; if (f) (by[f] = by[f] || []).push(x) })
+    const out = []; for (let i = 0; out.length < n && i < 10; i++) for (const k of Object.keys(by)) { const x = by[k][i]; const f = x && survey.imgFile(x.img); if (f && out.length < n) out.push({ file: f, styles: Object.entries(x.styles).sort((a, b) => b[1] - a[1]).map(([s2]) => s2).join(' > '), space: x.space || '' }) }
+    return out },
+  // the scheduled Pinterest search: every style section, through the signed-in Pinterest window (finds wait for approval)
+  searchPinterest: () => Object.keys(SURVEY_STYLES).forEach((sid, i) => setTimeout(() => { try { refhunt.search(sid, 50, app.locals.queueCheck) } catch { /* */ } }, i * 60000)) })
+// 23 Nov, once: (1) the old vendor data and asset library move to _archive/2026-11-23 (nothing is deleted; the library's
+// folder system taxonomy.json stays); (2) Sanath's vendor list is added as sources and collected; (3) the rooms each
+// typology was missing are added (never removed): foyer, utility, pooja, family lounge, study, and the 5 BHK duplex's
+// staircase, upper lounge, home theatre and terrace; rooms with one view get a second.
+{ const MIG = path.join(DIR.state, 'migrations.json'), mg = readJson(MIG, {})
+  if (!mg.vendorsArchived1123) { const arch = path.join(ROOT, '_archive', '2026-11-23'); let moved = 0
+    for (const [from, name, keep] of [[DIR.vendors, 'Vendors', []], [DIR.library, 'Library', ['taxonomy.json', '_taxonomy-flat.json']]]) { if (!fs.existsSync(from)) continue
+      for (const e of fs.readdirSync(from)) { if (keep.includes(e)) continue; const to = path.join(arch, name); ensure(to)
+        try { fs.renameSync(path.join(from, e), path.join(to, e)); moved++ } catch (err) { try { fs.cpSync(path.join(from, e), path.join(to, e), { recursive: true }); fs.rmSync(path.join(from, e), { recursive: true, force: true }); moved++ } catch { console.log('Could not archive ' + e + ': ' + err.message) } } } }
+    A.invalidate(); A.seed(); mg.vendorsArchived1123 = now(); writeJson(MIG, mg); console.log(`Archived the old vendor data and asset library (${moved} item(s)) to _archive/2026-11-23.`) }
+  if (!mg.vendorList1123) { vendorImport.addSources([{ url: 'https://thehouseofthings.com/furniture.html', name: 'The House of Things' }, { url: 'https://objectry.com/collections/furniture', name: 'Objectry' }, { url: 'https://phantomhands.in', name: 'Phantom Hands' }, { url: 'https://www.josmostudio.com', name: 'Josmo Studio' }, { url: 'https://www.gulmoharlane.com/categories/furniture', name: 'Gulmohar Lane' }, { url: 'https://magari.in/collections/armchairs', name: 'Magari' }])
+    mg.vendorList1123 = now(); writeJson(MIG, mg)
+    if (!process.env.SMOKE) setTimeout(() => { try { vendorImport.importAll() } catch (e) { console.log('Vendor import: ' + e.message) } }, 8000) }
+  // 24 Nov, once: collect every vendor site again: fills the photos that the image servers refused on 23 Nov (downloads
+  // are now paced and retried) and reads Gulmohar Lane and Phantom Hands with the engine's own site reader
+  if (!mg.vendorRetry1124) { mg.vendorRetry1124 = now(); writeJson(MIG, mg); if (!process.env.SMOKE) setTimeout(() => { try { vendorImport.importAll() } catch (e) { console.log('Vendor import: ' + e.message) } }, 10000) }
+  // 25 Nov, once: re-rate every collected product next to the team's reference photos (tagging version 2), and collect
+  // every site again for ALL its photos (up to 12 per product, in the vendor's order; Objectry's last run lost its connection)
+  if (!mg.retag1125) { mg.retag1125 = now(); writeJson(MIG, mg); if (!process.env.SMOKE) setTimeout(() => { try { const r = vendorImport.retagAll(); console.log(`Re-rating vendor products: ${r.batches} Codex batch(es)`); vendorImport.importAll() } catch (e) { console.log('Re-rating: ' + e.message) } }, 15000) }
+  // 26 Nov, once (Sanath): products with no photo leave the library (moved to _archive/2026-11-26-no-photo), then Objectry is
+  // collected again (its 112 photo-less products return as soon as their photos download)
+  if (!mg.noPhoto1126) { const n = A.archiveNoPhoto('2026-11-26'); mg.noPhoto1126 = now(); writeJson(MIG, mg); console.log(`Moved ${n} product(s) without a photo to _archive/2026-11-26-no-photo.`)
+    if (!process.env.SMOKE) setTimeout(() => { try { vendorImport.importOne('objectry-com') } catch (e) { console.log('Objectry: ' + e.message) } }, 12000) }
+  // 26 Nov, once (Sanath): every primary style gets every other style as a secondary (Contemporary + Modern, + Mid-Century
+  // Modern, + Traditional, + Farm House, + Biophilic …); a style is never its own secondary. Existing blends are kept.
+  if (!mg.allBlends1126) { let n = 0; const all = flatStyles().filter((x) => !x.blend && !x.hidden && !x.parent)
+    for (const P of all.filter((x) => x.role !== 'secondary')) for (const S of all) if (S.id !== P.id && !flatStyles().some((b) => b.id === `${P.id}--${S.id}` && !b.hidden)) { try { addBlend(P, S); n++ } catch (e) { console.log('Blend ' + P.id + '--' + S.id + ': ' + e.message) } }
+    mg.allBlends1126 = now(); writeJson(MIG, mg); if (n) console.log(`Added ${n} style combination(s).`) }
+  if (!mg.typologyRooms1123) { typo.all(); const F = path.join(ROOT, 'Typologies', 'typologies.json'), T = readJson(F)
+    if (T?.typologies) { const R = (id, name, group, views = ['Main view']) => ({ id, name, group, frames: views.map((n, i) => ({ id: 'f' + (i + 1), name: n })) })
+      const ADD = { all: [['foyer', R('foyer', 'Foyer', 'Transitional', ['From the entrance', 'Towards the entrance']), null], ['pooja', R('pooja', 'Pooja', 'Secondary'), 'dining'], ['utility', R('utility', 'Utility', 'Secondary'), 'kitchen']],
+        big: [['family-lounge', R('family-lounge', 'Family lounge', 'Primary', ['Main view', 'Towards the windows']), 'living'], ['study', R('study', 'Study', 'Primary', ['Towards the desk', 'From the desk'])]],
+        duplex: [['staircase', R('staircase', 'Staircase / double height', 'Transitional', ['From below', 'From the upper landing']), 'passage'], ['upper-lounge', R('upper-lounge', 'Upper lounge', 'Primary', ['Main view', 'Towards the stair']), 'staircase'],
+          ['home-theatre', R('home-theatre', 'Home theatre', 'Primary', ['Towards the screen', 'From the screen'])], ['terrace', R('terrace', 'Terrace', 'Transitional', ['Towards the view', 'Towards the house']), 'balcony']] }
+      let added = 0
+      for (const t of T.typologies) { const list = [...ADD.all, ...(Number(t.bhk) >= 4 ? ADD.big : []), ...(Number(t.bhk) >= 5 ? ADD.duplex : [])]
+        for (const [id, room, after] of list) { if (t.rooms.some((r) => r.id === id)) continue; const i = after === null ? -1 : t.rooms.findIndex((r) => r.id === after); t.rooms.splice(after === null ? 0 : i >= 0 ? i + 1 : t.rooms.length, 0, room); added++ }
+        t.rooms.forEach((r) => { if (r.frames.length === 1 && /bedroom/.test(r.id)) { r.frames.push({ id: 'f2', name: 'From the bed' }); added++ } })
+        if (t.id === '5bhk' && /full floor/i.test(t.name)) t.name = '5 BHK Duplex' }
+      T.updatedAt = now(); writeJson(F, T); console.log(`Typologies: added ${added} room(s) / view(s).`) }
+    mg.typologyRooms1123 = now(); writeJson(MIG, mg) } }
+if (process.env.SMOKE) app.post('/api/jobs-apply-test', h((req) => { const jb = jobs.find((x) => x.id === req.body?.id); if (!jb) throw new Error('No job'); afterJob(jb); return { ok: true } })) // tests only
+app.locals.queueCheck = (sid) => { if (jobs.some((j) => j.type === 'reference-check' && j.styleId === sid && ['queued', 'running'].includes(j.status))) return
+  jobs.unshift(buildJob('reference-check', { styleId: sid })); saveJobs(); pump() }
+// "find for every style": one job per survey style
+// {style} one style · {space: 'living'} one space · {spaces: true} the eight spaces · {} every style
+app.post('/api/references/hunt', h((req) => { const sids = req.body?.space ? ['space-' + req.body.space] : req.body?.spaces ? HUNT_SPACES.map((x) => 'space-' + x[0]) : req.body?.style ? [req.body.style] : Object.keys(SURVEY_STYLES), made = []
+  for (const sid of sids) { if (jobs.some((j) => j.type === 'reference-hunt' && j.styleId === sid && ['queued', 'running'].includes(j.status))) continue
+    const j = buildJob('reference-hunt', { styleId: sid, prompt: String(req.body?.count || 100) }); jobs.unshift(j); made.push(j) }
+  saveJobs(); pump(); return { queued: made.length, jobs: made.map((j) => ({ id: j.id, styleId: j.styleId })) } }))
 // the test copy of Accord CRM on this server, and the link between Accord Design and the engine (engine/crm.mjs)
 crmLink = createCrm({ app, express, ROOT, readJson, writeJson, ensure, safe, slug, now, h, fileUrl, A, readAccord: readAccordExport, listProjects, hydrate, saveProject, projDir, roomFolders, roomsFor, STYLES })
 
@@ -592,7 +840,7 @@ function autorun() {
   let n = 0
   for (const t of plan.tasks) {
     try {
-      if (t.kind === 'style-references' || t.kind === 'style-brief') (t.all ? flatStyles().map((s) => s.id) : t.styles || []).forEach((id) => { jobs.unshift(buildJob(t.kind, { styleId: id })); n++ })
+      if (t.kind === 'style-references' || t.kind === 'style-brief') (t.all ? flatStyles().filter((s) => !s.hidden).map((s) => s.id) : t.styles || []).forEach((id) => { jobs.unshift(buildJob(t.kind, { styleId: id })); n++ })
       if (t.kind === 'pipeline') { const steps = t.steps?.length ? t.steps : PIPELINE; jobs.unshift(buildJob(steps[0], { projectId: t.projectId, roomId: t.roomId, then: steps.slice(1) })); n++ }
     } catch (e) { console.log('autorun: skipped a task: ' + e.message) }
   }
@@ -604,7 +852,7 @@ try { autorun() } catch (e) { console.log('autorun failed: ' + e.message) }
 // progress of the whole queue, for the Overview
 app.get('/api/summary', h(() => { const c = {}; jobs.forEach((j) => { c[j.status] = (c[j.status] || 0) + 1 })
   const active = jobs.filter((j) => j.status === 'running').map((j) => ({ id: j.id, label: j.label, room: j.roomId, project: j.projectId, startedAt: j.startedAt }))
-  return { counts: c, pausedUntil: pausedUntil > Date.now() ? new Date(pausedUntil).toISOString() : null, pauseReason, active, recentFailed: jobs.filter((j) => j.status === 'failed').slice(0, 8).map((j) => ({ id: j.id, label: j.label, room: j.roomId, tail: (j.log || '').slice(-300) })) } }))
+  return { counts: c, held, pausedUntil: pausedUntil > Date.now() ? new Date(pausedUntil).toISOString() : null, pauseReason, active, recentFailed: jobs.filter((j) => j.status === 'failed').slice(0, 8).map((j) => ({ id: j.id, label: j.label, room: j.roomId, tail: (j.log || '').slice(-300) })) } }))
 
 app.get('/api/server', h((req) => { // how to reach this engine from the other laptops (the key only for this laptop's own screen)
   const ips = Object.values(os.networkInterfaces()).flat().filter((i) => i && i.family === 'IPv4' && !i.internal).map((i) => i.address)

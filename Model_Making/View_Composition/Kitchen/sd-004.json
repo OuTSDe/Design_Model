@@ -1,0 +1,77 @@
+{
+  "photo": "sd-004",
+  "space": "Kitchen",
+  "file": "Style_Data/Mid-Century Modern/image_004/image_004.jpg",
+  "styles": {
+    "1st": "Mid-Century Modern",
+    "2nd": "Contemporary",
+    "3rd": "Modern"
+  },
+  "view_type": "room",
+  "image": {
+    "width_px": 736,
+    "height_px": 981,
+    "aspect": "3:4",
+    "orientation": "portrait"
+  },
+  "perspective": {
+    "type": "one-point",
+    "vanishing_points": [
+      {
+        "x": 0.5,
+        "y": 0.48
+      }
+    ],
+    "horizon_y": 0.48,
+    "horizon_basis": "horizon read on the contact sheet against the ¼-½-¾ ticks, from where receding floor/ceiling/counter lines converge"
+  },
+  "camera": {
+    "height_mm": 1200,
+    "height_basis": "horizon at y≈0.48 read against known heights (counter 900, sofa back 800, table 750, door head 2100)",
+    "pitch_deg": 0.0,
+    "roll_deg": 0,
+    "vertical_correction": true,
+    "shift_or_crop": false,
+    "lens_mm_35eq": 28.0,
+    "lens_band": "natural",
+    "hfov_deg": 46.4,
+    "lens_basis": "visual band (stretch of corners, depth compression) per INSTRUCTIONS step 5",
+    "distance_to_subject_mm": 5000,
+    "position_in_room": "end of kitchen counter looking along it into living",
+    "facing": "end of kitchen counter looking along it into living",
+    "offset_from_axis": "near axis"
+  },
+  "framing": {
+    "subject": "end of kitchen counter looking along it into living",
+    "subject_position": null,
+    "composition_rule": [
+      "leading lines",
+      "one-point depth"
+    ],
+    "layers": null,
+    "edge_crops": null,
+    "visible_share": null,
+    "leading_lines": "yes",
+    "negative_space": null,
+    "balance": null
+  },
+  "light": null,
+  "rhino": {
+    "lens": 28.0,
+    "cam_z": 1200,
+    "tgt_z": 1200,
+    "two_point_perspective": true,
+    "aspect": "3:4",
+    "render_px": [
+      1500,
+      2000
+    ],
+    "recipe": "End of kitchen counter looking along it into living; camera 1200 mm, level, 28 mm, portrait 3:4."
+  },
+  "fits_frames": [
+    "Kitchen · Main view"
+  ],
+  "confidence": "medium",
+  "checked": "not yet",
+  "notes": "Read from the Style_Data contact sheet (27 Nov 2026). Distance is a typical value for the view type; light, layers and crops were not recorded in this pass."
+}

@@ -1,0 +1,65 @@
+{
+  "id": "objectry-com-arch-console-o9oq",
+  "category": "furniture/tables/console",
+  "vendor_id": "objectry-com",
+  "fields": {
+    "name": "Arch Console",
+    "model": "WCACAC11",
+    "collection": "Console",
+    "price_inr": 29950,
+    "price_unit": "piece",
+    "price_type": "MRP",
+    "colours_available": [
+      "Black",
+      "Gray"
+    ],
+    "availability": "In stock",
+    "url": "https://objectry.com/products/arch-console",
+    "notes": "Arch Console is sleek storage for an entryway or living room. Its comfortable size makes it easy to put in a corridor to accessorise. The matte black further makes it easier to blend with a modern minimal home. \nNo. of items: 1U = 1N"
+  },
+  "source": "vendor-site",
+  "createdAt": "2026-11-23T09:08:26.211Z",
+  "updatedAt": "2026-11-23T09:20:07.404Z",
+  "ai": {
+    "styles": {
+      "modern": 0.84,
+      "contemporary": 0.84,
+      "mid-century-modern": 0.84,
+      "traditional": 0.18,
+      "farm-house": 0.22,
+      "biophilic": 0.38
+    },
+    "best_styles": [
+      "contemporary",
+      "modern",
+      "mid-century-modern"
+    ],
+    "not_for": [
+      "traditional"
+    ],
+    "rooms": [
+      "passage",
+      "living",
+      "bedroom"
+    ],
+    "colours": [
+      "#A9744D",
+      "#C19A78",
+      "#F1EAE1"
+    ],
+    "materials": [
+      "wood"
+    ],
+    "keywords": [
+      "arched",
+      "rounded",
+      "light",
+      "minimal",
+      "sculptural"
+    ],
+    "description": "A sculptural console with a warm, contemporary profile and considered material presence.",
+    "fields_found": {},
+    "taggedAt": "2026-11-23T09:20:07.400Z",
+    "job": "JMWT1RK0RY9"
+  }
+}

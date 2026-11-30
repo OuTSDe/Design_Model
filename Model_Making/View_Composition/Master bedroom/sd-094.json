@@ -1,0 +1,80 @@
+{
+  "photo": "sd-094",
+  "space": "Master bedroom",
+  "file": "Style_Data/Contemporary/image_094/image_094.jpg",
+  "styles": {
+    "1st": "Contemporary",
+    "2nd": "Biophilic",
+    "3rd": "Modern"
+  },
+  "view_type": "vignette",
+  "image": {
+    "width_px": 736,
+    "height_px": 981,
+    "aspect": "3:4",
+    "orientation": "portrait"
+  },
+  "perspective": {
+    "type": "one-point",
+    "vanishing_points": [
+      {
+        "x": 0.5,
+        "y": 0.4
+      }
+    ],
+    "horizon_y": 0.4,
+    "horizon_basis": "horizon read on the contact sheet against the ¼-½-¾ ticks, from where receding floor/ceiling/counter lines converge"
+  },
+  "camera": {
+    "height_mm": 1300,
+    "height_basis": "horizon at y≈0.40 read against known heights (counter 900, sofa back 800, table 750, door head 2100)",
+    "pitch_deg": 0.0,
+    "roll_deg": 0,
+    "vertical_correction": true,
+    "shift_or_crop": false,
+    "lens_mm_35eq": 35.0,
+    "lens_band": "natural",
+    "hfov_deg": 37.8,
+    "lens_basis": "visual band (stretch of corners, depth compression) per INSTRUCTIONS step 5",
+    "distance_to_subject_mm": 3000,
+    "position_in_room": "from foot of bed",
+    "facing": "from foot of bed, square on to niche wall",
+    "offset_from_axis": "near axis"
+  },
+  "framing": {
+    "subject": "from foot of bed, square on to niche wall",
+    "subject_position": null,
+    "composition_rule": [
+      "centred",
+      "rule of thirds"
+    ],
+    "layers": null,
+    "edge_crops": null,
+    "visible_share": null,
+    "leading_lines": null,
+    "negative_space": null,
+    "balance": null
+  },
+  "light": null,
+  "rhino": {
+    "lens": 35.0,
+    "cam_z": 1300,
+    "tgt_z": 1300,
+    "two_point_perspective": true,
+    "aspect": "3:4",
+    "render_px": [
+      1500,
+      2000
+    ],
+    "recipe": "From foot of bed, square on to niche wall; camera 1300 mm, level, 35 mm, portrait 3:4."
+  },
+  "fits_frames": [
+    "Master bedroom · Towards the bed",
+    "Master bedroom · From the bed",
+    "Bedroom 2 · Main view",
+    "Bedroom 3 · Main view"
+  ],
+  "confidence": "medium",
+  "checked": "not yet",
+  "notes": "Read from the Style_Data contact sheet (27 Nov 2026). Distance is a typical value for the view type; light, layers and crops were not recorded in this pass."
+}

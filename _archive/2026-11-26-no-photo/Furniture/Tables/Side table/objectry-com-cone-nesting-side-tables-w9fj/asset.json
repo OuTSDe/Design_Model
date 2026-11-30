@@ -1,0 +1,19 @@
+{
+  "id": "objectry-com-cone-nesting-side-tables-w9fj",
+  "category": "furniture/tables/side-table",
+  "vendor_id": "objectry-com",
+  "fields": {
+    "name": "Cone Nesting Side Tables",
+    "model": "WVNTCS11",
+    "collection": "Table",
+    "price_inr": 47750,
+    "price_unit": "piece",
+    "price_type": "MRP",
+    "availability": "In stock",
+    "url": "https://objectry.com/products/cone-nesting-side-tables",
+    "notes": "Classic in its form, the Cone Nesting Side Tables is are meant to be docked next to a wing chair or a sofa. Its strong design creates an anchor point that’s much needed in corners. The slight edge on the tables prevent things from falling over. \nNo. of items: 1U = 1N"
+  },
+  "source": "vendor-site",
+  "createdAt": "2026-11-23T09:08:13.641Z",
+  "updatedAt": "2026-11-23T09:08:13.641Z"
+}

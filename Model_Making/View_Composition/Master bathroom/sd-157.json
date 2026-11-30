@@ -1,0 +1,77 @@
+{
+  "photo": "sd-157",
+  "space": "Master bathroom",
+  "file": "Style_Data/Modern/image_157/image_157.jpg",
+  "styles": {
+    "1st": "Modern",
+    "2nd": "Contemporary",
+    "3rd": ""
+  },
+  "view_type": "room",
+  "image": {
+    "width_px": 736,
+    "height_px": 1308,
+    "aspect": "9:16",
+    "orientation": "portrait"
+  },
+  "perspective": {
+    "type": "one-point",
+    "vanishing_points": [
+      {
+        "x": 0.5,
+        "y": 0.48
+      }
+    ],
+    "horizon_y": 0.48,
+    "horizon_basis": "horizon read on the contact sheet against the ¼-½-¾ ticks, from where receding floor/ceiling/counter lines converge"
+  },
+  "camera": {
+    "height_mm": 1300,
+    "height_basis": "horizon at y≈0.48 read against known heights (counter 900, sofa back 800, table 750, door head 2100)",
+    "pitch_deg": 0.0,
+    "roll_deg": 0,
+    "vertical_correction": true,
+    "shift_or_crop": false,
+    "lens_mm_35eq": 24.0,
+    "lens_band": "wide",
+    "hfov_deg": 53.1,
+    "lens_basis": "visual band (stretch of corners, depth compression) per INSTRUCTIONS step 5",
+    "distance_to_subject_mm": 5000,
+    "position_in_room": "in doorway",
+    "facing": "in doorway, square on to WC wall",
+    "offset_from_axis": "near axis"
+  },
+  "framing": {
+    "subject": "in doorway, square on to WC wall",
+    "subject_position": null,
+    "composition_rule": [
+      "frame within frame"
+    ],
+    "layers": null,
+    "edge_crops": null,
+    "visible_share": null,
+    "leading_lines": null,
+    "negative_space": null,
+    "balance": null
+  },
+  "light": null,
+  "rhino": {
+    "lens": 24.0,
+    "cam_z": 1300,
+    "tgt_z": 1300,
+    "two_point_perspective": true,
+    "aspect": "9:16",
+    "render_px": [
+      1350,
+      2400
+    ],
+    "recipe": "In doorway, square on to WC wall; camera 1300 mm, level, 24 mm, portrait 9:16."
+  },
+  "fits_frames": [
+    "Master bathroom · Main view",
+    "Bathroom 2 · Main view"
+  ],
+  "confidence": "medium",
+  "checked": "not yet",
+  "notes": "Read from the Style_Data contact sheet (27 Nov 2026). Distance is a typical value for the view type; light, layers and crops were not recorded in this pass."
+}

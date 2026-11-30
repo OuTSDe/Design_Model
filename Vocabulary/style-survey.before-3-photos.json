@@ -1,0 +1,1620 @@
+{
+  "set": 2,
+  "styles": {
+    "modern": "Modern",
+    "contemporary": "Contemporary",
+    "mid-century-modern": "Mid-Century Modern",
+    "farm-house": "Farm House",
+    "industrial": "Industrial",
+    "traditional": "Traditional",
+    "biophilic": "Biophilic"
+  },
+  "questions": [
+    {
+      "label": "01 · The first room",
+      "title": "The first room",
+      "text": "You walk into three living rooms. Which one would you stay in?",
+      "opts": [
+        {
+          "img": "sq1-a",
+          "text": "Clean lines, a low sofa, glass and steel, one bold artwork on a plain wall.",
+          "find": "modern living room clean lines low sofa glass steel bold artwork",
+          "styles": {
+            "modern": 3,
+            "contemporary": 2,
+            "industrial": 1
+          },
+          "scores": {
+            "HOST": 3,
+            "SEEKER": 1,
+            "SETTLER": 0
+          }
+        },
+        {
+          "img": "sq1-b",
+          "text": "Warm walnut, a curved armchair, a brass floor lamp and shelves of records.",
+          "find": "mid century modern living room walnut curved armchair brass floor lamp records",
+          "styles": {
+            "mid-century-modern": 3,
+            "contemporary": 1,
+            "traditional": 1
+          },
+          "scores": {
+            "HOST": 1,
+            "SEEKER": 3,
+            "SETTLER": 1
+          }
+        },
+        {
+          "img": "sq1-c",
+          "text": "Plants on every ledge, linen and rattan, light falling through leaves.",
+          "find": "biophilic living room plants linen rattan dappled light",
+          "styles": {
+            "biophilic": 3,
+            "farm-house": 2,
+            "traditional": 1
+          },
+          "scores": {
+            "HOST": 0,
+            "SEEKER": 0,
+            "SETTLER": 3
+          }
+        }
+      ]
+    },
+    {
+      "label": "02 · The material",
+      "title": "The material",
+      "text": "Run your hand along a wall or a table. Which surface feels like home?",
+      "opts": [
+        {
+          "img": "sq2-a",
+          "text": "Exposed brick, raw concrete and blackened steel.",
+          "find": "industrial interior exposed brick raw concrete black steel",
+          "styles": {
+            "industrial": 3,
+            "modern": 2
+          },
+          "scores": {
+            "HOST": 2,
+            "SEEKER": 3,
+            "SETTLER": 0
+          }
+        },
+        {
+          "img": "sq2-b",
+          "text": "Soft plaster, warm oak, honed stone and textured fabric.",
+          "find": "contemporary interior soft plaster warm oak honed stone textured fabric",
+          "styles": {
+            "contemporary": 3,
+            "modern": 1,
+            "biophilic": 1
+          },
+          "scores": {
+            "HOST": 3,
+            "SEEKER": 0,
+            "SETTLER": 1
+          }
+        },
+        {
+          "img": "sq2-c",
+          "text": "Carved teak, polished brass and hand-woven textiles.",
+          "find": "traditional indian interior carved teak brass handwoven textiles",
+          "styles": {
+            "traditional": 3,
+            "mid-century-modern": 1,
+            "farm-house": 1
+          },
+          "scores": {
+            "HOST": 0,
+            "SEEKER": 1,
+            "SETTLER": 3
+          }
+        }
+      ]
+    },
+    {
+      "label": "03 · The colour",
+      "title": "The colour",
+      "text": "Which colours could you live with every single day?",
+      "opts": [
+        {
+          "img": "sq3-a",
+          "text": "Black, white and grey, with one strong accent.",
+          "find": "modern monochrome interior black white grey one colour accent",
+          "styles": {
+            "modern": 3,
+            "industrial": 2,
+            "contemporary": 1
+          },
+          "scores": {
+            "HOST": 3,
+            "SEEKER": 2,
+            "SETTLER": 0
+          }
+        },
+        {
+          "img": "sq3-b",
+          "text": "Mustard, teal and burnt orange against warm wood.",
+          "find": "mid century modern interior mustard teal burnt orange teak",
+          "styles": {
+            "mid-century-modern": 3,
+            "traditional": 1,
+            "industrial": 1
+          },
+          "scores": {
+            "HOST": 0,
+            "SEEKER": 3,
+            "SETTLER": 1
+          }
+        },
+        {
+          "img": "sq3-c",
+          "text": "Terracotta, sage, oatmeal and natural wood.",
+          "find": "farmhouse interior terracotta sage oatmeal natural wood",
+          "styles": {
+            "farm-house": 3,
+            "industrial": 1
+          },
+          "scores": {
+            "HOST": 0,
+            "SEEKER": 1,
+            "SETTLER": 3
+          }
+        }
+      ]
+    },
+    {
+      "label": "04 · The dinner",
+      "title": "The dinner",
+      "text": "Friends are coming for dinner. Which table do you set?",
+      "opts": [
+        {
+          "img": "sq4-a",
+          "text": "A long reclaimed-wood table, mismatched chairs, the kitchen open to the room.",
+          "find": "farmhouse dining reclaimed wood table mismatched chairs open kitchen",
+          "styles": {
+            "farm-house": 3,
+            "industrial": 2,
+            "traditional": 1
+          },
+          "scores": {
+            "HOST": 0,
+            "SEEKER": 2,
+            "SETTLER": 3
+          }
+        },
+        {
+          "img": "sq4-b",
+          "text": "A round marble table under a sculptural pendant light.",
+          "find": "contemporary dining round marble table sculptural pendant",
+          "styles": {
+            "contemporary": 3,
+            "mid-century-modern": 1,
+            "modern": 1
+          },
+          "scores": {
+            "HOST": 3,
+            "SEEKER": 1,
+            "SETTLER": 0
+          }
+        },
+        {
+          "img": "sq4-c",
+          "text": "A heavy carved table, silver serving dishes and family heirlooms.",
+          "find": "traditional dining room carved wood table silver heirlooms",
+          "styles": {
+            "traditional": 3,
+            "farm-house": 2
+          },
+          "scores": {
+            "HOST": 0,
+            "SEEKER": 0,
+            "SETTLER": 3
+          }
+        }
+      ]
+    },
+    {
+      "label": "05 · The weekend corner",
+      "title": "The weekend corner",
+      "text": "It is Sunday afternoon. Where do you sit and read?",
+      "opts": [
+        {
+          "img": "sq5-a",
+          "text": "A window seat looking into a garden, plants all around.",
+          "find": "biophilic window seat garden view plants reading nook",
+          "styles": {
+            "biophilic": 3,
+            "farm-house": 1
+          },
+          "scores": {
+            "HOST": 0,
+            "SEEKER": 0,
+            "SETTLER": 3
+          }
+        },
+        {
+          "img": "sq5-b",
+          "text": "A leather armchair under a factory pendant, books on metal shelves.",
+          "find": "industrial reading corner leather armchair factory pendant metal shelving",
+          "styles": {
+            "industrial": 3,
+            "modern": 1
+          },
+          "scores": {
+            "HOST": 1,
+            "SEEKER": 3,
+            "SETTLER": 0
+          }
+        },
+        {
+          "img": "sq5-c",
+          "text": "A low teak lounge chair, a sunburst clock and a shelf of ceramics.",
+          "find": "mid century modern reading corner teak lounge chair sunburst clock ceramics",
+          "styles": {
+            "mid-century-modern": 3,
+            "contemporary": 1,
+            "modern": 1
+          },
+          "scores": {
+            "HOST": 2,
+            "SEEKER": 3,
+            "SETTLER": 0
+          }
+        }
+      ]
+    },
+    {
+      "label": "06 · The window",
+      "title": "The window",
+      "text": "Which window would you like to wake up to?",
+      "opts": [
+        {
+          "img": "sq6-a",
+          "text": "Floor-to-ceiling glass in slim black frames, the city below.",
+          "find": "modern bedroom floor to ceiling glass slim black frames city view",
+          "styles": {
+            "modern": 3,
+            "contemporary": 1
+          },
+          "scores": {
+            "HOST": 3,
+            "SEEKER": 0,
+            "SETTLER": 0
+          }
+        },
+        {
+          "img": "sq6-b",
+          "text": "Wooden shutters and a carved arch opening onto a courtyard.",
+          "find": "traditional indian bedroom wooden shutters carved arch courtyard",
+          "styles": {
+            "traditional": 3,
+            "farm-house": 2
+          },
+          "scores": {
+            "HOST": 0,
+            "SEEKER": 0,
+            "SETTLER": 3
+          }
+        },
+        {
+          "img": "sq6-c",
+          "text": "A green wall and a skylight: the garden comes inside.",
+          "find": "biophilic bedroom living green wall skylight indoor garden",
+          "styles": {
+            "biophilic": 3,
+            "modern": 1,
+            "farm-house": 1
+          },
+          "scores": {
+            "HOST": 1,
+            "SEEKER": 0,
+            "SETTLER": 3
+          }
+        }
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "axis": "warmth",
+      "title": "Warmth",
+      "text": "You walk into a room for the first time. Which one keeps you there?",
+      "a": {
+        "img": "warm-a",
+        "caption": "Pale, even, quiet",
+        "find": "calm pale interior even daylight white walls"
+      },
+      "b": {
+        "img": "warm-b",
+        "caption": "Wood, lamplight, shadow",
+        "find": "warm moody interior wood panelling lamplight shadows"
+      },
+      "maximal": "b",
+      "weight": 2
+    },
+    {
+      "axis": "density",
+      "title": "Density",
+      "text": "A room you admire. What do you notice first?",
+      "a": {
+        "img": "dens-a",
+        "caption": "What is not there",
+        "find": "minimal interior empty space few objects"
+      },
+      "b": {
+        "img": "dens-b",
+        "caption": "How much is in it",
+        "find": "layered collected interior many objects art books"
+      },
+      "maximal": "b",
+      "weight": 3
+    },
+    {
+      "axis": "density",
+      "title": "The shelves",
+      "text": "Look at the shelves in your home. What is on them?",
+      "a": {
+        "img": "vp-shelf-a",
+        "caption": "A few things, well spaced",
+        "find": "minimal open shelving few ceramics well spaced"
+      },
+      "b": {
+        "img": "vp-shelf-b",
+        "caption": "Every inch, collected over years",
+        "find": "full bookshelf collected objects art books layered"
+      },
+      "maximal": "b",
+      "weight": 3
+    },
+    {
+      "axis": "density",
+      "title": "The walls",
+      "text": "The walls of your living room. Which do you want?",
+      "a": {
+        "img": "vp-wall-a",
+        "caption": "Plain plaster, one artwork",
+        "find": "plain plaster wall single artwork minimal living room"
+      },
+      "b": {
+        "img": "vp-wall-b",
+        "caption": "Pattern, colour and a gallery of frames",
+        "find": "maximalist gallery wall patterned wallpaper colourful living room"
+      },
+      "maximal": "b",
+      "weight": 2
+    },
+    {
+      "axis": "indiaRoot",
+      "title": "Rootedness",
+      "text": "Which of these rooms could only belong to one place?",
+      "a": {
+        "img": "root-a",
+        "caption": "Could be anywhere",
+        "find": "international contemporary interior neutral"
+      },
+      "b": {
+        "img": "root-b",
+        "caption": "Could only be here",
+        "find": "indian interior regional craft materials courtyard"
+      },
+      "maximal": "b",
+      "weight": 1
+    },
+    {
+      "axis": "formality",
+      "title": "Formality",
+      "text": "At the end of a long day, how should the room receive you?",
+      "a": {
+        "img": "form-a",
+        "caption": "Everything in its place",
+        "find": "ordered formal interior symmetrical tidy"
+      },
+      "b": {
+        "img": "form-b",
+        "caption": "It adjusts to you",
+        "find": "relaxed lived in interior cushions throws informal"
+      },
+      "maximal": "b",
+      "weight": 1
+    },
+    {
+      "axis": "objectDom",
+      "title": "The object",
+      "text": "Someone leaves your home. What do they describe to a friend?",
+      "a": {
+        "img": "obj-a",
+        "caption": "The space itself",
+        "find": "architectural interior volume light space"
+      },
+      "b": {
+        "img": "obj-b",
+        "caption": "Something in it",
+        "find": "statement object sculptural chair art piece interior"
+      },
+      "maximal": "b",
+      "weight": 2
+    }
+  ],
+  "version": 1,
+  "updatedAt": "2026-11-18T09:32:02.985Z",
+  "pool": [
+    {
+      "img": "sd-001",
+      "file": "Mid-Century Modern/image_001/image_001.jpg",
+      "folder": "Mid-Century Modern",
+      "styles": {
+        "mid-century-modern": 3,
+        "modern": 2,
+        "contemporary": 1
+      }
+    },
+    {
+      "img": "sd-002",
+      "file": "Mid-Century Modern/image_002/image_002.jpg",
+      "folder": "Mid-Century Modern",
+      "styles": {
+        "mid-century-modern": 3,
+        "modern": 2,
+        "biophilic": 1
+      }
+    },
+    {
+      "img": "sd-003",
+      "file": "Modern/image_003/image_003.jpg",
+      "folder": "Modern",
+      "styles": {
+        "modern": 3,
+        "mid-century-modern": 2,
+        "contemporary": 1
+      }
+    },
+    {
+      "img": "sd-004",
+      "file": "Mid-Century Modern/image_004/image_004.jpg",
+      "folder": "Mid-Century Modern",
+      "styles": {
+        "mid-century-modern": 3,
+        "contemporary": 2,
+        "modern": 1
+      }
+    },
+    {
+      "img": "sd-005",
+      "file": "Modern/image_005/image_005.jpg",
+      "folder": "Modern",
+      "styles": {
+        "modern": 3,
+        "mid-century-modern": 2,
+        "industrial": 1
+      }
+    },
+    {
+      "img": "sd-006",
+      "file": "Contemporary/image_006/image_006.jpg",
+      "folder": "Contemporary",
+      "styles": {
+        "contemporary": 3,
+        "modern": 2,
+        "mid-century-modern": 1
+      }
+    },
+    {
+      "img": "sd-007",
+      "file": "Mid-Century Modern/image_007/image_007.jpg",
+      "folder": "Mid-Century Modern",
+      "styles": {
+        "mid-century-modern": 3,
+        "contemporary": 2,
+        "modern": 1
+      }
+    },
+    {
+      "img": "sd-008",
+      "file": "Mid-Century Modern/image_008/image_008.jpg",
+      "folder": "Mid-Century Modern",
+      "styles": {
+        "mid-century-modern": 3,
+        "modern": 2,
+        "contemporary": 1
+      }
+    },
+    {
+      "img": "sd-009",
+      "file": "Mid-Century Modern/image_009/image_009.jpg",
+      "folder": "Mid-Century Modern",
+      "styles": {
+        "mid-century-modern": 3,
+        "traditional": 2,
+        "modern": 1
+      }
+    },
+    {
+      "img": "sd-010",
+      "file": "Contemporary/image_010/image_010.jpg",
+      "folder": "Contemporary",
+      "styles": {
+        "contemporary": 3,
+        "mid-century-modern": 2,
+        "modern": 1
+      }
+    },
+    {
+      "img": "sd-011",
+      "file": "Contemporary/image_011/image_011.jpg",
+      "folder": "Contemporary",
+      "styles": {
+        "contemporary": 3,
+        "modern": 2,
+        "mid-century-modern": 1
+      }
+    },
+    {
+      "img": "sd-012",
+      "file": "Mid-Century Modern/image_012/image_012.jpg",
+      "folder": "Mid-Century Modern",
+      "styles": {
+        "mid-century-modern": 3,
+        "contemporary": 2,
+        "modern": 1
+      }
+    },
+    {
+      "img": "sd-013",
+      "file": "Mid-Century Modern/image_013/image_013.jpg",
+      "folder": "Mid-Century Modern",
+      "styles": {
+        "mid-century-modern": 3,
+        "industrial": 2,
+        "modern": 1
+      }
+    },
+    {
+      "img": "sd-014",
+      "file": "Mid-Century Modern/image_014/image_014.jpg",
+      "folder": "Mid-Century Modern",
+      "styles": {
+        "mid-century-modern": 3,
+        "modern": 2,
+        "contemporary": 1
+      }
+    },
+    {
+      "img": "sd-015",
+      "file": "Mid-Century Modern/image_015/image_015.jpg",
+      "folder": "Mid-Century Modern",
+      "styles": {
+        "mid-century-modern": 3,
+        "contemporary": 2,
+        "traditional": 1
+      }
+    },
+    {
+      "img": "sd-016",
+      "file": "Modern/image_016/image_016.jpg",
+      "folder": "Modern",
+      "styles": {
+        "modern": 3,
+        "mid-century-modern": 2,
+        "industrial": 1
+      }
+    },
+    {
+      "img": "sd-017",
+      "file": "Traditional/image_017/image_017.jpg",
+      "folder": "Traditional",
+      "styles": {
+        "traditional": 3,
+        "mid-century-modern": 2,
+        "modern": 1
+      }
+    },
+    {
+      "img": "sd-018",
+      "file": "Mid-Century Modern/image_018/image_018.jpg",
+      "folder": "Mid-Century Modern",
+      "styles": {
+        "mid-century-modern": 3,
+        "contemporary": 2,
+        "traditional": 1
+      }
+    },
+    {
+      "img": "sd-019",
+      "file": "Contemporary/image_019/image_019.jpg",
+      "folder": "Contemporary",
+      "styles": {
+        "contemporary": 3,
+        "industrial": 2,
+        "mid-century-modern": 1
+      }
+    },
+    {
+      "img": "sd-020",
+      "file": "Modern/image_020/image_020.jpg",
+      "folder": "Modern",
+      "styles": {
+        "modern": 3,
+        "contemporary": 2,
+        "industrial": 1
+      }
+    },
+    {
+      "img": "sd-021",
+      "file": "Mid-Century Modern/image_021/image_021.jpg",
+      "folder": "Mid-Century Modern",
+      "styles": {
+        "mid-century-modern": 3,
+        "traditional": 2,
+        "contemporary": 1
+      }
+    },
+    {
+      "img": "sd-022",
+      "file": "Industrial/image_022/image_022.jpg",
+      "folder": "Industrial",
+      "styles": {
+        "industrial": 3,
+        "contemporary": 2,
+        "modern": 1
+      }
+    },
+    {
+      "img": "sd-023",
+      "file": "Contemporary/image_023/image_023.jpg",
+      "folder": "Contemporary",
+      "styles": {
+        "contemporary": 3,
+        "mid-century-modern": 2,
+        "modern": 1
+      }
+    },
+    {
+      "img": "sd-024",
+      "file": "Contemporary/image_024/image_024.jpg",
+      "folder": "Contemporary",
+      "styles": {
+        "contemporary": 3,
+        "industrial": 2,
+        "mid-century-modern": 1
+      }
+    },
+    {
+      "img": "sd-025",
+      "file": "Industrial/image_025/image_025.jpg",
+      "folder": "Industrial",
+      "styles": {
+        "industrial": 3,
+        "contemporary": 2,
+        "modern": 1
+      }
+    },
+    {
+      "img": "sd-026",
+      "file": "Modern/image_026/image_026.jpg",
+      "folder": "Modern",
+      "styles": {
+        "modern": 3,
+        "biophilic": 2,
+        "mid-century-modern": 1
+      }
+    },
+    {
+      "img": "sd-027",
+      "file": "Traditional/image_027/image_027.jpg",
+      "folder": "Traditional",
+      "styles": {
+        "traditional": 3,
+        "mid-century-modern": 2,
+        "contemporary": 1
+      }
+    },
+    {
+      "img": "sd-028",
+      "file": "Industrial/image_028/image_028.jpg",
+      "folder": "Industrial",
+      "styles": {
+        "industrial": 3,
+        "modern": 2,
+        "mid-century-modern": 1
+      }
+    },
+    {
+      "img": "sd-029",
+      "file": "Industrial/image_029/image_029.jpg",
+      "folder": "Industrial",
+      "styles": {
+        "industrial": 3,
+        "mid-century-modern": 2,
+        "modern": 1
+      }
+    },
+    {
+      "img": "sd-030",
+      "file": "Mid-Century Modern/image_030/image_030.jpg",
+      "folder": "Mid-Century Modern",
+      "styles": {
+        "mid-century-modern": 3,
+        "biophilic": 2,
+        "contemporary": 1
+      }
+    },
+    {
+      "img": "sd-031",
+      "file": "Mid-Century Modern/image_031/image_031.jpg",
+      "folder": "Mid-Century Modern",
+      "styles": {
+        "mid-century-modern": 3,
+        "industrial": 2,
+        "modern": 1
+      }
+    },
+    {
+      "img": "sd-032",
+      "file": "Traditional/image_032/image_032.jpg",
+      "folder": "Traditional",
+      "styles": {
+        "traditional": 3,
+        "contemporary": 2,
+        "mid-century-modern": 1
+      }
+    },
+    {
+      "img": "sd-033",
+      "file": "Industrial/image_033/image_033.jpg",
+      "folder": "Industrial",
+      "styles": {
+        "industrial": 3,
+        "contemporary": 2,
+        "modern": 1
+      }
+    },
+    {
+      "img": "sd-034",
+      "file": "Modern/image_034/image_034.jpg",
+      "folder": "Modern",
+      "styles": {
+        "modern": 3,
+        "mid-century-modern": 2,
+        "industrial": 1
+      }
+    },
+    {
+      "img": "sd-035",
+      "file": "Mid-Century Modern/image_035/image_035.jpg",
+      "folder": "Mid-Century Modern",
+      "styles": {
+        "mid-century-modern": 3,
+        "contemporary": 2,
+        "modern": 1
+      }
+    },
+    {
+      "img": "sd-036",
+      "file": "Industrial/image_036/image_036.jpg",
+      "folder": "Industrial",
+      "styles": {
+        "industrial": 3,
+        "modern": 2,
+        "mid-century-modern": 1
+      }
+    },
+    {
+      "img": "sd-037",
+      "file": "Contemporary/image_037/image_037.jpg",
+      "folder": "Contemporary",
+      "styles": {
+        "contemporary": 3,
+        "mid-century-modern": 2,
+        "traditional": 1
+      }
+    },
+    {
+      "img": "sd-038",
+      "file": "Industrial/image_038/image_038.jpg",
+      "folder": "Industrial",
+      "styles": {
+        "industrial": 3,
+        "modern": 2,
+        "contemporary": 1
+      }
+    },
+    {
+      "img": "sd-039",
+      "file": "Mid-Century Modern/image_039/image_039.jpg",
+      "folder": "Mid-Century Modern",
+      "styles": {
+        "mid-century-modern": 3,
+        "industrial": 2,
+        "biophilic": 1
+      }
+    },
+    {
+      "img": "sd-040",
+      "file": "Contemporary/image_040/image_040.jpg",
+      "folder": "Contemporary",
+      "styles": {
+        "contemporary": 3,
+        "mid-century-modern": 2,
+        "modern": 1
+      }
+    },
+    {
+      "img": "sd-041",
+      "file": "Contemporary/image_041/image_041.jpg",
+      "folder": "Contemporary",
+      "styles": {
+        "contemporary": 3,
+        "traditional": 2,
+        "mid-century-modern": 1
+      }
+    },
+    {
+      "img": "sd-042",
+      "file": "Contemporary/image_042/image_042.jpg",
+      "folder": "Contemporary",
+      "styles": {
+        "contemporary": 3,
+        "mid-century-modern": 2,
+        "traditional": 1
+      }
+    },
+    {
+      "img": "sd-043",
+      "file": "Modern/image_043/image_043.jpg",
+      "folder": "Modern",
+      "styles": {
+        "modern": 3,
+        "mid-century-modern": 2,
+        "industrial": 1
+      }
+    },
+    {
+      "img": "sd-044",
+      "file": "Mid-Century Modern/image_044/image_044.jpg",
+      "folder": "Mid-Century Modern",
+      "styles": {
+        "mid-century-modern": 3,
+        "contemporary": 2,
+        "modern": 1
+      }
+    },
+    {
+      "img": "sd-045",
+      "file": "Contemporary/image_045/image_045.jpg",
+      "folder": "Contemporary",
+      "styles": {
+        "contemporary": 3,
+        "traditional": 2,
+        "mid-century-modern": 1
+      }
+    },
+    {
+      "img": "sd-046",
+      "file": "Contemporary/image_046/image_046.jpg",
+      "folder": "Contemporary",
+      "styles": {
+        "contemporary": 3,
+        "mid-century-modern": 2,
+        "modern": 1
+      }
+    },
+    {
+      "img": "sd-047",
+      "file": "Mid-Century Modern/image_047/image_047.jpg",
+      "folder": "Mid-Century Modern",
+      "styles": {
+        "mid-century-modern": 3,
+        "traditional": 2,
+        "contemporary": 1
+      }
+    },
+    {
+      "img": "sd-048",
+      "file": "Biophilic/image_048/image_048.jpg",
+      "folder": "Biophilic",
+      "styles": {
+        "biophilic": 3,
+        "traditional": 2,
+        "mid-century-modern": 1
+      }
+    },
+    {
+      "img": "sd-049",
+      "file": "Traditional/image_049/image_049.jpg",
+      "folder": "Traditional",
+      "styles": {
+        "traditional": 3,
+        "contemporary": 2,
+        "mid-century-modern": 1
+      }
+    },
+    {
+      "img": "sd-050",
+      "file": "Traditional/image_050/image_050.jpg",
+      "folder": "Traditional",
+      "styles": {
+        "traditional": 3,
+        "contemporary": 2,
+        "mid-century-modern": 1
+      }
+    },
+    {
+      "img": "sd-051",
+      "file": "Traditional/image_051/image_051.jpg",
+      "folder": "Traditional",
+      "styles": {
+        "traditional": 3,
+        "contemporary": 2,
+        "mid-century-modern": 1
+      }
+    },
+    {
+      "img": "sd-052",
+      "file": "Traditional/image_052/image_052.jpg",
+      "folder": "Traditional",
+      "styles": {
+        "traditional": 3,
+        "contemporary": 2,
+        "mid-century-modern": 1
+      }
+    },
+    {
+      "img": "sd-053",
+      "file": "Traditional/image_053/image_053.jpg",
+      "folder": "Traditional",
+      "styles": {
+        "traditional": 3,
+        "contemporary": 2,
+        "mid-century-modern": 1
+      }
+    },
+    {
+      "img": "sd-054",
+      "file": "Contemporary/image_054/image_054.jpg",
+      "folder": "Contemporary",
+      "styles": {
+        "contemporary": 3,
+        "mid-century-modern": 2,
+        "modern": 1
+      }
+    },
+    {
+      "img": "sd-055",
+      "file": "Traditional/image_055/image_055.jpg",
+      "folder": "Traditional",
+      "styles": {
+        "traditional": 3,
+        "contemporary": 2,
+        "mid-century-modern": 1
+      }
+    },
+    {
+      "img": "sd-056",
+      "file": "Traditional/image_056/image_056.jpg",
+      "folder": "Traditional",
+      "styles": {
+        "traditional": 3,
+        "contemporary": 2,
+        "mid-century-modern": 1
+      }
+    },
+    {
+      "img": "sd-057",
+      "file": "Contemporary/image_057/image_057.jpg",
+      "folder": "Contemporary",
+      "styles": {
+        "contemporary": 3,
+        "traditional": 2,
+        "modern": 1
+      }
+    },
+    {
+      "img": "sd-058",
+      "file": "Traditional/image_058/image_058.jpg",
+      "folder": "Traditional",
+      "styles": {
+        "traditional": 3,
+        "biophilic": 2,
+        "contemporary": 1
+      }
+    },
+    {
+      "img": "sd-059",
+      "file": "Traditional/image_059/image_059.jpg",
+      "folder": "Traditional",
+      "styles": {
+        "traditional": 3,
+        "contemporary": 2,
+        "mid-century-modern": 1
+      }
+    },
+    {
+      "img": "sd-060",
+      "file": "Mid-Century Modern/image_060/image_060.jpg",
+      "folder": "Mid-Century Modern",
+      "styles": {
+        "mid-century-modern": 3,
+        "contemporary": 2,
+        "biophilic": 1
+      }
+    },
+    {
+      "img": "sd-061",
+      "file": "Contemporary/image_061/image_061.jpg",
+      "folder": "Contemporary",
+      "styles": {
+        "contemporary": 3,
+        "biophilic": 2,
+        "mid-century-modern": 1
+      }
+    },
+    {
+      "img": "sd-062",
+      "file": "Traditional/image_062/image_062.jpg",
+      "folder": "Traditional",
+      "styles": {
+        "traditional": 3,
+        "contemporary": 2,
+        "mid-century-modern": 1
+      }
+    },
+    {
+      "img": "sd-063",
+      "file": "Mid-Century Modern/image_063/image_063.jpg",
+      "folder": "Mid-Century Modern",
+      "styles": {
+        "mid-century-modern": 3,
+        "traditional": 2,
+        "contemporary": 1
+      }
+    },
+    {
+      "img": "sd-064",
+      "file": "Traditional/image_064/image_064.jpg",
+      "folder": "Traditional",
+      "styles": {
+        "traditional": 3,
+        "contemporary": 2,
+        "mid-century-modern": 1
+      }
+    },
+    {
+      "img": "sd-065",
+      "file": "Contemporary/image_065/image_065.jpg",
+      "folder": "Contemporary",
+      "styles": {
+        "contemporary": 3,
+        "traditional": 2,
+        "biophilic": 1
+      }
+    },
+    {
+      "img": "sd-066",
+      "file": "Traditional/image_066/image_066.jpg",
+      "folder": "Traditional",
+      "styles": {
+        "traditional": 3,
+        "biophilic": 2,
+        "mid-century-modern": 1
+      }
+    },
+    {
+      "img": "sd-067",
+      "file": "Biophilic/image_067/image_067.jpg",
+      "folder": "Biophilic",
+      "styles": {
+        "biophilic": 3,
+        "contemporary": 2,
+        "mid-century-modern": 1
+      }
+    },
+    {
+      "img": "sd-068",
+      "file": "Contemporary/image_068/image_068.jpg",
+      "folder": "Contemporary",
+      "styles": {
+        "contemporary": 3,
+        "traditional": 2,
+        "mid-century-modern": 1
+      }
+    },
+    {
+      "img": "sd-069",
+      "file": "Contemporary/image_069/image_069.jpg",
+      "folder": "Contemporary",
+      "styles": {
+        "contemporary": 3,
+        "traditional": 2,
+        "biophilic": 1
+      }
+    },
+    {
+      "img": "sd-070",
+      "file": "Traditional/image_070/image_070.jpg",
+      "folder": "Traditional",
+      "styles": {
+        "traditional": 3,
+        "contemporary": 2,
+        "mid-century-modern": 1
+      }
+    },
+    {
+      "img": "sd-071",
+      "file": "Contemporary/image_071/image_071.jpg",
+      "folder": "Contemporary",
+      "styles": {
+        "contemporary": 3,
+        "traditional": 2,
+        "modern": 1
+      }
+    },
+    {
+      "img": "sd-072",
+      "file": "Contemporary/image_072/image_072.jpg",
+      "folder": "Contemporary",
+      "styles": {
+        "contemporary": 3,
+        "biophilic": 2,
+        "traditional": 1
+      }
+    },
+    {
+      "img": "sd-073",
+      "file": "Traditional/image_073/image_073.jpg",
+      "folder": "Traditional",
+      "styles": {
+        "traditional": 3,
+        "contemporary": 2,
+        "mid-century-modern": 1
+      }
+    },
+    {
+      "img": "sd-074",
+      "file": "Traditional/image_074/image_074.jpg",
+      "folder": "Traditional",
+      "styles": {
+        "traditional": 3,
+        "mid-century-modern": 2,
+        "contemporary": 1
+      }
+    },
+    {
+      "img": "sd-075",
+      "file": "Traditional/image_075/image_075.jpg",
+      "folder": "Traditional",
+      "styles": {
+        "traditional": 3,
+        "contemporary": 2,
+        "mid-century-modern": 1
+      }
+    },
+    {
+      "img": "sd-076",
+      "file": "Traditional/image_076/image_076.jpg",
+      "folder": "Traditional",
+      "styles": {
+        "traditional": 3,
+        "biophilic": 2,
+        "mid-century-modern": 1
+      }
+    },
+    {
+      "img": "sd-077",
+      "file": "Traditional/image_077/image_077.jpg",
+      "folder": "Traditional",
+      "styles": {
+        "traditional": 3,
+        "contemporary": 2,
+        "mid-century-modern": 1
+      }
+    },
+    {
+      "img": "sd-078",
+      "file": "Traditional/image_078/image_078.jpg",
+      "folder": "Traditional",
+      "styles": {
+        "traditional": 3,
+        "contemporary": 2,
+        "farm-house": 1
+      }
+    },
+    {
+      "img": "sd-079",
+      "file": "Mid-Century Modern/image_079/image_079.jpg",
+      "folder": "Mid-Century Modern",
+      "styles": {
+        "mid-century-modern": 3,
+        "contemporary": 2,
+        "biophilic": 1
+      }
+    },
+    {
+      "img": "sd-080",
+      "file": "Traditional/image_080/image_080.jpg",
+      "folder": "Traditional",
+      "styles": {
+        "traditional": 3,
+        "contemporary": 2,
+        "mid-century-modern": 1
+      }
+    },
+    {
+      "img": "sd-081",
+      "file": "Traditional/image_081/image_081.jpg",
+      "folder": "Traditional",
+      "styles": {
+        "traditional": 3,
+        "contemporary": 2,
+        "mid-century-modern": 1
+      }
+    },
+    {
+      "img": "sd-082",
+      "file": "Biophilic/image_082/image_082.jpg",
+      "folder": "Biophilic",
+      "styles": {
+        "biophilic": 3,
+        "contemporary": 2,
+        "mid-century-modern": 1
+      }
+    },
+    {
+      "img": "sd-083",
+      "file": "Traditional/image_083/image_083.jpg",
+      "folder": "Traditional",
+      "styles": {
+        "traditional": 3,
+        "contemporary": 2,
+        "mid-century-modern": 1
+      }
+    },
+    {
+      "img": "sd-084",
+      "file": "Contemporary/image_084/image_084.jpg",
+      "folder": "Contemporary",
+      "styles": {
+        "contemporary": 3,
+        "mid-century-modern": 2,
+        "traditional": 1
+      }
+    },
+    {
+      "img": "sd-085",
+      "file": "Contemporary/image_085/image_085.jpg",
+      "folder": "Contemporary",
+      "styles": {
+        "contemporary": 3,
+        "modern": 2,
+        "biophilic": 1
+      }
+    },
+    {
+      "img": "sd-086",
+      "file": "Industrial/image_086/image_086.jpg",
+      "folder": "Industrial",
+      "styles": {
+        "industrial": 3,
+        "traditional": 2,
+        "contemporary": 1
+      }
+    },
+    {
+      "img": "sd-087",
+      "file": "Industrial/image_087/image_087.jpg",
+      "folder": "Industrial",
+      "styles": {
+        "industrial": 3,
+        "biophilic": 2,
+        "contemporary": 1
+      }
+    },
+    {
+      "img": "sd-088",
+      "file": "Contemporary/image_088/image_088.jpg",
+      "folder": "Contemporary",
+      "styles": {
+        "contemporary": 3,
+        "mid-century-modern": 2,
+        "modern": 1
+      }
+    },
+    {
+      "img": "sd-089",
+      "file": "Biophilic/image_089/image_089.jpg",
+      "folder": "Biophilic",
+      "styles": {
+        "biophilic": 3,
+        "contemporary": 2,
+        "mid-century-modern": 1
+      }
+    },
+    {
+      "img": "sd-090",
+      "file": "Mid-Century Modern/image_090/image_090.jpg",
+      "folder": "Mid-Century Modern",
+      "styles": {
+        "mid-century-modern": 3,
+        "contemporary": 2,
+        "traditional": 1
+      }
+    },
+    {
+      "img": "sd-091",
+      "file": "Mid-Century Modern/image_091/image_091.jpg",
+      "folder": "Mid-Century Modern",
+      "styles": {
+        "mid-century-modern": 3,
+        "biophilic": 2,
+        "farm-house": 1
+      }
+    },
+    {
+      "img": "sd-092",
+      "file": "Contemporary/image_092/image_092.jpg",
+      "folder": "Contemporary",
+      "styles": {
+        "contemporary": 3,
+        "modern": 2,
+        "biophilic": 1
+      }
+    },
+    {
+      "img": "sd-093",
+      "file": "Contemporary/image_093/image_093.jpg",
+      "folder": "Contemporary",
+      "styles": {
+        "contemporary": 3,
+        "mid-century-modern": 2,
+        "biophilic": 1
+      }
+    },
+    {
+      "img": "sd-094",
+      "file": "Contemporary/image_094/image_094.jpg",
+      "folder": "Contemporary",
+      "styles": {
+        "contemporary": 3,
+        "biophilic": 2,
+        "modern": 1
+      }
+    },
+    {
+      "img": "sd-095",
+      "file": "Biophilic/image_095/image_095.jpg",
+      "folder": "Biophilic",
+      "styles": {
+        "biophilic": 3,
+        "traditional": 2,
+        "contemporary": 1
+      }
+    },
+    {
+      "img": "sd-096",
+      "file": "Mid-Century Modern/image_096/image_096.jpg",
+      "folder": "Mid-Century Modern",
+      "styles": {
+        "mid-century-modern": 3,
+        "contemporary": 2,
+        "modern": 1
+      }
+    },
+    {
+      "img": "sd-097",
+      "file": "Contemporary/image_097/image_097.jpg",
+      "folder": "Contemporary",
+      "styles": {
+        "contemporary": 3,
+        "farm-house": 2,
+        "biophilic": 1
+      }
+    },
+    {
+      "img": "sd-098",
+      "file": "Farm House/image_098/image_098.jpg",
+      "folder": "Farm House",
+      "styles": {
+        "farm-house": 3,
+        "biophilic": 2,
+        "traditional": 1
+      }
+    },
+    {
+      "img": "sd-099",
+      "file": "Contemporary/image_099/image_099.jpg",
+      "folder": "Contemporary",
+      "styles": {
+        "contemporary": 3,
+        "traditional": 2,
+        "mid-century-modern": 1
+      }
+    },
+    {
+      "img": "sd-100",
+      "file": "Mid-Century Modern/image_100/image_100.jpg",
+      "folder": "Mid-Century Modern",
+      "styles": {
+        "mid-century-modern": 3,
+        "industrial": 2,
+        "contemporary": 1
+      }
+    },
+    {
+      "img": "sd-101",
+      "file": "Traditional/image_101/image_101.jpg",
+      "folder": "Traditional",
+      "styles": {
+        "traditional": 3,
+        "biophilic": 2,
+        "farm-house": 1
+      }
+    },
+    {
+      "img": "sd-102",
+      "file": "Contemporary/image_102/image_102.jpg",
+      "folder": "Contemporary",
+      "styles": {
+        "contemporary": 3,
+        "farm-house": 2,
+        "modern": 1
+      }
+    },
+    {
+      "img": "sd-103",
+      "file": "Contemporary/image_103/image_103.jpg",
+      "folder": "Contemporary",
+      "styles": {
+        "contemporary": 3,
+        "farm-house": 2,
+        "mid-century-modern": 1
+      }
+    },
+    {
+      "img": "sd-104",
+      "file": "Contemporary/image_104/image_104.jpg",
+      "folder": "Contemporary",
+      "styles": {
+        "contemporary": 3,
+        "mid-century-modern": 2,
+        "modern": 1
+      }
+    },
+    {
+      "img": "sd-105",
+      "file": "Biophilic/image_105/image_105.jpg",
+      "folder": "Biophilic",
+      "styles": {
+        "biophilic": 3,
+        "traditional": 2,
+        "mid-century-modern": 1
+      }
+    },
+    {
+      "img": "sd-106",
+      "file": "Contemporary/image_106/image_106.jpg",
+      "folder": "Contemporary",
+      "styles": {
+        "contemporary": 3,
+        "mid-century-modern": 2,
+        "modern": 1
+      }
+    },
+    {
+      "img": "sd-107",
+      "file": "Mid-Century Modern/image_107/image_107.jpg",
+      "folder": "Mid-Century Modern",
+      "styles": {
+        "mid-century-modern": 3,
+        "traditional": 2,
+        "contemporary": 1
+      }
+    },
+    {
+      "img": "sd-108",
+      "file": "Farm House/image_108/image_108.jpg",
+      "folder": "Farm House",
+      "styles": {
+        "farm-house": 3,
+        "traditional": 2,
+        "biophilic": 1
+      }
+    },
+    {
+      "img": "sd-109",
+      "file": "Biophilic/image_109/image_109.jpg",
+      "folder": "Biophilic",
+      "styles": {
+        "biophilic": 3,
+        "contemporary": 2,
+        "farm-house": 1
+      }
+    },
+    {
+      "img": "sd-110",
+      "file": "Biophilic/image_110/image_110.jpg",
+      "folder": "Biophilic",
+      "styles": {
+        "biophilic": 3,
+        "contemporary": 2,
+        "mid-century-modern": 1
+      }
+    },
+    {
+      "img": "sd-111",
+      "file": "Contemporary/image_111/image_111.jpg",
+      "folder": "Contemporary",
+      "styles": {
+        "contemporary": 3,
+        "biophilic": 2,
+        "traditional": 1
+      }
+    },
+    {
+      "img": "sd-112",
+      "file": "Biophilic/image_112/image_112.jpg",
+      "folder": "Biophilic",
+      "styles": {
+        "biophilic": 3,
+        "contemporary": 2,
+        "mid-century-modern": 1
+      }
+    },
+    {
+      "img": "sd-113",
+      "file": "Contemporary/image_113/image_113.jpg",
+      "folder": "Contemporary",
+      "styles": {
+        "contemporary": 3,
+        "biophilic": 2,
+        "farm-house": 1
+      }
+    },
+    {
+      "img": "sd-114",
+      "file": "Traditional/image_114/image_114.jpg",
+      "folder": "Traditional",
+      "styles": {
+        "traditional": 3,
+        "farm-house": 2,
+        "biophilic": 1
+      }
+    },
+    {
+      "img": "sd-115",
+      "file": "Farm House/image_115/image_115.jpg",
+      "folder": "Farm House",
+      "styles": {
+        "farm-house": 3,
+        "mid-century-modern": 2,
+        "biophilic": 1
+      }
+    },
+    {
+      "img": "sd-116",
+      "file": "Farm House/image_116/image_116.jpg",
+      "folder": "Farm House",
+      "styles": {
+        "farm-house": 3,
+        "traditional": 2,
+        "contemporary": 1
+      }
+    },
+    {
+      "img": "sd-117",
+      "file": "Traditional/image_117/image_117.jpg",
+      "folder": "Traditional",
+      "styles": {
+        "traditional": 3,
+        "contemporary": 2,
+        "mid-century-modern": 1
+      }
+    }
+  ],
+  "part1": {
+    "mode": "pool",
+    "rounds": 8,
+    "perRound": 4
+  },
+  "importedAt": "2026-11-18T12:26:38.853Z"
+}

@@ -1,0 +1,60 @@
+{
+  "id": "objectry-com-uneven-bench-coffee-table-se-cvw4",
+  "category": "furniture/seating/bench",
+  "vendor_id": "objectry-com",
+  "fields": {
+    "name": "Uneven Bench/Coffee Table - Set of 2",
+    "model": "SWUBCT11",
+    "collection": "Table",
+    "price_inr": 72550,
+    "price_unit": "piece",
+    "price_type": "MRP",
+    "availability": "In stock",
+    "url": "https://objectry.com/products/uneven-coffee-tables",
+    "notes": "The idea of throwing clay on a wheel and building perfectly symmetrical shape has informed the design of this set of two coffee tables. \nThe texture is an added tactile surface that suggests the idea of hand building this gorgeous sculpture like form. \nColors and finish of this design make it an easy fit for a large living room.\nApprox. 50Kg \nNo. of items: 1U = 2N"
+  },
+  "source": "vendor-site",
+  "createdAt": "2026-11-23T09:08:22.018Z",
+  "updatedAt": "2026-11-23T09:18:35.408Z",
+  "ai": {
+    "styles": {
+      "modern": 0.72,
+      "contemporary": 0.8,
+      "mid-century-modern": 0.62,
+      "traditional": 0.18,
+      "farm-house": 0.42,
+      "biophilic": 0.55
+    },
+    "best_styles": [
+      "contemporary",
+      "modern",
+      "mid-century-modern"
+    ],
+    "not_for": [],
+    "rooms": [
+      "living",
+      "passage",
+      "balcony"
+    ],
+    "colours": [
+      "#70452E",
+      "#252321",
+      "#C7B49A"
+    ],
+    "materials": [
+      "wood",
+      "metal"
+    ],
+    "keywords": [
+      "minimal",
+      "crafted",
+      "Indian design",
+      "bench",
+      "linear"
+    ],
+    "description": "Uneven Bench/Coffee Table - Set of 2 combines wood with a crafted silhouette for a tactile, considered interior.",
+    "fields_found": {},
+    "taggedAt": "2026-11-23T09:18:35.404Z",
+    "job": "JMWT1RKESA5"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "objectry-com-clay-coffee-table-outdoor-57zo",
+  "category": "furniture/tables/coffee-table",
+  "vendor_id": "objectry-com",
+  "fields": {
+    "name": "Clay Coffee Table - Outdoor",
+    "model": "HCCTCL11",
+    "collection": "Table",
+    "price_inr": 62500,
+    "price_unit": "piece",
+    "price_type": "MRP",
+    "availability": "In stock",
+    "url": "https://objectry.com/products/clay-coffee-table-outdoor",
+    "notes": "The curvy beauty that our Clay Table is, is now outdoor friendly also! \nCast in aluminum with a stone top, the table is now all weather friendly. \nNo. of items: 1U = 1N"
+  },
+  "source": "vendor-site",
+  "createdAt": "2026-11-23T09:07:44.409Z",
+  "updatedAt": "2026-11-23T09:07:44.409Z"
+}

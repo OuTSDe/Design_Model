@@ -1,0 +1,887 @@
+﻿{
+    "keep":  [
+                 {
+                     "file":  "ref-0001.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern"
+                               ],
+                     "why":  "Warm wood, tactile surfaces and intimate light echo the team architectural, edited interiors."
+                 },
+                 {
+                     "file":  "ref-0002.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "contemporary",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0003.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern"
+                               ],
+                     "why":  "Warm wood, tactile surfaces and intimate light echo the team architectural, edited interiors."
+                 },
+                 {
+                     "file":  "ref-0004.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "contemporary",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0006.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0007.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "mid-century-modern",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, tactile surfaces and intimate light echo the team architectural, edited interiors."
+                 },
+                 {
+                     "file":  "ref-0009.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0011.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0013.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0014.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "contemporary",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0015.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern"
+                               ],
+                     "why":  "Warm wood, tactile surfaces and intimate light echo the team architectural, edited interiors."
+                 },
+                 {
+                     "file":  "ref-0016.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "mid-century-modern",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0018.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern"
+                               ],
+                     "why":  "Warm wood, tactile surfaces and intimate light echo the team architectural, edited interiors."
+                 },
+                 {
+                     "file":  "ref-0019.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "contemporary",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0020.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0021.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "contemporary",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0023.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "contemporary",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0025.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "contemporary",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0027.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "mid-century-modern",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, tactile surfaces and intimate light echo the team architectural, edited interiors."
+                 },
+                 {
+                     "file":  "ref-0028.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0030.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0032.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0034.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "mid-century-modern",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0035.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "contemporary",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0036.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "contemporary",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0037.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "mid-century-modern",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0038.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "mid-century-modern",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, tactile surfaces and intimate light echo the team architectural, edited interiors."
+                 },
+                 {
+                     "file":  "ref-0039.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "contemporary",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0042.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "contemporary",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0043.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "contemporary",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0045.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "contemporary",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0046.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "contemporary",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0047.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "mid-century-modern",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, tactile surfaces and intimate light echo the team architectural, edited interiors."
+                 },
+                 {
+                     "file":  "ref-0048.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "contemporary",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0050.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "mid-century-modern",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, tactile surfaces and intimate light echo the team architectural, edited interiors."
+                 },
+                 {
+                     "file":  "ref-0051.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "contemporary",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0053.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "mid-century-modern",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, tactile surfaces and intimate light echo the team architectural, edited interiors."
+                 },
+                 {
+                     "file":  "ref-0054.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "mid-century-modern",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, tactile surfaces and intimate light echo the team architectural, edited interiors."
+                 },
+                 {
+                     "file":  "ref-0055.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "contemporary",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0057.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "mid-century-modern",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0061.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "contemporary",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0063.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "contemporary",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0064.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "contemporary",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, tactile surfaces and intimate light echo the team architectural, edited interiors."
+                 },
+                 {
+                     "file":  "ref-0067.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "contemporary",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0070.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "contemporary",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, tactile surfaces and intimate light echo the team architectural, edited interiors."
+                 },
+                 {
+                     "file":  "ref-0072.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "contemporary",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0074.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "contemporary",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0078.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "mid-century-modern",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0080.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "contemporary",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0081.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "contemporary",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, tactile surfaces and intimate light echo the team architectural, edited interiors."
+                 },
+                 {
+                     "file":  "ref-0082.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "contemporary",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, tactile surfaces and intimate light echo the team architectural, edited interiors."
+                 },
+                 {
+                     "file":  "ref-0083.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "contemporary",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0084.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "contemporary",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0085.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "contemporary",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0089.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "mid-century-modern",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, tactile surfaces and intimate light echo the team architectural, edited interiors."
+                 },
+                 {
+                     "file":  "ref-0091.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "mid-century-modern",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, tactile surfaces and intimate light echo the team architectural, edited interiors."
+                 },
+                 {
+                     "file":  "ref-0093.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "contemporary",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0094.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "contemporary",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0095.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "contemporary",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0096.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "contemporary",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0098.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "contemporary",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0101.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "contemporary",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, tactile surfaces and intimate light echo the team architectural, edited interiors."
+                 },
+                 {
+                     "file":  "ref-0102.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "contemporary",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0103.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "contemporary",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0105.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "contemporary",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0107.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "mid-century-modern",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, tactile surfaces and intimate light echo the team architectural, edited interiors."
+                 },
+                 {
+                     "file":  "ref-0108.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "contemporary",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0109.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "mid-century-modern",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, tactile surfaces and intimate light echo the team architectural, edited interiors."
+                 },
+                 {
+                     "file":  "ref-0110.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "contemporary",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0113.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "contemporary",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0114.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "mid-century-modern",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, tactile surfaces and intimate light echo the team architectural, edited interiors."
+                 },
+                 {
+                     "file":  "ref-0115.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "contemporary",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0118.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "contemporary",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0120.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "mid-century-modern",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, tactile surfaces and intimate light echo the team architectural, edited interiors."
+                 },
+                 {
+                     "file":  "ref-0122.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "contemporary",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0125.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "contemporary",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0126.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "contemporary",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0127.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "mid-century-modern",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, tactile surfaces and intimate light echo the team architectural, edited interiors."
+                 },
+                 {
+                     "file":  "ref-0130.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "contemporary",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0132.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "contemporary",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0140.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "mid-century-modern",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0141.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "mid-century-modern",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 },
+                 {
+                     "file":  "ref-0147.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "mid-century-modern",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, tactile surfaces and intimate light echo the team architectural, edited interiors."
+                 },
+                 {
+                     "file":  "ref-0148.jpg",
+                     "space":  "living",
+                     "ranks":  [
+                                   "modern",
+                                   "contemporary",
+                                   "biophilic"
+                               ],
+                     "why":  "Warm wood, grounded neutral upholstery and considered residential lighting fit the team material palette."
+                 }
+             ],
+    "drop":  [
+                 "ref-0005.jpg",
+                 "ref-0008.jpg",
+                 "ref-0010.jpg",
+                 "ref-0012.jpg",
+                 "ref-0017.jpg",
+                 "ref-0022.jpg",
+                 "ref-0024.jpg",
+                 "ref-0026.jpg",
+                 "ref-0029.jpg",
+                 "ref-0031.jpg",
+                 "ref-0033.jpg",
+                 "ref-0040.jpg",
+                 "ref-0041.jpg",
+                 "ref-0044.jpg",
+                 "ref-0049.jpg",
+                 "ref-0052.jpg",
+                 "ref-0056.jpg",
+                 "ref-0058.jpg",
+                 "ref-0059.jpg",
+                 "ref-0060.jpg",
+                 "ref-0062.jpg",
+                 "ref-0065.jpg",
+                 "ref-0066.jpg",
+                 "ref-0068.jpg",
+                 "ref-0069.jpg",
+                 "ref-0071.jpg",
+                 "ref-0073.jpg",
+                 "ref-0075.jpg",
+                 "ref-0076.jpg",
+                 "ref-0077.jpg",
+                 "ref-0079.jpg",
+                 "ref-0086.jpg",
+                 "ref-0087.jpg",
+                 "ref-0088.jpg",
+                 "ref-0090.jpg",
+                 "ref-0092.jpg",
+                 "ref-0097.jpg",
+                 "ref-0099.jpg",
+                 "ref-0100.jpg",
+                 "ref-0104.jpg",
+                 "ref-0106.jpg",
+                 "ref-0111.jpg",
+                 "ref-0112.jpg",
+                 "ref-0116.jpg",
+                 "ref-0117.jpg",
+                 "ref-0119.jpg",
+                 "ref-0121.jpg",
+                 "ref-0123.jpg",
+                 "ref-0124.jpg",
+                 "ref-0128.jpg",
+                 "ref-0129.jpg",
+                 "ref-0131.jpg",
+                 "ref-0133.jpg",
+                 "ref-0134.jpg",
+                 "ref-0135.jpg",
+                 "ref-0136.jpg",
+                 "ref-0137.jpg",
+                 "ref-0138.jpg",
+                 "ref-0139.jpg",
+                 "ref-0142.jpg",
+                 "ref-0143.jpg",
+                 "ref-0144.jpg",
+                 "ref-0145.jpg",
+                 "ref-0146.jpg",
+                 "ref-0149.jpg"
+             ]
+}

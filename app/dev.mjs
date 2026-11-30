@@ -24,7 +24,7 @@ function freePorts(ports) {
   } catch { /* netstat missing: carry on */ }
 }
 freePorts([4317, 5174])
-const need = ['express', 'multer', 'xlsx', 'react', 'vite', '@vitejs/plugin-react'].filter((m) => !fs.existsSync(path.join(here, 'node_modules', m, 'package.json')))
+const need = ['express', 'multer', 'xlsx', 'react', 'vite', '@vitejs/plugin-react', 'playwright-core', 'sharp'].filter((m) => !fs.existsSync(path.join(here, 'node_modules', m, 'package.json')))
 if (need.length) {
   console.log(`Installing packages (missing: ${need.join(', ')}). This takes a minute the first time…`)
   const r = spawnSync(win ? 'npm.cmd' : 'npm', ['install', '--no-audit', '--no-fund', '--include=dev'], { cwd: here, stdio: 'inherit', shell: win })
@@ -45,11 +45,20 @@ const LOG = process.env.DESIGN_MODEL ? path.join(process.env.DESIGN_MODEL, '.eng
 try { fs.mkdirSync(path.dirname(LOG), { recursive: true }); if (fs.existsSync(LOG) && fs.statSync(LOG).size > 2e6) fs.renameSync(LOG, LOG + '.old') } catch { /* */ }
 const log = (l) => { console.log(l); try { fs.appendFileSync(LOG, `${new Date().toISOString()} ${l}\n`) } catch { /* */ } }
 log('--- start ' + process.version + ' in ' + here)
+// Once the engine is up (first start only, not after "Update and restart"), open the Accord test copy in the browser:
+// Accord Design, with the Design Engine inside it. --no-open skips this.
+let opened = process.argv.includes('--no-open')
+function openAccord() {
+  if (opened) return; opened = true
+  const url = 'http://localhost:4317/crm/'
+  log('Opening Accord: ' + url)
+  try { if (win) spawn('cmd', ['/c', 'start', '', url], { stdio: 'ignore', detached: true }).unref(); else spawn(process.platform === 'darwin' ? 'open' : 'xdg-open', [url], { stdio: 'ignore', detached: true }).on('error', () => {}).unref() } catch { /* no browser: the address is in the window */ }
+}
 const kids = new Map()
 let crashes = 0
 const run = (name, args) => {
   const p = spawn(process.execPath, args, { cwd: here, stdio: ['inherit', 'pipe', 'pipe'], env: process.env })
-  const tag = (d) => d.toString().split(/\r?\n/).filter(Boolean).forEach((l) => log(`[${name}] ${l}`))
+  const tag = (d) => d.toString().split(/\r?\n/).filter(Boolean).forEach((l) => { log(`[${name}] ${l}`); if (name === 'engine' && /Design Engine on/.test(l)) openAccord() })
   p.stdout.on('data', tag); p.stderr.on('data', tag)
   p.on('exit', (c) => {
     if (name === 'engine' && c === 75) { try { syncFromDrive(); log('Updated from Design_Model\\app.'); buildUI() } catch (e) { log('Update failed: ' + e.stack) } return run('engine', args) }

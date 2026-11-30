@@ -1,0 +1,63 @@
+{
+  "id": "objectry-com-dot-square-arm-chair-cxsk",
+  "category": "furniture/seating/armchair",
+  "vendor_id": "objectry-com",
+  "fields": {
+    "name": "Dot Square Arm Chair",
+    "model": "EWFDSCB12",
+    "collection": "Sofa Chair",
+    "price_inr": 95000,
+    "price_unit": "piece",
+    "price_type": "Starting from",
+    "availability": "In stock",
+    "url": "https://objectry.com/products/dot-square-arm-chair",
+    "notes": "Our geometric Dot Square Arm Chair has been adapted into a comfortable and attractive chair that elevates your living spaces. chair. With its unique form, the chair offers a comfortable sitting position. \nA small cushion adds a comfortable padding for your middle back.\nNo. of items: 1U = 1N"
+  },
+  "source": "vendor-site",
+  "createdAt": "2026-11-23T09:07:39.469Z",
+  "updatedAt": "2026-11-23T09:20:44.731Z",
+  "ai": {
+    "styles": {
+      "modern": 0.84,
+      "contemporary": 0.84,
+      "mid-century-modern": 0.46,
+      "traditional": 0.18,
+      "farm-house": 0.22,
+      "biophilic": 0.38
+    },
+    "best_styles": [
+      "modern",
+      "contemporary"
+    ],
+    "not_for": [
+      "traditional",
+      "farm-house"
+    ],
+    "rooms": [
+      "living",
+      "bedroom",
+      "study"
+    ],
+    "colours": [
+      "#75675A",
+      "#A39484",
+      "#4A3B32"
+    ],
+    "materials": [
+      "upholstery",
+      "foam",
+      "wood"
+    ],
+    "keywords": [
+      "square",
+      "geometric",
+      "compact",
+      "upholstered",
+      "modern"
+    ],
+    "description": "A compact upholstered chair with soft geometry and a quietly sculptural silhouette.",
+    "fields_found": {},
+    "taggedAt": "2026-11-23T09:20:44.727Z",
+    "job": "JMWT1RK0RY9"
+  }
+}

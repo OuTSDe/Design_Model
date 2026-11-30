@@ -1,0 +1,58 @@
+{
+  "id": "objectry-com-ball-pillar-candles-set-of-3-9c3o",
+  "category": "lighting/table-lamp",
+  "vendor_id": "objectry-com",
+  "fields": {
+    "name": "Ball Pillar Candles - Set of 3",
+    "model": "CABACA11",
+    "price_inr": 3900,
+    "price_unit": "piece",
+    "price_type": "MRP",
+    "availability": "In stock",
+    "url": "https://objectry.com/products/ball-pillar-candles",
+    "notes": "Perfect for a cozy setting our Ball Candles will light up your space with their exquisite design. They have been crafted with precision, these milky ball packs from our ball collection add a touch of elegance to any occasion. Made from high-quality wax, they feature a clean and slow burn. \nNo. of items: 1U = 1N"
+  },
+  "source": "vendor-site",
+  "createdAt": "2026-11-23T09:08:06.809Z",
+  "updatedAt": "2026-11-23T09:24:04.490Z",
+  "ai": {
+    "styles": {
+      "modern": 0.62,
+      "contemporary": 0.76,
+      "mid-century-modern": 0.72,
+      "traditional": 0.44,
+      "farm-house": 0.61,
+      "biophilic": 0.42
+    },
+    "best_styles": [
+      "contemporary",
+      "mid-century-modern",
+      "modern"
+    ],
+    "not_for": [],
+    "rooms": [
+      "living",
+      "dining",
+      "bedroom",
+      "powder"
+    ],
+    "colours": [
+      "#F0E8DC",
+      "#3A3632",
+      "#8A5738"
+    ],
+    "materials": [
+      "wax"
+    ],
+    "keywords": [
+      "wax",
+      "candlelight",
+      "sculptural",
+      "decorative"
+    ],
+    "description": "Ball Pillar Candles - Set of 3 creates a playful candlelit accent for a shelf, table or bedside vignette.",
+    "fields_found": {},
+    "taggedAt": "2026-11-23T09:24:04.480Z",
+    "job": "JMWT1RL0VQD"
+  }
+}

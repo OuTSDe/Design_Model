@@ -1,0 +1,890 @@
+{
+ "typology": "2BHK",
+ "method": "View_Composition/INSTRUCTIONS.md (photographer's composition)",
+ "rules_used": {
+  "living": {
+   "h": 1100,
+   "lens": 28.0,
+   "pitch": 0,
+   "D": 4500,
+   "one_point": 0.47692307692307695,
+   "aspect": "2:3",
+   "W": 3600,
+   "source": "65 record(s) from Living (room views)"
+  },
+  "foyer": {
+   "h": 1300,
+   "lens": 24.0,
+   "pitch": 0,
+   "D": 5000,
+   "one_point": 0.8947368421052632,
+   "aspect": "2:3",
+   "W": 2600,
+   "source": "19 record(s) from Foyer + Passage (room views)"
+  },
+  "dining": {
+   "h": 1200,
+   "lens": 28.0,
+   "pitch": 0,
+   "D": 4500,
+   "one_point": 0.47058823529411764,
+   "aspect": "2:3",
+   "W": 3000,
+   "source": "17 record(s) from Dining (room views)"
+  },
+  "kitchen": {
+   "h": 1250.0,
+   "lens": 24.0,
+   "pitch": 0.0,
+   "D": 4500.0,
+   "one_point": 0.4230769230769231,
+   "aspect": "2:3",
+   "W": 3200,
+   "source": "26 record(s) from Kitchen (room views)"
+  },
+  "pooja": {
+   "h": 1175.0,
+   "lens": 28.0,
+   "pitch": 0.0,
+   "D": 4500.0,
+   "one_point": 0.47560975609756095,
+   "aspect": "2:3",
+   "W": 1800,
+   "source": "82 record(s) from Dining + Living (room views)"
+  },
+  "utility": {
+   "h": 1250.0,
+   "lens": 24.0,
+   "pitch": 0.0,
+   "D": 4500.0,
+   "one_point": 0.4230769230769231,
+   "aspect": "2:3",
+   "W": 2000,
+   "source": "26 record(s) from Kitchen (room views)"
+  },
+  "bedroom": {
+   "h": 1250.0,
+   "lens": 24.0,
+   "pitch": -3.0,
+   "D": 4500.0,
+   "one_point": 0.375,
+   "aspect": "2:3",
+   "W": 3200,
+   "source": "16 record(s) from Master bedroom + Bedroom 2 (room views)"
+  },
+  "bath": {
+   "h": 1350.0,
+   "lens": 26.0,
+   "pitch": -1.5,
+   "D": 5000.0,
+   "one_point": 0.9,
+   "aspect": "4:5",
+   "W": 1900,
+   "source": "20 record(s) from Powder room + Master bathroom (room views)"
+  },
+  "passage": {
+   "h": 1300,
+   "lens": 24.0,
+   "pitch": 0,
+   "D": 5000,
+   "one_point": 0.9230769230769231,
+   "aspect": "4:5",
+   "W": 2200,
+   "source": "13 record(s) from Passage (room views)"
+  },
+  "balcony": {
+   "h": 1425.0,
+   "lens": 22.0,
+   "pitch": -4.5,
+   "D": 4750.0,
+   "one_point": 0.5,
+   "aspect": "1:1",
+   "W": 2600,
+   "source": "4 record(s) from Balcony (room views)"
+  },
+  "study": {
+   "h": 1100,
+   "lens": 28.0,
+   "pitch": 0,
+   "D": 4500,
+   "one_point": 0.47692307692307695,
+   "aspect": "2:3",
+   "W": 2800,
+   "source": "65 record(s) from Study + Living (room views)"
+  },
+  "theatre": {
+   "h": 1100,
+   "lens": 28.0,
+   "pitch": 0,
+   "D": 4500,
+   "one_point": 0.47692307692307695,
+   "aspect": "2:3",
+   "W": 3600,
+   "source": "65 record(s) from Living (room views)"
+  },
+  "stair": {
+   "h": 1300,
+   "lens": 24.0,
+   "pitch": 0,
+   "D": 5000,
+   "one_point": 0.8947368421052632,
+   "aspect": "2:3",
+   "W": 3000,
+   "source": "19 record(s) from Passage + Foyer (room views)"
+  }
+ },
+ "frames": [
+  {
+   "typ": "2BHK",
+   "room": "Foyer",
+   "frame": 1,
+   "view": "From the entrance",
+   "name": "2BHK_Foyer_F01_From-the-entrance_VC",
+   "cam": [
+    3020.7052288722102,
+    -4462.008960240429,
+    1300.0
+   ],
+   "tgt": [
+    2928.179214231491,
+    -463.0792363499595,
+    1300.0
+   ],
+   "lens": 24.0,
+   "cad_room": "DINING  13'2\"x10' / KITCHEN  12'x8'10\" / LIVING  11'6\"x14'3\"",
+   "room_id": 57,
+   "floor_z": 0.0,
+   "notes": "",
+   "base_frame": "2BHK_Foyer_F01_From-the-entrance",
+   "two_point_perspective": true,
+   "pitch_deg": 0,
+   "aspect": "2:3",
+   "render_px": [
+    1600,
+    2400
+   ],
+   "viewport_px": [
+    800,
+    1200
+   ],
+   "perspective": "one-point",
+   "distance_to_subject_mm": 2698,
+   "camera_height_mm": 1300,
+   "rule": {
+    "h": 1300,
+    "lens": 24.0,
+    "pitch": 0,
+    "one_point": 0.8947368421052632,
+    "aspect": "2:3"
+   },
+   "rule_source": "19 record(s) from Foyer + Passage (room views)",
+   "compose_notes": "camera kept on its spot ('from' view); square on",
+   "image": "2BHK\\01_Foyer\\Composed\\2BHK_Foyer_F01_From-the-entrance_VC.png"
+  },
+  {
+   "typ": "2BHK",
+   "room": "Foyer",
+   "frame": 2,
+   "view": "Towards the entrance",
+   "name": "2BHK_Foyer_F02_Towards-the-entrance_VC",
+   "cam": [
+    2667.0210554428486,
+    -2150.499854437952,
+    1300.0
+   ],
+   "tgt": [
+    2870.752534654938,
+    -6145.308170787818,
+    1300.0
+   ],
+   "lens": 24.0,
+   "cad_room": "DINING  13'2\"x10' / KITCHEN  12'x8'10\" / LIVING  11'6\"x14'3\"",
+   "room_id": 57,
+   "floor_z": 0.0,
+   "notes": "",
+   "base_frame": "2BHK_Foyer_F02_Towards-the-entrance",
+   "two_point_perspective": true,
+   "pitch_deg": 0,
+   "aspect": "2:3",
+   "render_px": [
+    1600,
+    2400
+   ],
+   "viewport_px": [
+    800,
+    1200
+   ],
+   "perspective": "one-point",
+   "distance_to_subject_mm": 2771,
+   "camera_height_mm": 1300,
+   "rule": {
+    "h": 1300,
+    "lens": 24.0,
+    "pitch": 0,
+    "one_point": 0.8947368421052632,
+    "aspect": "2:3"
+   },
+   "rule_source": "19 record(s) from Foyer + Passage (room views)",
+   "compose_notes": "one-point, subject on the left third",
+   "image": "2BHK\\01_Foyer\\Composed\\2BHK_Foyer_F02_Towards-the-entrance_VC.png"
+  },
+  {
+   "typ": "2BHK",
+   "room": "Living",
+   "frame": 1,
+   "view": "Towards the windows",
+   "name": "2BHK_Living_F01_Towards-the-windows_VC",
+   "cam": [
+    -1000.8242167497569,
+    -1067.1910853535185,
+    1100.0
+   ],
+   "tgt": [
+    466.54291937097605,
+    2653.9423021821713,
+    1100.0
+   ],
+   "lens": 21.3,
+   "cad_room": "DINING  13'2\"x10' / KITCHEN  12'x8'10\" / LIVING  11'6\"x14'3\"",
+   "room_id": 57,
+   "floor_z": 0.0,
+   "notes": "",
+   "base_frame": "2BHK_Living_F01_Towards-the-windows",
+   "two_point_perspective": true,
+   "pitch_deg": 0,
+   "aspect": "2:3",
+   "render_px": [
+    1600,
+    2400
+   ],
+   "viewport_px": [
+    800,
+    1200
+   ],
+   "perspective": "two-point",
+   "distance_to_subject_mm": 3999,
+   "camera_height_mm": 1100,
+   "rule": {
+    "h": 1100,
+    "lens": 28.0,
+    "pitch": 0,
+    "one_point": 0.47692307692307695,
+    "aspect": "2:3"
+   },
+   "rule_source": "65 record(s) from Living (room views)",
+   "compose_notes": "lens widened to keep ~3.6 m of wall in frame at 3.2 m; two-point diagonal view into the corner",
+   "image": "2BHK\\02_Living\\Composed\\2BHK_Living_F01_Towards-the-windows_VC.png"
+  },
+  {
+   "typ": "2BHK",
+   "room": "Living",
+   "frame": 2,
+   "view": "Towards the entrance",
+   "name": "2BHK_Living_F02_Towards-the-entrance_VC",
+   "cam": [
+    2610.8165771288345,
+    -2154.5684855466084,
+    1100.0
+   ],
+   "tgt": [
+    2814.5480563409237,
+    -6149.376801896475,
+    1100.0
+   ],
+   "lens": 18.5,
+   "cad_room": "DINING  13'2\"x10' / KITCHEN  12'x8'10\" / LIVING  11'6\"x14'3\"",
+   "room_id": 57,
+   "floor_z": 0.0,
+   "notes": "",
+   "base_frame": "2BHK_Living_F02_Towards-the-entrance",
+   "two_point_perspective": true,
+   "pitch_deg": 0,
+   "aspect": "2:3",
+   "render_px": [
+    1600,
+    2400
+   ],
+   "viewport_px": [
+    800,
+    1200
+   ],
+   "perspective": "one-point",
+   "distance_to_subject_mm": 2769,
+   "camera_height_mm": 1100,
+   "rule": {
+    "h": 1100,
+    "lens": 28.0,
+    "pitch": 0,
+    "one_point": 0.47692307692307695,
+    "aspect": "2:3"
+   },
+   "rule_source": "65 record(s) from Living (room views)",
+   "compose_notes": "lens widened to keep ~3.6 m of wall in frame at 2.8 m; one-point, subject on the left third",
+   "image": "2BHK\\02_Living\\Composed\\2BHK_Living_F02_Towards-the-entrance_VC.png"
+  },
+  {
+   "typ": "2BHK",
+   "room": "Dining",
+   "frame": 1,
+   "view": "Main view",
+   "name": "2BHK_Dining_F01_Main-view_VC",
+   "cam": [
+    -1157.01241706898,
+    838.0208791325616,
+    1200.0
+   ],
+   "tgt": [
+    751.2281026783764,
+    -2677.4617504354383,
+    1200.0
+   ],
+   "lens": 28.0,
+   "cad_room": "DINING  13'2\"x10' / KITCHEN  12'x8'10\" / LIVING  11'6\"x14'3\"",
+   "room_id": 57,
+   "floor_z": 0.0,
+   "notes": "",
+   "base_frame": "2BHK_Dining_F01_Main-view",
+   "two_point_perspective": true,
+   "pitch_deg": 0,
+   "aspect": "2:3",
+   "render_px": [
+    1600,
+    2400
+   ],
+   "viewport_px": [
+    800,
+    1200
+   ],
+   "perspective": "two-point",
+   "distance_to_subject_mm": 6255,
+   "camera_height_mm": 1200,
+   "rule": {
+    "h": 1200,
+    "lens": 28.0,
+    "pitch": 0,
+    "one_point": 0.47058823529411764,
+    "aspect": "2:3"
+   },
+   "rule_source": "17 record(s) from Dining (room views)",
+   "compose_notes": "two-point diagonal view into the corner",
+   "image": "2BHK\\03_Dining\\Composed\\2BHK_Dining_F01_Main-view_VC.png"
+  },
+  {
+   "typ": "2BHK",
+   "room": "Pooja",
+   "frame": 1,
+   "view": "Main view",
+   "name": "2BHK_Pooja_F01_Main-view_VC",
+   "cam": [
+    -3435.9790139065426,
+    -4645.777199705935,
+    1175.0
+   ],
+   "tgt": [
+    79.60451746425952,
+    -2737.7225794305095,
+    1175.0
+   ],
+   "lens": 28.0,
+   "cad_room": "DINING  13'2\"x10' / KITCHEN  12'x8'10\" / LIVING  11'6\"x14'3\"",
+   "room_id": 57,
+   "floor_z": 0.0,
+   "notes": "proxy: no pooja in the CAD - wall nearest the dining zone",
+   "base_frame": "2BHK_Pooja_F01_Main-view",
+   "two_point_perspective": true,
+   "pitch_deg": 0.0,
+   "aspect": "2:3",
+   "render_px": [
+    1600,
+    2400
+   ],
+   "viewport_px": [
+    800,
+    1200
+   ],
+   "perspective": "two-point",
+   "distance_to_subject_mm": 6031,
+   "camera_height_mm": 1175,
+   "rule": {
+    "h": 1175.0,
+    "lens": 28.0,
+    "pitch": 0.0,
+    "one_point": 0.47560975609756095,
+    "aspect": "2:3"
+   },
+   "rule_source": "82 record(s) from Dining + Living (room views)",
+   "compose_notes": "two-point diagonal view into the corner",
+   "image": "2BHK\\04_Pooja\\Composed\\2BHK_Pooja_F01_Main-view_VC.png"
+  },
+  {
+   "typ": "2BHK",
+   "room": "Kitchen",
+   "frame": 1,
+   "view": "Main view",
+   "name": "2BHK_Kitchen_F01_Main-view_VC",
+   "cam": [
+    1563.3945461097294,
+    -229.80304161470667,
+    1250.0
+   ],
+   "tgt": [
+    -877.7203345587425,
+    -3398.5501346120245,
+    1250.0
+   ],
+   "lens": 24.0,
+   "cad_room": "DINING  13'2\"x10' / KITCHEN  12'x8'10\" / LIVING  11'6\"x14'3\"",
+   "room_id": 57,
+   "floor_z": 0.0,
+   "notes": "",
+   "base_frame": "2BHK_Kitchen_F01_Main-view",
+   "two_point_perspective": true,
+   "pitch_deg": 0.0,
+   "aspect": "2:3",
+   "render_px": [
+    1600,
+    2400
+   ],
+   "viewport_px": [
+    800,
+    1200
+   ],
+   "perspective": "two-point",
+   "distance_to_subject_mm": 6014,
+   "camera_height_mm": 1250,
+   "rule": {
+    "h": 1250.0,
+    "lens": 24.0,
+    "pitch": 0.0,
+    "one_point": 0.4230769230769231,
+    "aspect": "2:3"
+   },
+   "rule_source": "26 record(s) from Kitchen (room views)",
+   "compose_notes": "two-point diagonal view into the corner",
+   "image": "2BHK\\05_Kitchen\\Composed\\2BHK_Kitchen_F01_Main-view_VC.png"
+  },
+  {
+   "typ": "2BHK",
+   "room": "Utility",
+   "frame": 1,
+   "view": "Main view",
+   "name": "2BHK_Utility_F01_Main-view_VC",
+   "cam": [
+    -604.4213751464578,
+    -4333.160477857269,
+    1250.0
+   ],
+   "tgt": [
+    -4204.316848499673,
+    -2589.385096413022,
+    1250.0
+   ],
+   "lens": 24.0,
+   "cad_room": "DINING  13'2\"x10' / KITCHEN  12'x8'10\" / LIVING  11'6\"x14'3\"",
+   "room_id": 57,
+   "floor_z": 0.0,
+   "notes": "utility = washing-machine (WM) spot",
+   "base_frame": "2BHK_Utility_F01_Main-view",
+   "two_point_perspective": true,
+   "pitch_deg": 0.0,
+   "aspect": "2:3",
+   "render_px": [
+    1600,
+    2400
+   ],
+   "viewport_px": [
+    800,
+    1200
+   ],
+   "perspective": "two-point",
+   "distance_to_subject_mm": 3617,
+   "camera_height_mm": 1250,
+   "rule": {
+    "h": 1250.0,
+    "lens": 24.0,
+    "pitch": 0.0,
+    "one_point": 0.4230769230769231,
+    "aspect": "2:3"
+   },
+   "rule_source": "26 record(s) from Kitchen (room views)",
+   "compose_notes": "two-point diagonal view into the corner",
+   "image": "2BHK\\06_Utility\\Composed\\2BHK_Utility_F01_Main-view_VC.png"
+  },
+  {
+   "typ": "2BHK",
+   "room": "Master bedroom",
+   "frame": 1,
+   "view": "Towards the bed",
+   "name": "2BHK_Master-bedroom_F01_Towards-the-bed_VC",
+   "cam": [
+    -1965.1881905669861,
+    -1859.2577459223307,
+    1250.0
+   ],
+   "tgt": [
+    -4918.177555008382,
+    838.8626764265309,
+    1040.368882867835
+   ],
+   "lens": 24.0,
+   "cad_room": "M.BED  11'10\"x13'10\"",
+   "room_id": 59,
+   "floor_z": 0.0,
+   "notes": "",
+   "base_frame": "2BHK_Master-bedroom_F01_Towards-the-bed",
+   "two_point_perspective": true,
+   "pitch_deg": -3.0,
+   "aspect": "2:3",
+   "render_px": [
+    1600,
+    2400
+   ],
+   "viewport_px": [
+    800,
+    1200
+   ],
+   "perspective": "two-point",
+   "distance_to_subject_mm": 4864,
+   "camera_height_mm": 1250,
+   "rule": {
+    "h": 1250.0,
+    "lens": 24.0,
+    "pitch": -3.0,
+    "one_point": 0.375,
+    "aspect": "2:3"
+   },
+   "rule_source": "16 record(s) from Master bedroom + Bedroom 2 (room views)",
+   "compose_notes": "two-point diagonal view into the corner",
+   "image": "2BHK\\07_Master_bedroom\\Composed\\2BHK_Master-bedroom_F01_Towards-the-bed_VC.png"
+  },
+  {
+   "typ": "2BHK",
+   "room": "Master bedroom",
+   "frame": 2,
+   "view": "From the bed",
+   "name": "2BHK_Master-bedroom_F02_From-the-bed_VC",
+   "cam": [
+    -4255.081380537639,
+    330.5022188319929,
+    1000.0
+   ],
+   "tgt": [
+    -4347.6356794723015,
+    4329.431288189026,
+    790.3688828678352
+   ],
+   "lens": 24.0,
+   "cad_room": "M.BED  11'10\"x13'10\"",
+   "room_id": 59,
+   "floor_z": 0.0,
+   "notes": "",
+   "base_frame": "2BHK_Master-bedroom_F02_From-the-bed",
+   "two_point_perspective": true,
+   "pitch_deg": -3.0,
+   "aspect": "2:3",
+   "render_px": [
+    1600,
+    2400
+   ],
+   "viewport_px": [
+    800,
+    1200
+   ],
+   "perspective": "one-point",
+   "distance_to_subject_mm": 9000,
+   "camera_height_mm": 1000,
+   "rule": {
+    "h": 1250.0,
+    "lens": 24.0,
+    "pitch": -3.0,
+    "one_point": 0.375,
+    "aspect": "2:3"
+   },
+   "rule_source": "16 record(s) from Master bedroom + Bedroom 2 (room views)",
+   "compose_notes": "camera kept on its spot ('from' view); square on",
+   "image": "2BHK\\07_Master_bedroom\\Composed\\2BHK_Master-bedroom_F02_From-the-bed_VC.png"
+  },
+  {
+   "typ": "2BHK",
+   "room": "Master bathroom",
+   "frame": 1,
+   "view": "Main view",
+   "name": "2BHK_Master-bathroom_F01_Main-view_VC",
+   "cam": [
+    -4785.900011751316,
+    -2194.9152806219577,
+    1350.0
+   ],
+   "tgt": [
+    -4693.495797008967,
+    -6193.847820825387,
+    1245.2563137232523
+   ],
+   "lens": 25.6,
+   "cad_room": "TOI.  5'x8'",
+   "room_id": 60,
+   "floor_z": 0.0,
+   "notes": "",
+   "base_frame": "2BHK_Master-bathroom_F01_Main-view",
+   "two_point_perspective": true,
+   "pitch_deg": -1.5,
+   "aspect": "4:5",
+   "render_px": [
+    1600,
+    2000
+   ],
+   "viewport_px": [
+    800,
+    1000
+   ],
+   "perspective": "one-point",
+   "distance_to_subject_mm": 2028,
+   "camera_height_mm": 1350,
+   "rule": {
+    "h": 1350.0,
+    "lens": 26.0,
+    "pitch": -1.5,
+    "one_point": 0.9,
+    "aspect": "4:5"
+   },
+   "rule_source": "20 record(s) from Powder room + Master bathroom (room views)",
+   "compose_notes": "lens widened to keep ~1.9 m of wall in frame at 2.0 m; one-point, subject on the right third",
+   "image": "2BHK\\08_Master_bathroom\\Composed\\2BHK_Master-bathroom_F01_Main-view_VC.png"
+  },
+  {
+   "typ": "2BHK",
+   "room": "Bedroom 2",
+   "frame": 1,
+   "view": "Main view",
+   "name": "2BHK_Bedroom-2_F01_Main-view_VC",
+   "cam": [
+    2464.0543743659505,
+    -1293.96773765389,
+    1250.0
+   ],
+   "tgt": [
+    5684.549333619852,
+    1078.4597570064232,
+    1040.368882867835
+   ],
+   "lens": 24.0,
+   "cad_room": "BED RM  11'8\"x14'3\"",
+   "room_id": 56,
+   "floor_z": 0.0,
+   "notes": "",
+   "base_frame": "2BHK_Bedroom-2_F01_Main-view",
+   "two_point_perspective": true,
+   "pitch_deg": -3.0,
+   "aspect": "2:3",
+   "render_px": [
+    1600,
+    2400
+   ],
+   "viewport_px": [
+    800,
+    1200
+   ],
+   "perspective": "two-point",
+   "distance_to_subject_mm": 4219,
+   "camera_height_mm": 1250,
+   "rule": {
+    "h": 1250.0,
+    "lens": 24.0,
+    "pitch": -3.0,
+    "one_point": 0.375,
+    "aspect": "2:3"
+   },
+   "rule_source": "16 record(s) from Master bedroom + Bedroom 2 (room views)",
+   "compose_notes": "two-point diagonal view into the corner",
+   "image": "2BHK\\09_Bedroom_2\\Composed\\2BHK_Bedroom-2_F01_Main-view_VC.png"
+  },
+  {
+   "typ": "2BHK",
+   "room": "Bedroom 2",
+   "frame": 2,
+   "view": "From the bed",
+   "name": "2BHK_Bedroom-2_F02_From-the-bed_VC",
+   "cam": [
+    3649.8187513936127,
+    673.4252255221415,
+    1000.0
+   ],
+   "tgt": [
+    7648.746968611385,
+    766.0163349198084,
+    790.3688828678352
+   ],
+   "lens": 16.7,
+   "cad_room": "BED RM  11'8\"x14'3\"",
+   "room_id": 56,
+   "floor_z": 0.0,
+   "notes": "",
+   "base_frame": "2BHK_Bedroom-2_F02_From-the-bed",
+   "two_point_perspective": true,
+   "pitch_deg": -3.0,
+   "aspect": "2:3",
+   "render_px": [
+    1600,
+    2400
+   ],
+   "viewport_px": [
+    800,
+    1200
+   ],
+   "perspective": "one-point",
+   "distance_to_subject_mm": 2223,
+   "camera_height_mm": 1000,
+   "rule": {
+    "h": 1250.0,
+    "lens": 24.0,
+    "pitch": -3.0,
+    "one_point": 0.375,
+    "aspect": "2:3"
+   },
+   "rule_source": "16 record(s) from Master bedroom + Bedroom 2 (room views)",
+   "compose_notes": "lens widened to keep ~3.2 m of wall in frame at 2.2 m; camera kept on its spot ('from' view); square on",
+   "image": "2BHK\\09_Bedroom_2\\Composed\\2BHK_Bedroom-2_F02_From-the-bed_VC.png"
+  },
+  {
+   "typ": "2BHK",
+   "room": "Bathroom 2",
+   "frame": 1,
+   "view": "Main view",
+   "name": "2BHK_Bathroom-2_F01_Main-view_VC",
+   "cam": [
+    4767.626042412334,
+    -2023.2106899064909,
+    1350.0
+   ],
+   "tgt": [
+    4859.882444875654,
+    -6022.146642907554,
+    1245.2563137232523
+   ],
+   "lens": 16.0,
+   "cad_room": "C.TOI.  8'x5'",
+   "room_id": 55,
+   "floor_z": 0.0,
+   "notes": "",
+   "base_frame": "2BHK_Bathroom-2_F01_Main-view",
+   "two_point_perspective": true,
+   "pitch_deg": -1.5,
+   "aspect": "4:5",
+   "render_px": [
+    1600,
+    2000
+   ],
+   "viewport_px": [
+    800,
+    1000
+   ],
+   "perspective": "one-point",
+   "distance_to_subject_mm": 1200,
+   "camera_height_mm": 1350,
+   "rule": {
+    "h": 1350.0,
+    "lens": 26.0,
+    "pitch": -1.5,
+    "one_point": 0.9,
+    "aspect": "4:5"
+   },
+   "rule_source": "20 record(s) from Powder room + Master bathroom (room views)",
+   "compose_notes": "lens widened to keep ~1.9 m of wall in frame at 1.2 m; one-point, subject centred on axis; camera pulled inside the room",
+   "image": "2BHK\\10_Bathroom_2\\Composed\\2BHK_Bathroom-2_F01_Main-view_VC.png"
+  },
+  {
+   "typ": "2BHK",
+   "room": "Passage",
+   "frame": 1,
+   "view": "Main view",
+   "name": "2BHK_Passage_F01_Main-view_VC",
+   "cam": [
+    3022.2398102035922,
+    -2063.153326314547,
+    1300.0
+   ],
+   "tgt": [
+    -976.6873412126242,
+    -2155.7904552973873,
+    1300.0
+   ],
+   "lens": 24.0,
+   "cad_room": "DINING  13'2\"x10' / KITCHEN  12'x8'10\" / LIVING  11'6\"x14'3\"",
+   "room_id": 57,
+   "floor_z": 0.0,
+   "notes": "passage = circulation outside the bedroom doors",
+   "base_frame": "2BHK_Passage_F01_Main-view",
+   "two_point_perspective": true,
+   "pitch_deg": 0,
+   "aspect": "4:5",
+   "render_px": [
+    1600,
+    2000
+   ],
+   "viewport_px": [
+    800,
+    1000
+   ],
+   "perspective": "one-point",
+   "distance_to_subject_mm": 5000,
+   "camera_height_mm": 1300,
+   "rule": {
+    "h": 1300,
+    "lens": 24.0,
+    "pitch": 0,
+    "one_point": 0.9230769230769231,
+    "aspect": "4:5"
+   },
+   "rule_source": "13 record(s) from Passage (room views)",
+   "compose_notes": "one-point, subject centred on axis; camera pulled inside the room",
+   "image": "2BHK\\11_Passage\\Composed\\2BHK_Passage_F01_Main-view_VC.png"
+  },
+  {
+   "typ": "2BHK",
+   "room": "Balcony",
+   "frame": 1,
+   "view": "Main view",
+   "name": "2BHK_Balcony_F01_Main-view_VC",
+   "cam": [
+    -393.920526974478,
+    3103.5719746334626,
+    1425.0
+   ],
+   "tgt": [
+    2278.6870367117367,
+    6079.671571509756,
+    1110.1931727015262
+   ],
+   "lens": 16.0,
+   "cad_room": "6' W BALCONY",
+   "room_id": 58,
+   "floor_z": 0.0,
+   "notes": "",
+   "base_frame": "2BHK_Balcony_F01_Main-view",
+   "two_point_perspective": true,
+   "pitch_deg": -4.5,
+   "aspect": "1:1",
+   "render_px": [
+    2000,
+    2000
+   ],
+   "viewport_px": [
+    1000,
+    1000
+   ],
+   "perspective": "two-point",
+   "distance_to_subject_mm": 1836,
+   "camera_height_mm": 1425,
+   "rule": {
+    "h": 1425.0,
+    "lens": 22.0,
+    "pitch": -4.5,
+    "one_point": 0.5,
+    "aspect": "1:1"
+   },
+   "rule_source": "4 record(s) from Balcony (room views)",
+   "compose_notes": "lens widened to keep ~2.6 m of wall in frame at 1.5 m; two-point diagonal view into the corner",
+   "image": "2BHK\\12_Balcony\\Composed\\2BHK_Balcony_F01_Main-view_VC.png"
+  }
+ ]
+}

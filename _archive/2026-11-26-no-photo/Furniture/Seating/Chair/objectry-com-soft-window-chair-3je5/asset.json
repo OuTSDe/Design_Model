@@ -1,0 +1,63 @@
+{
+  "id": "objectry-com-soft-window-chair-3je5",
+  "category": "furniture/seating/chair",
+  "vendor_id": "objectry-com",
+  "fields": {
+    "name": "Soft Window Chair",
+    "model": "WCSWWC11",
+    "collection": "Chair",
+    "price_inr": 26950,
+    "price_unit": "piece",
+    "price_type": "MRP",
+    "availability": "In stock",
+    "url": "https://objectry.com/products/soft-window-chair",
+    "notes": "We carved out a classic cut of our Soft Window Chair to make it softer. It's designed to feel old school and friendly. Crafted from wood and cane, the backrest is designed to have an old world charm.  \nOnly for indoor use.\nNo. of items: 1U = 1N"
+  },
+  "source": "vendor-site",
+  "createdAt": "2026-11-23T09:07:42.386Z",
+  "updatedAt": "2026-11-23T09:20:47.041Z",
+  "ai": {
+    "styles": {
+      "modern": 0.84,
+      "contemporary": 0.84,
+      "mid-century-modern": 0.46,
+      "traditional": 0.18,
+      "farm-house": 0.22,
+      "biophilic": 0.84
+    },
+    "best_styles": [
+      "contemporary",
+      "modern",
+      "biophilic"
+    ],
+    "not_for": [
+      "traditional"
+    ],
+    "rooms": [
+      "living",
+      "bedroom",
+      "study"
+    ],
+    "colours": [
+      "#B7A28C",
+      "#D5C8B8",
+      "#71685D"
+    ],
+    "materials": [
+      "wood",
+      "upholstery",
+      "foam"
+    ],
+    "keywords": [
+      "window seat",
+      "soft",
+      "rounded",
+      "relaxed",
+      "compact"
+    ],
+    "description": "A compact upholstered chair with soft geometry and a quietly sculptural silhouette.",
+    "fields_found": {},
+    "taggedAt": "2026-11-23T09:20:47.036Z",
+    "job": "JMWT1RK0RY9"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "photo": "sd-133",
+  "space": "Kitchen",
+  "file": "Style_Data/Modern/image_133/image_133.jpg",
+  "styles": {
+    "1st": "Modern",
+    "2nd": "Contemporary",
+    "3rd": ""
+  },
+  "view_type": "room",
+  "image": {
+    "width_px": 736,
+    "height_px": 1104,
+    "aspect": "2:3",
+    "orientation": "portrait"
+  },
+  "perspective": {
+    "type": "one-point",
+    "vanishing_points": [
+      {
+        "x": 0.5,
+        "y": 0.4
+      }
+    ],
+    "horizon_y": 0.4,
+    "horizon_basis": "horizon read on the contact sheet against the ¼-½-¾ ticks, from where receding floor/ceiling/counter lines converge"
+  },
+  "camera": {
+    "height_mm": 1450,
+    "height_basis": "horizon at y≈0.40 read against known heights (counter 900, sofa back 800, table 750, door head 2100)",
+    "pitch_deg": -5.0,
+    "roll_deg": 0,
+    "vertical_correction": true,
+    "shift_or_crop": false,
+    "lens_mm_35eq": 24.0,
+    "lens_band": "wide",
+    "hfov_deg": 53.1,
+    "lens_basis": "visual band (stretch of corners, depth compression) per INSTRUCTIONS step 5",
+    "distance_to_subject_mm": 5000,
+    "position_in_room": "on axis along galley between run and island",
+    "facing": "on axis along galley between run and island",
+    "offset_from_axis": "on axis"
+  },
+  "framing": {
+    "subject": "on axis along galley between run and island",
+    "subject_position": null,
+    "composition_rule": [
+      "leading lines",
+      "centred"
+    ],
+    "layers": null,
+    "edge_crops": null,
+    "visible_share": null,
+    "leading_lines": "yes",
+    "negative_space": null,
+    "balance": null
+  },
+  "light": null,
+  "rhino": {
+    "lens": 24.0,
+    "cam_z": 1450,
+    "tgt_z": 1013,
+    "two_point_perspective": true,
+    "aspect": "2:3",
+    "render_px": [
+      1600,
+      2400
+    ],
+    "recipe": "On axis along galley between run and island; camera 1450 mm, tilted -5°, 24 mm, portrait 2:3."
+  },
+  "fits_frames": [
+    "Kitchen · Main view"
+  ],
+  "confidence": "medium",
+  "checked": "not yet",
+  "notes": "Read from the Style_Data contact sheet (27 Nov 2026). Distance is a typical value for the view type; light, layers and crops were not recorded in this pass."
+}

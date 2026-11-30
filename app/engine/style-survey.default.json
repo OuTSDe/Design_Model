@@ -1,0 +1,479 @@
+{
+ "_about": "The style survey of the Accord experience (18 Nov). Part 1: photo questions; each answer gives points to the seven interior styles (3 = the style, 2 and 1 = close to it) and the derived Host / Seeker / Settler scores. Part 2: A-or-B photo pairs on warmth, density, rootedness, formality and the object; each pair moves its slider (which picks the palette) and leans minimal or maximal: 'maximal' is the side that counts towards maximal, 'weight' how much (1-3). The buyer ends with a 1st, 2nd and 3rd style and Minimalistic / Balanced / Maximalistic. Edited in the Design Engine (Accord design engine > Style survey), saved as Vocabulary/style-survey.json.",
+ "set": 2,
+ "styles": {
+  "modern": "Modern",
+  "contemporary": "Contemporary",
+  "mid-century-modern": "Mid-Century Modern",
+  "farm-house": "Farm House",
+  "traditional": "Traditional",
+  "biophilic": "Biophilic"
+ },
+ "questions": [
+  {
+   "label": "01 · The first room",
+   "title": "The first room",
+   "text": "You walk into three living rooms. Which one would you stay in?",
+   "opts": [
+    {
+     "img": "sq1-a",
+     "text": "Clean lines, a low sofa, glass and steel, one bold artwork on a plain wall.",
+     "find": "modern living room clean lines low sofa glass steel bold artwork",
+     "styles": {
+      "modern": 3,
+      "contemporary": 2
+     },
+     "scores": {
+      "HOST": 3,
+      "SEEKER": 0,
+      "SETTLER": 0
+     }
+    },
+    {
+     "img": "sq1-b",
+     "text": "Warm walnut, a curved armchair, a brass floor lamp and shelves of records.",
+     "find": "mid century modern living room walnut curved armchair brass floor lamp records",
+     "styles": {
+      "mid-century-modern": 3,
+      "contemporary": 1,
+      "traditional": 1
+     },
+     "scores": {
+      "HOST": 1,
+      "SEEKER": 3,
+      "SETTLER": 1
+     }
+    },
+    {
+     "img": "sq1-c",
+     "text": "Plants on every ledge, linen and rattan, light falling through leaves.",
+     "find": "biophilic living room plants linen rattan dappled light",
+     "styles": {
+      "biophilic": 3,
+      "farm-house": 2,
+      "traditional": 1
+     },
+     "scores": {
+      "HOST": 0,
+      "SEEKER": 0,
+      "SETTLER": 3
+     }
+    }
+   ]
+  },
+  {
+   "label": "02 · The material",
+   "title": "The material",
+   "text": "Run your hand along a wall or a table. Which surface feels like home?",
+   "opts": [
+    {
+     "img": "sq2-a2",
+     "text": "Smooth lacquer, polished stone and brushed metal.",
+     "find": "modern interior smooth lacquer polished stone brushed metal",
+     "styles": {
+      "modern": 3,
+      "contemporary": 1
+     },
+     "scores": {
+      "HOST": 3,
+      "SEEKER": 0,
+      "SETTLER": 0
+     }
+    },
+    {
+     "img": "sq2-b",
+     "text": "Soft plaster, warm oak, honed stone and textured fabric.",
+     "find": "contemporary interior soft plaster warm oak honed stone textured fabric",
+     "styles": {
+      "contemporary": 3,
+      "modern": 1,
+      "biophilic": 1
+     },
+     "scores": {
+      "HOST": 3,
+      "SEEKER": 0,
+      "SETTLER": 1
+     }
+    },
+    {
+     "img": "sq2-c",
+     "text": "Carved teak, polished brass and hand-woven textiles.",
+     "find": "traditional indian interior carved teak brass handwoven textiles",
+     "styles": {
+      "traditional": 3,
+      "mid-century-modern": 1,
+      "farm-house": 1
+     },
+     "scores": {
+      "HOST": 0,
+      "SEEKER": 1,
+      "SETTLER": 3
+     }
+    }
+   ]
+  },
+  {
+   "label": "03 · The colour",
+   "title": "The colour",
+   "text": "Which colours could you live with every single day?",
+   "opts": [
+    {
+     "img": "sq3-a",
+     "text": "Black, white and grey, with one strong accent.",
+     "find": "modern monochrome interior black white grey one colour accent",
+     "styles": {
+      "modern": 3,
+      "contemporary": 1
+     },
+     "scores": {
+      "HOST": 3,
+      "SEEKER": 0,
+      "SETTLER": 0
+     }
+    },
+    {
+     "img": "sq3-b",
+     "text": "Mustard, teal and burnt orange against warm wood.",
+     "find": "mid century modern interior mustard teal burnt orange teak",
+     "styles": {
+      "mid-century-modern": 3,
+      "traditional": 1
+     },
+     "scores": {
+      "HOST": 0,
+      "SEEKER": 3,
+      "SETTLER": 1
+     }
+    },
+    {
+     "img": "sq3-c",
+     "text": "Terracotta, sage, oatmeal and natural wood.",
+     "find": "farmhouse interior terracotta sage oatmeal natural wood",
+     "styles": {
+      "farm-house": 3
+     },
+     "scores": {
+      "HOST": 0,
+      "SEEKER": 0,
+      "SETTLER": 3
+     }
+    }
+   ]
+  },
+  {
+   "label": "04 · The dinner",
+   "title": "The dinner",
+   "text": "Friends are coming for dinner. Which table do you set?",
+   "opts": [
+    {
+     "img": "sq4-a",
+     "text": "A long reclaimed-wood table, mismatched chairs, the kitchen open to the room.",
+     "find": "farmhouse dining reclaimed wood table mismatched chairs open kitchen",
+     "styles": {
+      "farm-house": 3,
+      "traditional": 1
+     },
+     "scores": {
+      "HOST": 0,
+      "SEEKER": 0,
+      "SETTLER": 3
+     }
+    },
+    {
+     "img": "sq4-b",
+     "text": "A round marble table under a sculptural pendant light.",
+     "find": "contemporary dining round marble table sculptural pendant",
+     "styles": {
+      "contemporary": 3,
+      "mid-century-modern": 1,
+      "modern": 1
+     },
+     "scores": {
+      "HOST": 3,
+      "SEEKER": 1,
+      "SETTLER": 0
+     }
+    },
+    {
+     "img": "sq4-c",
+     "text": "A heavy carved table, silver serving dishes and family heirlooms.",
+     "find": "traditional dining room carved wood table silver heirlooms",
+     "styles": {
+      "traditional": 3,
+      "farm-house": 2
+     },
+     "scores": {
+      "HOST": 0,
+      "SEEKER": 0,
+      "SETTLER": 3
+     }
+    }
+   ]
+  },
+  {
+   "label": "05 · The weekend corner",
+   "title": "The weekend corner",
+   "text": "It is Sunday afternoon. Where do you sit and read?",
+   "opts": [
+    {
+     "img": "sq5-a",
+     "text": "A window seat looking into a garden, plants all around.",
+     "find": "biophilic window seat garden view plants reading nook",
+     "styles": {
+      "biophilic": 3,
+      "farm-house": 1
+     },
+     "scores": {
+      "HOST": 0,
+      "SEEKER": 0,
+      "SETTLER": 3
+     }
+    },
+    {
+     "img": "sq5-b2",
+     "text": "A low lounge chair by a big window, books on a slim built-in shelf.",
+     "find": "modern reading corner low lounge chair large window slim built-in shelf",
+     "styles": {
+      "modern": 3,
+      "mid-century-modern": 1
+     },
+     "scores": {
+      "HOST": 3,
+      "SEEKER": 1,
+      "SETTLER": 0
+     }
+    },
+    {
+     "img": "sq5-c",
+     "text": "A low teak lounge chair, a sunburst clock and a shelf of ceramics.",
+     "find": "mid century modern reading corner teak lounge chair sunburst clock ceramics",
+     "styles": {
+      "mid-century-modern": 3,
+      "contemporary": 1,
+      "modern": 1
+     },
+     "scores": {
+      "HOST": 2,
+      "SEEKER": 3,
+      "SETTLER": 0
+     }
+    }
+   ]
+  },
+  {
+   "label": "06 · The window",
+   "title": "The window",
+   "text": "Which window would you like to wake up to?",
+   "opts": [
+    {
+     "img": "sq6-a",
+     "text": "Floor-to-ceiling glass in slim black frames, the city below.",
+     "find": "modern bedroom floor to ceiling glass slim black frames city view",
+     "styles": {
+      "modern": 3,
+      "contemporary": 1
+     },
+     "scores": {
+      "HOST": 3,
+      "SEEKER": 0,
+      "SETTLER": 0
+     }
+    },
+    {
+     "img": "sq6-b",
+     "text": "Wooden shutters and a carved arch opening onto a courtyard.",
+     "find": "traditional indian bedroom wooden shutters carved arch courtyard",
+     "styles": {
+      "traditional": 3,
+      "farm-house": 2
+     },
+     "scores": {
+      "HOST": 0,
+      "SEEKER": 0,
+      "SETTLER": 3
+     }
+    },
+    {
+     "img": "sq6-c",
+     "text": "A green wall and a skylight: the garden comes inside.",
+     "find": "biophilic bedroom living green wall skylight indoor garden",
+     "styles": {
+      "biophilic": 3,
+      "modern": 1,
+      "farm-house": 1
+     },
+     "scores": {
+      "HOST": 1,
+      "SEEKER": 0,
+      "SETTLER": 3
+     }
+    }
+   ]
+  }
+ ],
+ "pairs": [
+  {
+   "axis": "warmth",
+   "title": "Warmth",
+   "label": "Visual 01 of 07",
+   "text": "Which room feels warm to you?",
+   "a": {
+    "img": "warm-a",
+    "caption": "Pale and quiet",
+    "find": "calm pale interior even daylight white walls"
+   },
+   "mid": {
+    "img": "sd-103",
+    "caption": "Soft and sunlit",
+    "find": ""
+   },
+   "b": {
+    "img": "warm-b",
+    "caption": "Wood and lamplight",
+    "find": "warm moody interior wood panelling lamplight shadows"
+   },
+   "maximal": "b",
+   "weight": 2
+  },
+  {
+   "axis": "density",
+   "title": "How full",
+   "label": "Visual 02 of 07",
+   "text": "How full should a room be?",
+   "a": {
+    "img": "dens-a",
+    "caption": "Almost empty",
+    "find": "minimal interior empty space few objects"
+   },
+   "mid": {
+    "img": "sd-061",
+    "caption": "A few good things",
+    "find": ""
+   },
+   "b": {
+    "img": "dens-b",
+    "caption": "Full of life",
+    "find": "layered collected interior many objects art books"
+   },
+   "maximal": "b",
+   "weight": 3
+  },
+  {
+   "axis": "density",
+   "title": "The shelves",
+   "label": "Visual 03 of 07",
+   "text": "What sits on your shelves?",
+   "a": {
+    "img": "vp-shelf-a",
+    "caption": "A few pieces",
+    "find": "minimal open shelving few ceramics well spaced"
+   },
+   "mid": {
+    "img": "sd-008",
+    "caption": "Books and favourites",
+    "find": ""
+   },
+   "b": {
+    "img": "vp-shelf-b",
+    "caption": "Every inch, collected",
+    "find": "full bookshelf collected objects art books layered"
+   },
+   "maximal": "b",
+   "weight": 3
+  },
+  {
+   "axis": "density",
+   "title": "The walls",
+   "label": "Visual 04 of 07",
+   "text": "Your living room walls?",
+   "a": {
+    "img": "vp-wall-a",
+    "caption": "Bare plaster",
+    "find": "bare plaster wall minimal living room"
+   },
+   "mid": {
+    "img": "sd-102",
+    "caption": "One big artwork",
+    "find": ""
+   },
+   "b": {
+    "img": "vp-wall-b",
+    "caption": "Pattern and frames",
+    "find": "maximalist gallery wall patterned wallpaper colourful living room"
+   },
+   "maximal": "b",
+   "weight": 2
+  },
+  {
+   "axis": "indiaRoot",
+   "title": "Rootedness",
+   "label": "Visual 05 of 07",
+   "text": "How Indian should it feel?",
+   "a": {
+    "img": "root-a",
+    "caption": "Could be anywhere",
+    "find": "international contemporary interior neutral"
+   },
+   "mid": {
+    "img": "sd-117",
+    "caption": "A touch of India",
+    "find": ""
+   },
+   "b": {
+    "img": "root-b",
+    "caption": "Only here",
+    "find": "indian interior regional craft materials courtyard"
+   },
+   "maximal": "b",
+   "weight": 1
+  },
+  {
+   "axis": "formality",
+   "title": "Formality",
+   "label": "Visual 06 of 07",
+   "text": "After a long day, your room is…",
+   "a": {
+    "img": "form-a",
+    "caption": "Neat and ordered",
+    "find": "ordered formal interior symmetrical tidy"
+   },
+   "mid": {
+    "img": "sd-057",
+    "caption": "Easy, but tidy",
+    "find": ""
+   },
+   "b": {
+    "img": "form-b",
+    "caption": "Soft and lived-in",
+    "find": "relaxed lived in interior cushions throws informal"
+   },
+   "maximal": "b",
+   "weight": 1
+  },
+  {
+   "axis": "objectDom",
+   "title": "The object",
+   "label": "Visual 07 of 07",
+   "text": "What do guests remember?",
+   "a": {
+    "img": "obj-a",
+    "caption": "The space",
+    "find": "architectural interior volume light space"
+   },
+   "mid": {
+    "img": "sd-105",
+    "caption": "The light and textures",
+    "find": ""
+   },
+   "b": {
+    "img": "obj-b",
+    "caption": "One striking piece",
+    "find": "statement object sculptural chair art piece interior"
+   },
+   "maximal": "b",
+   "weight": 2
+  }
+ ],
+ "pairsSet": 3,
+ "noIndustrial": 1
+}

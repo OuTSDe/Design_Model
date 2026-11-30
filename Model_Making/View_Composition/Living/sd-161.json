@@ -1,0 +1,97 @@
+{
+  "photo": "sd-161",
+  "space": "Living",
+  "file": "Reference_Images/Living/sd-161 - 1st Modern.jpg",
+  "styles": {
+    "1st": "Modern",
+    "2nd": "",
+    "3rd": ""
+  },
+  "view_type": "room",
+  "image": {
+    "width_px": 736,
+    "height_px": 1104,
+    "aspect": "2:3",
+    "orientation": "portrait"
+  },
+  "perspective": {
+    "type": "one-point",
+    "vanishing_points": [
+      {
+        "x": 0.4,
+        "y": 0.57
+      }
+    ],
+    "horizon_y": 0.57,
+    "horizon_basis": "The sideboard top (~y 0.59) is seen just from above; the floorboards and sofa chaise recede towards x≈0.4."
+  },
+  "camera": {
+    "height_mm": 900,
+    "height_basis": "Horizon just above the low sideboard (~650–700); the sofa seat and coffee table are seen from above.",
+    "pitch_deg": 0,
+    "roll_deg": 0,
+    "vertical_correction": true,
+    "shift_or_crop": false,
+    "lens_mm_35eq": 35,
+    "lens_band": "natural",
+    "hfov_deg": 38,
+    "lens_basis": "Natural proportions, mild depth; about 3.2 m of panelled wall in frame at ~4 m.",
+    "distance_to_subject_mm": 4000,
+    "position_in_room": "Near the room's front corner, beside the window, behind the lounge chair",
+    "facing": "Walnut-panelled sofa wall, square on",
+    "offset_from_axis": "Off-centre to the left; the window is at the left edge"
+  },
+  "framing": {
+    "subject": "Bouclé sofa with cushions under the artwork",
+    "subject_position": {
+      "x": 0.62,
+      "y": 0.62
+    },
+    "composition_rule": [
+      "rule of thirds",
+      "vertical rhythm"
+    ],
+    "layers": {
+      "foreground": "Lounge chair cut on the left, jute rug, round coffee table cut on the right",
+      "midground": "Bouclé sofa and chaise, sideboard with lamp and vase",
+      "background": "Vertical walnut panelling, artwork, sheer curtain"
+    },
+    "edge_crops": "Lounge chair and coffee table cut by the edges; the artwork is cut by the right edge",
+    "visible_share": {
+      "ceiling": 0.06,
+      "walls": 0.6,
+      "floor": 0.34
+    },
+    "leading_lines": "The vertical panel grooves; the floorboards lead into the room",
+    "negative_space": "The plain panelling above the sideboard",
+    "balance": "Weight low and right; the lamp and curtain light balance the left"
+  },
+  "light": {
+    "key_light": "Daylight through the sheer curtain on the left, plus a warm table lamp",
+    "quality": "soft",
+    "contrast": "low key",
+    "colour_temp_k": 3200,
+    "time_of_day": "late afternoon",
+    "depth_of_field": "deep (f/8)"
+  },
+  "rhino": {
+    "lens": 35,
+    "cam_z": 900,
+    "tgt_z": 900,
+    "two_point_perspective": true,
+    "aspect": "2:3",
+    "render_px": [
+      1600,
+      2400
+    ],
+    "recipe": "Stand ~4 m from the sofa wall, near the window corner, camera at 900, level, 35 mm, portrait 2:3."
+  },
+  "fits_frames": [
+    "Living · Towards the windows",
+    "Family lounge · Towards the windows",
+    "Master bedroom · Towards the bed (as a wall study)"
+  ],
+  "confidence": "medium",
+  "checked": "not yet",
+  "notes": "Looks AI-generated; the composition is still a useful pattern."
+}

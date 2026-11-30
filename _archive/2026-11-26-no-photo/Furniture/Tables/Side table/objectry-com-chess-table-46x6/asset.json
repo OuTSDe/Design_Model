@@ -1,0 +1,18 @@
+{
+  "id": "objectry-com-chess-table-46x6",
+  "category": "furniture/tables/side-table",
+  "vendor_id": "objectry-com",
+  "fields": {
+    "name": "Chess Table",
+    "model": "WWCTCE11",
+    "price_inr": 44250,
+    "price_unit": "piece",
+    "price_type": "MRP",
+    "availability": "In stock",
+    "url": "https://objectry.com/products/chess-table",
+    "notes": "Our Chess Table is a handsome old school yet modern design that fits yet boldly stands out in an urban home. The contrast of colours helps it to stand out yet fit into the many wooden colours in a home. Can be used to keep between two arm chairs or on the side of a sofa\nNo. of items: 1U = 1N"
+  },
+  "source": "vendor-site",
+  "createdAt": "2026-11-23T09:08:27.089Z",
+  "updatedAt": "2026-11-23T09:08:27.089Z"
+}

@@ -1,0 +1,61 @@
+{
+  "id": "objectry-com-curve-console-yfyx",
+  "category": "furniture/tables/console",
+  "vendor_id": "objectry-com",
+  "fields": {
+    "name": "Curve Console",
+    "model": "WWCCCR11",
+    "collection": "Console",
+    "price_inr": 36770,
+    "price_unit": "piece",
+    "price_type": "MRP",
+    "availability": "In stock",
+    "url": "https://objectry.com/products/curve-console",
+    "notes": "Curve Console is a trick to the eye for an entryway or living room. Its comfortable size makes it easy to put in a corridor to accessorise. The tones of brown further make it easier to blend with a modern minimal home. \nNo. of items: 1U = 1N"
+  },
+  "source": "vendor-site",
+  "createdAt": "2026-11-23T09:08:26.538Z",
+  "updatedAt": "2026-11-23T09:20:09.977Z",
+  "ai": {
+    "styles": {
+      "modern": 0.84,
+      "contemporary": 0.84,
+      "mid-century-modern": 0.84,
+      "traditional": 0.18,
+      "farm-house": 0.22,
+      "biophilic": 0.38
+    },
+    "best_styles": [
+      "contemporary",
+      "modern",
+      "mid-century-modern"
+    ],
+    "not_for": [
+      "traditional",
+      "farm-house"
+    ],
+    "rooms": [
+      "passage",
+      "living",
+      "bedroom"
+    ],
+    "colours": [
+      "#9A765A",
+      "#C2A68E",
+      "#373431"
+    ],
+    "materials": [
+      "wood"
+    ],
+    "keywords": [
+      "curved",
+      "sculptural",
+      "soft edges",
+      "minimal"
+    ],
+    "description": "A sculptural console with a warm, contemporary profile and considered material presence.",
+    "fields_found": {},
+    "taggedAt": "2026-11-23T09:20:09.973Z",
+    "job": "JMWT1RK0RY9"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "id": "objectry-com-uneven-mirror-t7gr",
+  "category": "decor/mirror",
+  "vendor_id": "objectry-com",
+  "fields": {
+    "name": "Uneven Mirror",
+    "model": "EWMUM11",
+    "collection": "Cutlery",
+    "price_inr": 33250,
+    "price_unit": "piece",
+    "price_type": "MRP",
+    "availability": "In stock",
+    "url": "https://objectry.com/products/uneven-mirror",
+    "notes": "Our Uneven Mirror is an extension of our Organic Collection. It's tactile and raw, much like the outdoors. One can hang it vertically or horizontally or keep it slightly tilted by the floor. \nSomething about this mirror is familiar like a sketch of a perfect rectangle. It manages to find itself in very modern or traditional homes. \nNo. of items: 1U = 1N"
+  },
+  "source": "vendor-site",
+  "createdAt": "2026-11-23T09:07:36.062Z",
+  "updatedAt": "2026-11-23T09:19:05.503Z",
+  "ai": {
+    "styles": {
+      "modern": 0.78,
+      "contemporary": 0.86,
+      "mid-century-modern": 0.62,
+      "traditional": 0.22,
+      "farm-house": 0.42,
+      "biophilic": 0.55
+    },
+    "best_styles": [
+      "contemporary",
+      "modern",
+      "mid-century-modern"
+    ],
+    "not_for": [
+      "traditional"
+    ],
+    "rooms": [
+      "bedroom",
+      "passage",
+      "powder"
+    ],
+    "colours": [
+      "#202020",
+      "#D1D0CC",
+      "#70452E"
+    ],
+    "materials": [
+      "mirror glass",
+      "wood",
+      "metal"
+    ],
+    "keywords": [
+      "minimal",
+      "crafted",
+      "Indian design",
+      "reflective",
+      "wall decor"
+    ],
+    "description": "Uneven Mirror combines mirror glass with a crafted silhouette for a tactile, considered interior.",
+    "fields_found": {},
+    "taggedAt": "2026-11-23T09:19:05.498Z",
+    "job": "JMWT1RKESA5"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "id": "objectry-com-square-chair-cigk",
+  "category": "furniture/seating/stool",
+  "vendor_id": "objectry-com",
+  "fields": {
+    "name": "Square Chair",
+    "model": "MFSRC12",
+    "collection": "Chair",
+    "price_inr": 15500,
+    "price_unit": "piece",
+    "price_type": "MRP",
+    "availability": "In stock",
+    "url": "https://objectry.com/products/square-chair",
+    "notes": "The slimmest seat you can add to a room is our Square Chair. Designed to be almost invisible yet have a sleek and clean presence. The weight of the chairs makes it easy to be moved around from outdoors to indoors. \nTo be parked as extra seating in the living room, or to place one in front of your vanity, this tiny chair has many uses without any disadvantages. \nNo. of items: 1U = 1N"
+  },
+  "source": "vendor-site",
+  "createdAt": "2026-11-23T09:07:52.552Z",
+  "updatedAt": "2026-11-23T09:18:22.849Z",
+  "ai": {
+    "styles": {
+      "modern": 0.78,
+      "contemporary": 0.82,
+      "mid-century-modern": 0.62,
+      "traditional": 0.12,
+      "farm-house": 0.3,
+      "biophilic": 0.55
+    },
+    "best_styles": [
+      "contemporary",
+      "modern",
+      "mid-century-modern"
+    ],
+    "not_for": [
+      "traditional"
+    ],
+    "rooms": [
+      "kitchen",
+      "dining"
+    ],
+    "colours": [
+      "#242424",
+      "#70452E",
+      "#263B58"
+    ],
+    "materials": [
+      "wood",
+      "metal",
+      "upholstery"
+    ],
+    "keywords": [
+      "minimal",
+      "crafted",
+      "Indian design",
+      "bar seating",
+      "geometric",
+      "slender frame"
+    ],
+    "description": "Square Chair combines wood with a crafted silhouette for a tactile, considered interior.",
+    "fields_found": {},
+    "taggedAt": "2026-11-23T09:18:22.845Z",
+    "job": "JMWT1RKESA5"
+  }
+}

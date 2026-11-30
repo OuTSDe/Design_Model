@@ -1,0 +1,78 @@
+{
+  "photo": "sd-153",
+  "space": "Powder room",
+  "file": "Style_Data/Modern/image_153/image_153.jpg",
+  "styles": {
+    "1st": "Modern",
+    "2nd": "Contemporary",
+    "3rd": ""
+  },
+  "view_type": "vignette",
+  "image": {
+    "width_px": 736,
+    "height_px": 736,
+    "aspect": "1:1",
+    "orientation": "square"
+  },
+  "perspective": {
+    "type": "one-point",
+    "vanishing_points": [
+      {
+        "x": 0.5,
+        "y": 0.4
+      }
+    ],
+    "horizon_y": 0.4,
+    "horizon_basis": "horizon read on the contact sheet against the ¼-½-¾ ticks, from where receding floor/ceiling/counter lines converge"
+  },
+  "camera": {
+    "height_mm": 1350,
+    "height_basis": "horizon at y≈0.40 read against known heights (counter 900, sofa back 800, table 750, door head 2100)",
+    "pitch_deg": 0.0,
+    "roll_deg": 0,
+    "vertical_correction": true,
+    "shift_or_crop": false,
+    "lens_mm_35eq": 35.0,
+    "lens_band": "natural",
+    "hfov_deg": 37.8,
+    "lens_basis": "visual band (stretch of corners, depth compression) per INSTRUCTIONS step 5",
+    "distance_to_subject_mm": 3000,
+    "position_in_room": "square on to vanity and mirror (square)",
+    "facing": "square on to vanity and mirror (square)",
+    "offset_from_axis": "near axis"
+  },
+  "framing": {
+    "subject": "square on to vanity and mirror (square)",
+    "subject_position": null,
+    "composition_rule": [
+      "centred"
+    ],
+    "layers": null,
+    "edge_crops": null,
+    "visible_share": null,
+    "leading_lines": null,
+    "negative_space": null,
+    "balance": null
+  },
+  "light": null,
+  "rhino": {
+    "lens": 35.0,
+    "cam_z": 1350,
+    "tgt_z": 1350,
+    "two_point_perspective": true,
+    "aspect": "1:1",
+    "render_px": [
+      2000,
+      2000
+    ],
+    "recipe": "Square on to vanity and mirror (square); camera 1350 mm, level, 35 mm, square 1:1."
+  },
+  "fits_frames": [
+    "Powder room · Main view",
+    "Bathroom 2 · Main view",
+    "Bathroom 3 · Main view"
+  ],
+  "confidence": "medium",
+  "checked": "not yet",
+  "notes": "Read from the Style_Data contact sheet (27 Nov 2026). Distance is a typical value for the view type; light, layers and crops were not recorded in this pass."
+}

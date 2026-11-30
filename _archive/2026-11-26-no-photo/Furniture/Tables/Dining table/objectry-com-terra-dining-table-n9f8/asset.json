@@ -1,0 +1,26 @@
+{
+  "id": "objectry-com-terra-dining-table-n9f8",
+  "category": "furniture/tables/dining-table",
+  "vendor_id": "objectry-com",
+  "fields": {
+    "name": "Terra Dining Table",
+    "model": "WMDTTD13",
+    "collection": "tables",
+    "price_inr": 198000,
+    "price_unit": "piece",
+    "price_type": "MRP",
+    "colours_available": [
+      "Terra",
+      "Gray",
+      "Off White",
+      "Black",
+      "Custom Colour"
+    ],
+    "availability": "In stock",
+    "url": "https://objectry.com/products/terra-dining-table",
+    "notes": "Our Terra Dining Table is an ode to stone-age. The raw and uneven edges with the plinth like base is a solid and robust dining table to serve on. The eye-catching design is sure to be a showstopper in any space. \nOne can keep it indoors or in covered outdoors.  \nCan be paired with matte black or wooden chairs. This table comfortably seats 6 people.\nCustomisation in terms of size and finish is possible in this design. \nApprox. 60Kg\nNo. of items: 1U = 2N"
+  },
+  "source": "vendor-site",
+  "createdAt": "2026-11-23T09:08:01.421Z",
+  "updatedAt": "2026-11-23T09:08:01.421Z"
+}

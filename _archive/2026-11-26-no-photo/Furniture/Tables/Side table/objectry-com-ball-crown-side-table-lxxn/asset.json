@@ -1,0 +1,19 @@
+{
+  "id": "objectry-com-ball-crown-side-table-lxxn",
+  "category": "furniture/tables/side-table",
+  "vendor_id": "objectry-com",
+  "fields": {
+    "name": "Ball Crown Side Table",
+    "model": "BCSTWM11",
+    "collection": "Table",
+    "price_inr": 69100,
+    "price_unit": "piece",
+    "price_type": "MRP",
+    "availability": "In stock",
+    "url": "https://objectry.com/products/ball-crown-side-table",
+    "notes": "A functional sculpture, our Ball Crown Side Table is a lovely table to dock between two arm chairs to hold your drinks or coffee mug.  \nThe distinctive design of the side table makes you want to admire its simplicity as well as familiarity of form. \nApprox. 35-40kg"
+  },
+  "source": "vendor-site",
+  "createdAt": "2026-11-23T09:07:48.318Z",
+  "updatedAt": "2026-11-23T09:07:48.318Z"
+}

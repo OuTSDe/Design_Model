@@ -1,0 +1,381 @@
+{
+ "typology": "2BHK",
+ "source": {
+  "cad": "CAD_File/Yamuna Sky City Project Files.dwg",
+  "flat": "F3 (2 BHK, 1560 sft saleable)",
+  "sheet": "TYPICAL (6 TO 32) FLOOR PLANS"
+ },
+ "units": "mm",
+ "floor_to_floor": 3000.0,
+ "clear_height": 2850.0,
+ "frames": [
+  {
+   "typ": "2BHK",
+   "room": "Foyer",
+   "frame": 1,
+   "view": "From the entrance",
+   "name": "2BHK_Foyer_F01_From-the-entrance",
+   "cam": [
+    3020.7052288722102,
+    -4462.008960240429,
+    1400.0
+   ],
+   "tgt": [
+    794.4380156335874,
+    -1138.797517184369,
+    1150.0
+   ],
+   "lens": 22.0,
+   "cad_room": "DINING  13'2\"x10' / KITCHEN  12'x8'10\" / LIVING  11'6\"x14'3\"",
+   "room_id": 57,
+   "floor_z": 0.0,
+   "notes": "",
+   "image": "2BHK\\01_Foyer\\2BHK_Foyer_F01_From-the-entrance.png"
+  },
+  {
+   "typ": "2BHK",
+   "room": "Foyer",
+   "frame": 2,
+   "view": "Towards the entrance",
+   "name": "2BHK_Foyer_F02_Towards-the-entrance",
+   "cam": [
+    -949.126455509657,
+    -1227.3732156978422,
+    1400.0
+   ],
+   "tgt": [
+    3263.011568990066,
+    -5010.905706030281,
+    1150.0
+   ],
+   "lens": 22.0,
+   "cad_room": "DINING  13'2\"x10' / KITCHEN  12'x8'10\" / LIVING  11'6\"x14'3\"",
+   "room_id": 57,
+   "floor_z": 0.0,
+   "notes": "",
+   "image": "2BHK\\01_Foyer\\2BHK_Foyer_F02_Towards-the-entrance.png"
+  },
+  {
+   "typ": "2BHK",
+   "room": "Living",
+   "frame": 1,
+   "view": "Towards the windows",
+   "name": "2BHK_Living_F01_Towards-the-windows",
+   "cam": [
+    1489.345369180299,
+    1247.6479081462921,
+    1400.0
+   ],
+   "tgt": [
+    434.05211229894223,
+    2697.51749187758,
+    1150.0
+   ],
+   "lens": 22.0,
+   "cad_room": "DINING  13'2\"x10' / KITCHEN  12'x8'10\" / LIVING  11'6\"x14'3\"",
+   "room_id": 57,
+   "floor_z": 0.0,
+   "notes": "",
+   "image": "2BHK\\02_Living\\2BHK_Living_F01_Towards-the-windows.png"
+  },
+  {
+   "typ": "2BHK",
+   "room": "Living",
+   "frame": 2,
+   "view": "Towards the entrance",
+   "name": "2BHK_Living_F02_Towards-the-entrance",
+   "cam": [
+    -1125.9861075064348,
+    1186.1711071475638,
+    1400.0
+   ],
+   "tgt": [
+    3263.011568990066,
+    -5010.905706030281,
+    1150.0
+   ],
+   "lens": 22.0,
+   "cad_room": "DINING  13'2\"x10' / KITCHEN  12'x8'10\" / LIVING  11'6\"x14'3\"",
+   "room_id": 57,
+   "floor_z": 0.0,
+   "notes": "",
+   "image": "2BHK\\02_Living\\2BHK_Living_F02_Towards-the-entrance.png"
+  },
+  {
+   "typ": "2BHK",
+   "room": "Dining",
+   "frame": 1,
+   "view": "Main view",
+   "name": "2BHK_Dining_F01_Main-view",
+   "cam": [
+    -475.8031256907175,
+    2210.5743869840353,
+    1400.0
+   ],
+   "tgt": [
+    1138.1426665322329,
+    -2604.36287070892,
+    1150.0
+   ],
+   "lens": 22.0,
+   "cad_room": "DINING  13'2\"x10' / KITCHEN  12'x8'10\" / LIVING  11'6\"x14'3\"",
+   "room_id": 57,
+   "floor_z": 0.0,
+   "notes": "",
+   "image": "2BHK\\03_Dining\\2BHK_Dining_F01_Main-view.png"
+  },
+  {
+   "typ": "2BHK",
+   "room": "Pooja",
+   "frame": 1,
+   "view": "Main view",
+   "name": "2BHK_Pooja_F01_Main-view",
+   "cam": [
+    -1718.6109738434532,
+    -2756.736376693517,
+    1400.0
+   ],
+   "tgt": [
+    1864.3210193297355,
+    -1769.082390944904,
+    1150.0
+   ],
+   "lens": 22.0,
+   "cad_room": "DINING  13'2\"x10' / KITCHEN  12'x8'10\" / LIVING  11'6\"x14'3\"",
+   "room_id": 57,
+   "floor_z": 0.0,
+   "notes": "proxy: no pooja in the CAD - wall nearest the dining zone",
+   "image": "2BHK\\04_Pooja\\2BHK_Pooja_F01_Main-view.png"
+  },
+  {
+   "typ": "2BHK",
+   "room": "Kitchen",
+   "frame": 1,
+   "view": "Main view",
+   "name": "2BHK_Kitchen_F01_Main-view",
+   "cam": [
+    1495.1415468573914,
+    996.063600939982,
+    1400.0
+   ],
+   "tgt": [
+    -1517.570380536572,
+    -4014.0534711710775,
+    1150.0
+   ],
+   "lens": 22.0,
+   "cad_room": "DINING  13'2\"x10' / KITCHEN  12'x8'10\" / LIVING  11'6\"x14'3\"",
+   "room_id": 57,
+   "floor_z": 0.0,
+   "notes": "",
+   "image": "2BHK\\05_Kitchen\\2BHK_Kitchen_F01_Main-view.png"
+  },
+  {
+   "typ": "2BHK",
+   "room": "Utility",
+   "frame": 1,
+   "view": "Main view",
+   "name": "2BHK_Utility_F01_Main-view",
+   "cam": [
+    2912.9599801508607,
+    -2506.2169499710094,
+    1400.0
+   ],
+   "tgt": [
+    -3566.2693803012853,
+    -2745.4328508472404,
+    1150.0
+   ],
+   "lens": 22.0,
+   "cad_room": "DINING  13'2\"x10' / KITCHEN  12'x8'10\" / LIVING  11'6\"x14'3\"",
+   "room_id": 57,
+   "floor_z": 0.0,
+   "notes": "utility = washing-machine (WM) spot",
+   "image": "2BHK\\06_Utility\\2BHK_Utility_F01_Main-view.png"
+  },
+  {
+   "typ": "2BHK",
+   "room": "Master bedroom",
+   "frame": 1,
+   "view": "Towards the bed",
+   "name": "2BHK_Master-bedroom_F01_Towards-the-bed",
+   "cam": [
+    -2354.164758581601,
+    -1263.8940570024777,
+    1400.0
+   ],
+   "tgt": [
+    -4255.081380537639,
+    330.5022188319929,
+    700.0
+   ],
+   "lens": 18.0,
+   "cad_room": "M.BED  11'10\"x13'10\"",
+   "room_id": 59,
+   "floor_z": 0.0,
+   "notes": "",
+   "image": "2BHK\\07_Master_bedroom\\2BHK_Master-bedroom_F01_Towards-the-bed.png"
+  },
+  {
+   "typ": "2BHK",
+   "room": "Master bedroom",
+   "frame": 2,
+   "view": "From the bed",
+   "name": "2BHK_Master-bedroom_F02_From-the-bed",
+   "cam": [
+    -4255.081380537639,
+    330.5022188319929,
+    1150.0
+   ],
+   "tgt": [
+    -1490.4851611466333,
+    3221.351184746497,
+    1150.0
+   ],
+   "lens": 18.0,
+   "cad_room": "M.BED  11'10\"x13'10\"",
+   "room_id": 59,
+   "floor_z": 0.0,
+   "notes": "",
+   "image": "2BHK\\07_Master_bedroom\\2BHK_Master-bedroom_F02_From-the-bed.png"
+  },
+  {
+   "typ": "2BHK",
+   "room": "Master bathroom",
+   "frame": 1,
+   "view": "Main view",
+   "name": "2BHK_Master-bathroom_F01_Main-view",
+   "cam": [
+    -4480.535243738685,
+    -2196.731252636968,
+    1400.0
+   ],
+   "tgt": [
+    -5412.331707008779,
+    -6086.686953032198,
+    1150.0
+   ],
+   "lens": 14.0,
+   "cad_room": "TOI.  5'x8'",
+   "room_id": 60,
+   "floor_z": 0.0,
+   "notes": "",
+   "image": "2BHK\\08_Master_bathroom\\2BHK_Master-bathroom_F01_Main-view.png"
+  },
+  {
+   "typ": "2BHK",
+   "room": "Bedroom 2",
+   "frame": 1,
+   "view": "Main view",
+   "name": "2BHK_Bedroom-2_F01_Main-view",
+   "cam": [
+    2378.762548332842,
+    -1076.9861497078507,
+    1400.0
+   ],
+   "tgt": [
+    5722.851496969424,
+    1117.7960954378207,
+    1150.0
+   ],
+   "lens": 18.0,
+   "cad_room": "BED RM  11'8\"x14'3\"",
+   "room_id": 56,
+   "floor_z": 0.0,
+   "notes": "",
+   "image": "2BHK\\09_Bedroom_2\\2BHK_Bedroom-2_F01_Main-view.png"
+  },
+  {
+   "typ": "2BHK",
+   "room": "Bedroom 2",
+   "frame": 2,
+   "view": "From the bed",
+   "name": "2BHK_Bedroom-2_F02_From-the-bed",
+   "cam": [
+    3649.8187513936127,
+    673.4252255221415,
+    1150.0
+   ],
+   "tgt": [
+    6485.653411272506,
+    3494.425364095261,
+    1150.0
+   ],
+   "lens": 18.0,
+   "cad_room": "BED RM  11'8\"x14'3\"",
+   "room_id": 56,
+   "floor_z": 0.0,
+   "notes": "",
+   "image": "2BHK\\09_Bedroom_2\\2BHK_Bedroom-2_F02_From-the-bed.png"
+  },
+  {
+   "typ": "2BHK",
+   "room": "Bathroom 2",
+   "frame": 1,
+   "view": "Main view",
+   "name": "2BHK_Bathroom-2_F01_Main-view",
+   "cam": [
+    3925.006794996202,
+    -2263.19846622636,
+    1400.0
+   ],
+   "tgt": [
+    6852.151221329012,
+    -4989.335936602491,
+    1150.0
+   ],
+   "lens": 14.0,
+   "cad_room": "C.TOI.  8'x5'",
+   "room_id": 55,
+   "floor_z": 0.0,
+   "notes": "",
+   "image": "2BHK\\10_Bathroom_2\\2BHK_Bathroom-2_F01_Main-view.png"
+  },
+  {
+   "typ": "2BHK",
+   "room": "Passage",
+   "frame": 1,
+   "view": "Main view",
+   "name": "2BHK_Passage_F01_Main-view",
+   "cam": [
+    2496.7056894050656,
+    -4223.749725559971,
+    1400.0
+   ],
+   "tgt": [
+    -1200.890414991437,
+    -1473.3972189151789,
+    1150.0
+   ],
+   "lens": 22.0,
+   "cad_room": "DINING  13'2\"x10' / KITCHEN  12'x8'10\" / LIVING  11'6\"x14'3\"",
+   "room_id": 57,
+   "floor_z": 0.0,
+   "notes": "passage = circulation outside the bedroom doors",
+   "image": "2BHK\\11_Passage\\2BHK_Passage_F01_Main-view.png"
+  },
+  {
+   "typ": "2BHK",
+   "room": "Balcony",
+   "frame": 1,
+   "view": "Main view",
+   "name": "2BHK_Balcony_F01_Main-view",
+   "cam": [
+    -647.3886800063793,
+    3540.0286748417047,
+    1400.0
+   ],
+   "tgt": [
+    2739.95056751602,
+    5667.452662248632,
+    1150.0
+   ],
+   "lens": 22.0,
+   "cad_room": "6' W BALCONY",
+   "room_id": 58,
+   "floor_z": 0.0,
+   "notes": "",
+   "image": "2BHK\\12_Balcony\\2BHK_Balcony_F01_Main-view.png"
+  }
+ ]
+}

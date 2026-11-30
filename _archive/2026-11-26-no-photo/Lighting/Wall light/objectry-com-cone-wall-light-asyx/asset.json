@@ -1,0 +1,64 @@
+{
+  "id": "objectry-com-cone-wall-light-asyx",
+  "category": "lighting/wall-light",
+  "vendor_id": "objectry-com",
+  "fields": {
+    "name": "Cone Wall Light",
+    "model": "WGCWL11",
+    "collection": "Light",
+    "price_inr": 19500,
+    "price_unit": "piece",
+    "price_type": "MRP",
+    "availability": "In stock",
+    "url": "https://objectry.com/products/cone-light",
+    "notes": "Our Cone Wall Lights is a striking addition to make a space stand out, in its concrete finish, it blends into your wall or stands out . \nOne can use as bedside lights or mood light in a living room. \nPlease note: This product requires an existing electric point in the wall behind.\nNo. of items: 1U = 1N"
+  },
+  "source": "vendor-site",
+  "createdAt": "2026-11-23T09:07:42.739Z",
+  "updatedAt": "2026-11-23T09:24:23.143Z",
+  "ai": {
+    "styles": {
+      "modern": 0.78,
+      "contemporary": 0.82,
+      "mid-century-modern": 0.8,
+      "traditional": 0.28,
+      "farm-house": 0.48,
+      "biophilic": 0.58
+    },
+    "best_styles": [
+      "contemporary",
+      "mid-century-modern",
+      "modern"
+    ],
+    "not_for": [
+      "traditional"
+    ],
+    "rooms": [
+      "living",
+      "bedroom",
+      "passage"
+    ],
+    "colours": [
+      "#70452F",
+      "#D2B48C",
+      "#F3E8CE"
+    ],
+    "materials": [
+      "wood",
+      "metal"
+    ],
+    "keywords": [
+      "wood",
+      "warm glow",
+      "geometric",
+      "handcrafted",
+      "cone",
+      "brass",
+      "geometric"
+    ],
+    "description": "Cone Wall Light adds warm, low-key illumination through a distinctive sculptural form.",
+    "fields_found": {},
+    "taggedAt": "2026-11-23T09:24:23.140Z",
+    "job": "JMWT1RL0VQD"
+  }
+}

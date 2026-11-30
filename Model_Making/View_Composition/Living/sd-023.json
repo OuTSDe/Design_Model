@@ -1,0 +1,81 @@
+{
+  "photo": "sd-023",
+  "space": "Living",
+  "file": "Style_Data/Contemporary/image_023/image_023.jpg",
+  "styles": {
+    "1st": "Contemporary",
+    "2nd": "Mid-Century Modern",
+    "3rd": "Modern"
+  },
+  "view_type": "vignette",
+  "image": {
+    "width_px": 960,
+    "height_px": 1200,
+    "aspect": "4:5",
+    "orientation": "portrait"
+  },
+  "perspective": {
+    "type": "one-point",
+    "vanishing_points": [
+      {
+        "x": 0.5,
+        "y": 0.55
+      }
+    ],
+    "horizon_y": 0.55,
+    "horizon_basis": "horizon read on the contact sheet against the ¼-½-¾ ticks, from where receding floor/ceiling/counter lines converge"
+  },
+  "camera": {
+    "height_mm": 1000,
+    "height_basis": "horizon at y≈0.55 read against known heights (counter 900, sofa back 800, table 750, door head 2100)",
+    "pitch_deg": 0.0,
+    "roll_deg": 0,
+    "vertical_correction": true,
+    "shift_or_crop": false,
+    "lens_mm_35eq": 40.0,
+    "lens_band": "editorial",
+    "hfov_deg": 33.4,
+    "lens_basis": "visual band (stretch of corners, depth compression) per INSTRUCTIONS step 5",
+    "distance_to_subject_mm": 3000,
+    "position_in_room": "square on to panelled wall",
+    "facing": "square on to panelled wall, armchair and floor lamp",
+    "offset_from_axis": "near axis"
+  },
+  "framing": {
+    "subject": "square on to panelled wall, armchair and floor lamp",
+    "subject_position": null,
+    "composition_rule": [
+      "rule of thirds"
+    ],
+    "layers": null,
+    "edge_crops": null,
+    "visible_share": null,
+    "leading_lines": null,
+    "negative_space": null,
+    "balance": null
+  },
+  "light": null,
+  "rhino": {
+    "lens": 40.0,
+    "cam_z": 1000,
+    "tgt_z": 1000,
+    "two_point_perspective": true,
+    "aspect": "4:5",
+    "render_px": [
+      1600,
+      2000
+    ],
+    "recipe": "Square on to panelled wall, armchair and floor lamp; camera 1000 mm, level, 40 mm, portrait 4:5."
+  },
+  "fits_frames": [
+    "Living · Towards the windows",
+    "Living · Towards the entrance",
+    "Living · View 3",
+    "Family lounge · Main view",
+    "Family lounge · Towards the windows",
+    "Upper lounge · Main view"
+  ],
+  "confidence": "medium",
+  "checked": "not yet",
+  "notes": "Read from the Style_Data contact sheet (27 Nov 2026). Distance is a typical value for the view type; light, layers and crops were not recorded in this pass."
+}

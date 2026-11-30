@@ -1,0 +1,23 @@
+{
+  "id": "objectry-com-pebble-standing-bowl-ashtray-yp3a",
+  "category": "furniture/tables/side-table",
+  "vendor_id": "objectry-com",
+  "fields": {
+    "name": "Pebble Standing Bowl/Ashtray",
+    "model": "SMPSBG11",
+    "collection": "Table",
+    "price_inr": 13700,
+    "price_unit": "piece",
+    "price_type": "Starting from",
+    "colours_available": [
+      "Gold",
+      "Silver"
+    ],
+    "availability": "In stock",
+    "url": "https://objectry.com/products/pebble-standing-bowl-ashtray",
+    "notes": "A unique standing bowl brings out the outdoors inside with the raw base and a complimentary smooth finished top. Our Pebble Standing Bowl stands tall in outdoors and indoors. It can be used as a candle stand or ashtray or just a high bowl in your balcony \nApprox. 9-11Kg"
+  },
+  "source": "vendor-site",
+  "createdAt": "2026-11-23T09:07:32.271Z",
+  "updatedAt": "2026-11-23T09:07:32.271Z"
+}

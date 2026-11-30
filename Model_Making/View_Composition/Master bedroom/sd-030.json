@@ -1,0 +1,80 @@
+{
+  "photo": "sd-030",
+  "space": "Master bedroom",
+  "file": "Style_Data/Mid-Century Modern/image_030/image_030.jpg",
+  "styles": {
+    "1st": "Mid-Century Modern",
+    "2nd": "Biophilic",
+    "3rd": "Contemporary"
+  },
+  "view_type": "room",
+  "image": {
+    "width_px": 1200,
+    "height_px": 1000,
+    "aspect": "1200:1000",
+    "orientation": "landscape"
+  },
+  "perspective": {
+    "type": "one-point",
+    "vanishing_points": [
+      {
+        "x": 0.5,
+        "y": 0.55
+      }
+    ],
+    "horizon_y": 0.55,
+    "horizon_basis": "horizon read on the contact sheet against the ¼-½-¾ ticks, from where receding floor/ceiling/counter lines converge"
+  },
+  "camera": {
+    "height_mm": 1100,
+    "height_basis": "horizon at y≈0.55 read against known heights (counter 900, sofa back 800, table 750, door head 2100)",
+    "pitch_deg": 0.0,
+    "roll_deg": 0,
+    "vertical_correction": true,
+    "shift_or_crop": false,
+    "lens_mm_35eq": 24.0,
+    "lens_band": "wide",
+    "hfov_deg": 73.7,
+    "lens_basis": "visual band (stretch of corners, depth compression) per INSTRUCTIONS step 5",
+    "distance_to_subject_mm": 5000,
+    "position_in_room": "square on along window desk to bed alcove (landscape)",
+    "facing": "square on along window desk to bed alcove (landscape)",
+    "offset_from_axis": "near axis"
+  },
+  "framing": {
+    "subject": "square on along window desk to bed alcove (landscape)",
+    "subject_position": null,
+    "composition_rule": [
+      "leading lines",
+      "horizontal bands"
+    ],
+    "layers": null,
+    "edge_crops": null,
+    "visible_share": null,
+    "leading_lines": "yes",
+    "negative_space": null,
+    "balance": null
+  },
+  "light": null,
+  "rhino": {
+    "lens": 24.0,
+    "cam_z": 1100,
+    "tgt_z": 1100,
+    "two_point_perspective": true,
+    "aspect": "1200:1000",
+    "render_px": [
+      1600,
+      2000
+    ],
+    "recipe": "Square on along window desk to bed alcove (landscape); camera 1100 mm, level, 24 mm, landscape 1200:1000."
+  },
+  "fits_frames": [
+    "Master bedroom · Towards the bed",
+    "Master bedroom · From the bed",
+    "Bedroom 2 · Main view",
+    "Bedroom 3 · Main view"
+  ],
+  "confidence": "medium",
+  "checked": "not yet",
+  "notes": "Read from the Style_Data contact sheet (27 Nov 2026). Distance is a typical value for the view type; light, layers and crops were not recorded in this pass."
+}

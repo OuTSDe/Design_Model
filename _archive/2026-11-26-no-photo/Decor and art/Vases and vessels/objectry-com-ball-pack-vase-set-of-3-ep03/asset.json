@@ -1,0 +1,62 @@
+{
+  "id": "objectry-com-ball-pack-vase-set-of-3-ep03",
+  "category": "decor/vase",
+  "vendor_id": "objectry-com",
+  "fields": {
+    "name": "Ball Pack Vase - Set of 3",
+    "model": "WGVABP11",
+    "price_inr": 6500,
+    "price_unit": "piece",
+    "price_type": "MRP",
+    "availability": "In stock",
+    "url": "https://objectry.com/products/ball-pack-vase-set-of-3",
+    "notes": "Our Ball Pack Vase part of our ball collection is crafted by blowing glass with sleek transparency, these vases bring modern sophistication to a space. The ball pack design adds a touch of playfulness, making them perfect for showcasing blooms or standing alone as minimalist decor.  \nNo. of items: 1U = 3N",
+    "material": "Glass and Wood"
+  },
+  "source": "vendor-site",
+  "createdAt": "2026-11-23T09:08:23.557Z",
+  "updatedAt": "2026-11-23T09:23:19.900Z",
+  "ai": {
+    "styles": {
+      "modern": 0.66,
+      "contemporary": 0.79,
+      "mid-century-modern": 0.68,
+      "traditional": 0.4,
+      "farm-house": 0.5,
+      "biophilic": 0.61
+    },
+    "best_styles": [
+      "contemporary",
+      "mid-century-modern",
+      "modern"
+    ],
+    "not_for": [],
+    "rooms": [
+      "living",
+      "dining",
+      "bedroom",
+      "study"
+    ],
+    "colours": [
+      "#C99558",
+      "#70452F",
+      "#E6D9C4"
+    ],
+    "materials": [
+      "glass",
+      "wood"
+    ],
+    "keywords": [
+      "blown glass",
+      "wood",
+      "spherical",
+      "minimal"
+    ],
+    "description": "Three clear blown-glass forms with wood details bring an airy, playful note to a console or dining table.",
+    "fields_found": {
+      "material": "Glass and Wood"
+    },
+    "taggedAt": "2026-11-23T09:23:19.896Z",
+    "job": "JMWT1RL0VQD"
+  }
+}

@@ -9,7 +9,7 @@ import path from 'node:path'
 import { TAXONOMY, COMMON_FIELDS, flattenTaxonomy } from './taxonomy.mjs'
 
 export function createAssets(ctx) {
-  const { ROOT, DIR, ensure, readJson, writeJson, safe, slug, now, rel, fileUrl, IMG } = ctx
+  const { ROOT, DIR, ensure, readJson, writeJson, safe, slug, now, rel, fileUrl, IMG } = ctx, thumbUrl = ctx.thumbUrl || fileUrl
   const TAXF = path.join(DIR.library, 'taxonomy.json')
   const tax = () => readJson(TAXF) || TAXONOMY
   const nodes = () => flattenTaxonomy(tax())
@@ -25,8 +25,13 @@ export function createAssets(ctx) {
   }
 
   /* ── the asset index: every asset.json under Library ── */
+  // 25 Nov: the library is ~1,700 products on Google Drive; reading them all again after every save froze the engine.
+  // Saves now update the cache in place, and the list of photos in each product folder is remembered (forgotten on writes).
   let cache = null
-  const invalidate = () => { cache = null }
+  const dirs = new Map()
+  const invalidate = () => { cache = null; dirs.clear() }
+  const forgetDir = (dir) => { for (const k of [...dirs.keys()]) if (k.startsWith(dir)) dirs.delete(k) }
+  const listDir = (d) => { let v = dirs.get(d); if (!v) { v = fs.existsSync(d) ? fs.readdirSync(d) : []; dirs.set(d, v) } return v }
   function scan() {
     if (cache) return cache
     const out = []
@@ -39,25 +44,32 @@ export function createAssets(ctx) {
     walk(DIR.library, 0); cache = out; return out
   }
   const byId = (id) => scan().find((a) => a.id === id)
-  const imgFile = (dir, kind, slot) => { const d = path.join(dir, kind); if (!fs.existsSync(d)) return null; const f = fs.readdirSync(d).find((x) => IMG.test(x) && path.parse(x).name === slot); return f ? path.join(d, f) : null }
+  const imgFile = (dir, kind, slot) => { const d = path.join(dir, kind); const f = listDir(d).find((x) => IMG.test(x) && path.parse(x).name === slot); return f ? path.join(d, f) : null }
   const THUMB_ORDER = ['front', 'face', 'axo', 'swatch', 'seamless', 'lit', 'side', 'drape', 'context', 'laid']
   function thumbOf(a) {
-    for (const kind of ['std', 'images']) for (const s of THUMB_ORDER) { const f = imgFile(a._dir, kind, s); if (f) return fileUrl(f) }
-    for (const kind of ['std', 'images']) { const d = path.join(a._dir, kind); if (fs.existsSync(d)) { const f = fs.readdirSync(d).find((x) => IMG.test(x)); if (f) return fileUrl(path.join(d, f)) } }
+    { const f = imgFile(a._dir, 'images', 'photo-01'); if (f) return thumbUrl(f) }
+    for (const kind of ['std', 'images']) for (const s of THUMB_ORDER) { const f = imgFile(a._dir, kind, s); if (f) return thumbUrl(f) }
+    for (const kind of ['std', 'images']) { const d = path.join(a._dir, kind); const f = listDir(d).filter((x) => IMG.test(x)).sort()[0]; if (f) return thumbUrl(path.join(d, f)) }
     return null
   }
   const vendorsMap = () => Object.fromEntries(listVendors().map((v) => [v.id, v]))
+  // 26 Nov (Sanath): every asset has a 1st, 2nd and 3rd style preference. The team's own choice (a.ranks) wins; else
+  // Codex's (ai.ranks); else the three highest style scores (only styles scored 0.3 or more).
+  const STY = ['modern', 'contemporary', 'mid-century-modern', 'traditional', 'farm-house', 'biophilic']
+  const ranksOf = (a) => { const ok = (r) => Array.isArray(r) && r.length && r.every((x) => STY.includes(x))
+    if (ok(a.ranks)) return { ranks: a.ranks.slice(0, 3), by: 'team' }; if (ok(a.ai?.ranks)) return { ranks: a.ai.ranks.slice(0, 3), by: 'codex' }
+    const sc = a.ai?.styles || {}; const r = STY.filter((k) => (sc[k] || 0) >= 0.3).sort((x, y) => (sc[y] || 0) - (sc[x] || 0)).slice(0, 3); return { ranks: r, by: r.length ? 'scores' : '' } }
   function summary(a, vm = vendorsMap()) {
     const n = node(a.category)
     return { id: a.id, category: a.category, categoryNames: n?.names || [a.category], name: a.fields?.name || a.id, vendor_id: a.vendor_id, vendor: vm[a.vendor_id]?.name || a.vendor || '',
       city: vm[a.vendor_id]?.city || '', price_inr: a.fields?.price_inr ?? null, price_unit: a.fields?.price_unit || '', thumb: thumbOf(a), styles: a.ai?.styles || {}, rooms: a.ai?.rooms || [],
       category2_shared: !!a.ai?.category2_shared, ornamentation: a.ai?.ornamentation ?? null, colours: a.ai?.colours || [], tagged: !!a.ai?.taggedAt,
-      standardised: fs.existsSync(path.join(a._dir, 'std')) && fs.readdirSync(path.join(a._dir, 'std')).some((x) => IMG.test(x)),
-      missing: missingOf(a, n), source: a.source || 'vendor', updatedAt: a.updatedAt }
+      standardised: listDir(path.join(a._dir, 'std')).some((x) => IMG.test(x)),
+      missing: missingOf(a, n), source: a.source || 'vendor', updatedAt: a.updatedAt, ...(() => { const r = ranksOf(a); return { ranks: r.ranks, ranksBy: r.by } })() }
   }
   function missingOf(a, n = node(a.category)) {
     if (!n) return []
-    const m = n.slots.filter((s) => s.required && !imgFile(a._dir, 'images', s.key)).map((s) => s.label)
+    const m = [] // 25 Nov: views (front, side …) are no longer required: an asset shows the photos its vendor has
     ;[...COMMON_FIELDS, ...n.fields].filter((f) => f.required && (a.fields?.[f.key] === undefined || a.fields?.[f.key] === '' || a.fields?.[f.key] === null)).forEach((f) => m.push(f.label))
     return m
   }
@@ -65,9 +77,12 @@ export function createAssets(ctx) {
     const n = node(a.category)
     const slot = (s) => { const o = imgFile(a._dir, 'images', s.key), t = imgFile(a._dir, 'std', s.key); return { ...s, original: o ? fileUrl(o) : null, standard: t ? fileUrl(t) : null } }
     const extra = ['images', 'std'].flatMap((k) => { const d = path.join(a._dir, k); return fs.existsSync(d) ? fs.readdirSync(d).filter((f) => IMG.test(f) && !(n?.slots || []).some((s) => s.key === path.parse(f).name)).map((f) => ({ kind: k, name: f, url: fileUrl(path.join(d, f)) })) : [] })
-    return { ...summary(a), fields: a.fields || {}, ai: a.ai || null, node: n ? { id: n.id, names: n.names, fields: [...COMMON_FIELDS, ...n.fields] } : null, slots: (n?.slots || []).map(slot), extra, folder: rel(a._dir), createdAt: a.createdAt, history: a.history || [] }
+    // every photo of the asset (the vendor's own, in their order: photo-01, photo-02 …, then any others)
+    const pd = path.join(a._dir, 'images'), photos = fs.existsSync(pd) ? fs.readdirSync(pd).filter((f) => IMG.test(f)).sort((x, y) => (/^photo-/.test(y) - /^photo-/.test(x)) || x.localeCompare(y, undefined, { numeric: true })).map((f) => ({ name: f, url: fileUrl(path.join(pd, f)) })) : []
+    return { ...summary(a), photos, fields: a.fields || {}, ai: a.ai || null, node: n ? { id: n.id, names: n.names, fields: [...COMMON_FIELDS, ...n.fields] } : null, slots: (n?.slots || []).map(slot), extra, folder: rel(a._dir), createdAt: a.createdAt, history: a.history || [] }
   }
-  const saveAsset = (a) => { const { _dir, ...data } = a; data.updatedAt = now(); writeJson(path.join(_dir, 'asset.json'), data); invalidate(); return { ...data, _dir } }
+  const saveAsset = (a) => { const { _dir, ...data } = a; data.updatedAt = now(); writeJson(path.join(_dir, 'asset.json'), data); forgetDir(_dir)
+    const v = { ...data, _dir }; if (cache) { const i = cache.findIndex((x) => x.id === v.id); if (i >= 0) cache[i] = v; else cache.push(v) } return v }
 
   function create({ category, vendor_id, fields = {}, source = 'vendor' }) {
     const n = node(category); if (!n) throw new Error('Choose a category')
@@ -108,7 +123,7 @@ export function createAssets(ctx) {
     const d = path.join(a._dir, kind); ensure(d)
     const old = imgFile(a._dir, kind, slot)
     if (old) { const bin = path.join(a._dir, '_removed'); ensure(bin); fs.renameSync(old, path.join(bin, `${Date.now()}-${kind}-${path.basename(old)}`)) }
-    fs.writeFileSync(path.join(d, `${slug(slot) || 'image'}.${ext}`), buf)
+    fs.writeFileSync(path.join(d, `${slug(slot) || 'image'}.${ext}`), buf); forgetDir(path.dirname(d))
     saveAsset({ ...a, history: [...(a.history || []), { at: now(), what: `${kind === 'std' ? 'standard' : 'original'} ${slot} image` }].slice(-50) })
   }
   function removeImage(id, kind, slot) {
@@ -122,7 +137,7 @@ export function createAssets(ctx) {
     ensure(DIR.vendors)
     return fs.readdirSync(DIR.vendors, { withFileTypes: true }).filter((e) => e.isDirectory() && !e.name.startsWith('_')).map((e) => readJson(path.join(DIR.vendors, e.name, 'vendor.json'))).filter(Boolean)
   }
-  const VENDOR_KEYS = ['name', 'city', 'area', 'address', 'state', 'website', 'instagram', 'contact_person', 'phone', 'email', 'categories', 'styles', 'price_band', 'gst', 'delivery', 'showroom', 'notes', 'rating', 'map_url', 'crm_id', 'crm_status']
+  const VENDOR_KEYS = ['name', 'city', 'area', 'address', 'state', 'website', 'instagram', 'contact_person', 'phone', 'email', 'categories', 'styles', 'price_band', 'gst', 'delivery', 'showroom', 'notes', 'rating', 'map_url', 'crm_id', 'crm_status', 'shipping']
   function saveVendor(body, id) {
     const vid = id || slug(body.name); if (!vid) throw new Error('Give the vendor a name')
     const f = path.join(DIR.vendors, vid, 'vendor.json'); const old = readJson(f) || {}
@@ -167,6 +182,10 @@ export function createAssets(ctx) {
     app.get('/api/assets/:id', h((req) => { const a = byId(req.params.id); if (!a) throw new Error('Asset not found'); return full(a) }))
     app.post('/api/assets', h((req) => { const a = create(req.body); return full(a) }))
     app.put('/api/assets/:id', h((req) => full(update(req.params.id, req.body))))
+    // the team sets the 1st, 2nd and 3rd style preference by hand (empty list: back to Codex's)
+    app.put('/api/assets/:id/ranks', h((req) => { const a = byId(req.params.id); if (!a) throw new Error('Asset not found')
+      const r = [...new Set([].concat(req.body?.ranks || []).filter((x) => STY.includes(x)))].slice(0, 3)
+      return full(saveAsset({ ...a, ranks: r.length ? r : undefined, history: [...(a.history || []), { at: now(), what: r.length ? 'style preferences set: ' + r.join(' > ') : 'style preferences back to Codex' }].slice(-50) })) }))
     app.post('/api/assets/:id/images/:slot', upload.array('files', 1), h(async (req) => {
       const kind = req.query.kind === 'std' ? 'std' : 'images'; let buf, ext
       const f = (req.files || [])[0]
@@ -188,5 +207,11 @@ export function createAssets(ctx) {
     app.put('/api/vendors/:id', h((req) => saveVendor(req.body, path.basename(req.params.id))))
   }
 
-  return { seed, scan, byId, full, summary, node, nodes, folderOf, invalidate, routes, listVendors, saveVendor, forStyle, imgFile, saveAsset, create, cleanFields, missingOf, tax }
+  const hasPhoto = (a) => listDir(path.join(a._dir, 'images')).some((x) => IMG.test(x)) || listDir(path.join(a._dir, 'std')).some((x) => IMG.test(x))
+  // 26 Nov (Sanath): products without any photo are taken out of the library: moved (not deleted) to _archive/<date>-no-photo/
+  function archiveNoPhoto(stamp) { const to = path.join(ROOT, '_archive', `${stamp}-no-photo`); let n = 0
+    for (const a of scan().filter((x) => !hasPhoto(x))) { const dest = path.join(to, path.relative(DIR.library, a._dir)); ensure(path.dirname(dest))
+      try { fs.renameSync(a._dir, dest); n++ } catch { try { fs.cpSync(a._dir, dest, { recursive: true }); fs.rmSync(a._dir, { recursive: true, force: true }); n++ } catch { /* left in place */ } } }
+    invalidate(); return n }
+  return { ranksOf, seed, scan, byId, full, summary, node, nodes, folderOf, invalidate, forgetDir, hasPhoto, archiveNoPhoto, routes, listVendors, saveVendor, forStyle, imgFile, saveAsset, create, cleanFields, missingOf, tax }
 }

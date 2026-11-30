@@ -21,6 +21,7 @@ powercfg /change standby-timeout-ac 0 >nul 2>nul && echo Sleep on mains power: o
 
 set "DESIGN_MODEL=%DM%"
 cd /d "%LOCAL%"
+echo When the engine is ready, Accord opens in your browser (Accord Design, with the Design Engine inside it).
 echo.
 echo  If Windows asks whether Node.js may use the network, choose "Private networks" and Allow.
 echo  The Team address and the Access key appear below once the engine has started.

@@ -1,10 +1,11 @@
 {
-  "note": "The Accord styles. category 2 = shared furniture pool. Edit names or add styles here; each id has a folder in styles/.",
+  "note": "The Accord styles. category 2 = shared furniture pool. hidden: true = not in the list (folder kept). blends = a primary style with the essence of a secondary one (folder styles/<primary>--<secondary>).",
   "styles": [
     {
       "id": "minimalism",
       "name": "Minimalism",
-      "category": 2
+      "category": 2,
+      "hidden": true
     },
     {
       "id": "contemporary",
@@ -38,32 +39,140 @@
           "id": "maximal-traditional-minimal",
           "name": "Maximal Traditional Minimal"
         }
-      ]
+      ],
+      "hidden": true
     },
     {
       "id": "maximal-minimalism",
       "name": "Maximal Minimalism",
-      "category": 1
+      "category": 1,
+      "hidden": true
     },
     {
       "id": "biophilic",
       "name": "Biophilic Interiors",
-      "category": 1
+      "category": 1,
+      "role": "secondary"
     },
     {
       "id": "farm-house",
       "name": "Farm House",
-      "category": 1
+      "category": 1,
+      "role": "secondary"
     },
     {
       "id": "industrial",
       "name": "Industrial",
-      "category": 1
+      "category": 1,
+      "hidden": true
     },
     {
       "id": "traditional",
       "name": "Traditional",
       "category": 1
+    }
+  ],
+  "set": 3,
+  "blends": [
+    {
+      "primary": "modern",
+      "secondary": "traditional",
+      "createdAt": "2026-11-20T10:31:26.432Z"
+    },
+    {
+      "primary": "traditional",
+      "secondary": "modern",
+      "createdAt": "2026-11-20T11:23:10.167Z"
+    },
+    {
+      "primary": "modern",
+      "secondary": "contemporary",
+      "createdAt": "2026-11-20T11:43:46.610Z"
+    },
+    {
+      "primary": "contemporary",
+      "secondary": "modern",
+      "createdAt": "2026-11-23T09:12:59.036Z"
+    },
+    {
+      "primary": "contemporary",
+      "secondary": "mid-century-modern",
+      "createdAt": "2026-11-23T09:13:03.515Z"
+    },
+    {
+      "primary": "contemporary",
+      "secondary": "biophilic",
+      "createdAt": "2026-11-23T09:13:07.828Z"
+    },
+    {
+      "primary": "contemporary",
+      "secondary": "farm-house",
+      "createdAt": "2026-11-26T11:49:13.851Z"
+    },
+    {
+      "primary": "contemporary",
+      "secondary": "traditional",
+      "createdAt": "2026-11-26T11:49:13.879Z"
+    },
+    {
+      "primary": "mid-century-modern",
+      "secondary": "contemporary",
+      "createdAt": "2026-11-26T11:49:13.903Z"
+    },
+    {
+      "primary": "mid-century-modern",
+      "secondary": "modern",
+      "createdAt": "2026-11-26T11:49:13.933Z"
+    },
+    {
+      "primary": "mid-century-modern",
+      "secondary": "biophilic",
+      "createdAt": "2026-11-26T11:49:13.956Z"
+    },
+    {
+      "primary": "mid-century-modern",
+      "secondary": "farm-house",
+      "createdAt": "2026-11-26T11:49:13.979Z"
+    },
+    {
+      "primary": "mid-century-modern",
+      "secondary": "traditional",
+      "createdAt": "2026-11-26T11:49:14.005Z"
+    },
+    {
+      "primary": "modern",
+      "secondary": "mid-century-modern",
+      "createdAt": "2026-11-26T11:49:14.030Z"
+    },
+    {
+      "primary": "modern",
+      "secondary": "biophilic",
+      "createdAt": "2026-11-26T11:49:14.069Z"
+    },
+    {
+      "primary": "modern",
+      "secondary": "farm-house",
+      "createdAt": "2026-11-26T11:49:14.094Z"
+    },
+    {
+      "primary": "traditional",
+      "secondary": "contemporary",
+      "createdAt": "2026-11-26T11:49:14.124Z"
+    },
+    {
+      "primary": "traditional",
+      "secondary": "mid-century-modern",
+      "createdAt": "2026-11-26T11:49:14.150Z"
+    },
+    {
+      "primary": "traditional",
+      "secondary": "biophilic",
+      "createdAt": "2026-11-26T11:49:14.180Z"
+    },
+    {
+      "primary": "traditional",
+      "secondary": "farm-house",
+      "createdAt": "2026-11-26T11:49:14.213Z"
     }
   ]
 }

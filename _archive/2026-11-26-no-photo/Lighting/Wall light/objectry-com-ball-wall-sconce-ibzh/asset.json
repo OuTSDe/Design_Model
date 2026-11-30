@@ -1,0 +1,61 @@
+{
+  "id": "objectry-com-ball-wall-sconce-ibzh",
+  "category": "lighting/wall-light",
+  "vendor_id": "objectry-com",
+  "fields": {
+    "name": "Ball Wall Sconce",
+    "model": "WBSWS11",
+    "collection": "Light",
+    "price_inr": 5500,
+    "price_unit": "piece",
+    "price_type": "Starting from",
+    "availability": "In stock",
+    "url": "https://objectry.com/products/ball-wall-sconce",
+    "notes": "Ball Pack Wall Sconces are an extension to our Ball Collection. The sconces come in 3 sizes, that can be used individually or together like bubbles on a wall. Single Ball Sconces can serve as sculptural picture or night lights, which the set of three in many multiples can make for a great wall installation.\nPlease note: This product requires an existing electric point in the wall behind.\nNo. of items: 1U = 1N"
+  },
+  "source": "vendor-site",
+  "createdAt": "2026-11-23T09:07:56.224Z",
+  "updatedAt": "2026-11-23T09:24:28.155Z",
+  "ai": {
+    "styles": {
+      "modern": 0.78,
+      "contemporary": 0.82,
+      "mid-century-modern": 0.8,
+      "traditional": 0.28,
+      "farm-house": 0.48,
+      "biophilic": 0.58
+    },
+    "best_styles": [
+      "contemporary",
+      "mid-century-modern",
+      "modern"
+    ],
+    "not_for": [
+      "traditional"
+    ],
+    "rooms": [
+      "living",
+      "bedroom",
+      "passage"
+    ],
+    "colours": [
+      "#70452F",
+      "#D2B48C",
+      "#F3E8CE"
+    ],
+    "materials": [
+      "wood",
+      "metal"
+    ],
+    "keywords": [
+      "wood",
+      "warm glow",
+      "geometric",
+      "handcrafted"
+    ],
+    "description": "Ball Wall Sconce adds warm, low-key illumination through a distinctive sculptural form.",
+    "fields_found": {},
+    "taggedAt": "2026-11-23T09:24:28.152Z",
+    "job": "JMWT1RL0VQD"
+  }
+}

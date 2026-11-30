@@ -1,0 +1,62 @@
+{
+  "id": "objectry-com-terra-book-rack-y58g",
+  "category": "furniture/storage/bookshelf",
+  "vendor_id": "objectry-com",
+  "fields": {
+    "name": "Terra Book Rack",
+    "model": "WORATE11",
+    "collection": "shelf",
+    "price_inr": 62500,
+    "price_unit": "piece",
+    "price_type": "MRP",
+    "availability": "In stock",
+    "url": "https://objectry.com/products/terra-book-rack",
+    "notes": "For all the book lovers out there our Terra Book Rack is match made in heaven of nature's charm and practical design. With a micro concrete texture inspired by terracotta clay, this piece embraces a subtle ruggedness complemented by a warm earth-toned color palette and smooth edges. It offers a functional storage solution without compromising on aesthetics. The minimalist design ensures a seamless integration into any modern living space, creating a versatile and visually pleasing addition to your home or office.  \nNo. of items: 1U = 1N"
+  },
+  "source": "vendor-site",
+  "createdAt": "2026-11-23T09:08:15.845Z",
+  "updatedAt": "2026-11-23T09:18:54.858Z",
+  "ai": {
+    "styles": {
+      "modern": 0.75,
+      "contemporary": 0.82,
+      "mid-century-modern": 0.62,
+      "traditional": 0.18,
+      "farm-house": 0.42,
+      "biophilic": 0.55
+    },
+    "best_styles": [
+      "contemporary",
+      "modern",
+      "mid-century-modern"
+    ],
+    "not_for": [
+      "traditional"
+    ],
+    "rooms": [
+      "living",
+      "study",
+      "bedroom"
+    ],
+    "colours": [
+      "#70452E",
+      "#252321",
+      "#C7B49A"
+    ],
+    "materials": [
+      "wood",
+      "metal"
+    ],
+    "keywords": [
+      "minimal",
+      "crafted",
+      "Indian design",
+      "bookshelf",
+      "display"
+    ],
+    "description": "Terra Book Rack combines wood with a crafted silhouette for a tactile, considered interior.",
+    "fields_found": {},
+    "taggedAt": "2026-11-23T09:18:54.849Z",
+    "job": "JMWT1RKESA5"
+  }
+}

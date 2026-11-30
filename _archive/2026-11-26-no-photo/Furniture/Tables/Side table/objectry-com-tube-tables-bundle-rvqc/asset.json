@@ -1,0 +1,20 @@
+{
+  "id": "objectry-com-tube-tables-bundle-rvqc",
+  "category": "furniture/tables/side-table",
+  "vendor_id": "objectry-com",
+  "fields": {
+    "name": "Tube Tables Bundle",
+    "model": "516d6e31-1da9-4b4f-b24f-64d52e98f954",
+    "collection": "Table",
+    "price_inr": 33300,
+    "price_unit": "piece",
+    "price_type": "MRP",
+    "availability": "In stock",
+    "compare_at_inr": 37000,
+    "url": "https://objectry.com/products/tube-tables-bundle",
+    "notes": "A set of 2 Tube End Tables that are sleek and go perfectly well together and are easy to move around. \nThe combination of wood and black pairs well with modern or traditional interiors. Ideal to keep a mug or cellphone next to a tight seating!"
+  },
+  "source": "vendor-site",
+  "createdAt": "2026-11-23T09:08:06.294Z",
+  "updatedAt": "2026-11-23T09:08:06.294Z"
+}

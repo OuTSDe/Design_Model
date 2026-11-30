@@ -1,0 +1,85 @@
+{
+  "note": "The Accord styles. category 2 = shared furniture pool. hidden: true = not in the list (folder kept). blends = a primary style with the essence of a secondary one (folder styles/<primary>--<secondary>).",
+  "styles": [
+    {
+      "id": "minimalism",
+      "name": "Minimalism",
+      "category": 2,
+      "hidden": true
+    },
+    {
+      "id": "contemporary",
+      "name": "Contemporary",
+      "category": 2
+    },
+    {
+      "id": "mid-century-modern",
+      "name": "Mid-Century Modern",
+      "category": 2
+    },
+    {
+      "id": "modern",
+      "name": "Modern",
+      "category": 2
+    },
+    {
+      "id": "maximalism",
+      "name": "Maximalism",
+      "category": 1,
+      "subs": [
+        {
+          "id": "rich-indian-traditional",
+          "name": "Rich Indian Traditional"
+        },
+        {
+          "id": "antique-eclectic",
+          "name": "Antique Eclectic"
+        },
+        {
+          "id": "maximal-traditional-minimal",
+          "name": "Maximal Traditional Minimal"
+        }
+      ],
+      "hidden": true
+    },
+    {
+      "id": "maximal-minimalism",
+      "name": "Maximal Minimalism",
+      "category": 1,
+      "hidden": true
+    },
+    {
+      "id": "biophilic",
+      "name": "Biophilic Interiors",
+      "category": 1
+    },
+    {
+      "id": "farm-house",
+      "name": "Farm House",
+      "category": 1
+    },
+    {
+      "id": "industrial",
+      "name": "Industrial",
+      "category": 1
+    },
+    {
+      "id": "traditional",
+      "name": "Traditional",
+      "category": 1
+    }
+  ],
+  "set": 2,
+  "blends": [
+    {
+      "primary": "modern",
+      "secondary": "traditional",
+      "createdAt": "2026-11-20T10:31:26.432Z"
+    },
+    {
+      "primary": "traditional",
+      "secondary": "modern",
+      "createdAt": "2026-11-20T11:23:10.167Z"
+    }
+  ]
+}

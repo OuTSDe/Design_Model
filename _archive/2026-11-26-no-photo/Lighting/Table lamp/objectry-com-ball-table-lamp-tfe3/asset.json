@@ -1,0 +1,64 @@
+{
+  "id": "objectry-com-ball-table-lamp-tfe3",
+  "category": "lighting/table-lamp",
+  "vendor_id": "objectry-com",
+  "fields": {
+    "name": "Ball Table Lamp",
+    "model": "WWLPBL11",
+    "collection": "Light",
+    "price_inr": 15550,
+    "price_unit": "piece",
+    "price_type": "MRP",
+    "availability": "In stock",
+    "url": "https://objectry.com/products/ball-tablelamp",
+    "notes": "A warm, cozy and functional table lamp that diffuses light well while not taking too much space on a table. \nNo. of items: 1U = 1N",
+    "material": "Wood"
+  },
+  "source": "vendor-site",
+  "createdAt": "2026-11-23T09:07:34.816Z",
+  "updatedAt": "2026-11-23T09:23:38.672Z",
+  "ai": {
+    "styles": {
+      "modern": 0.78,
+      "contemporary": 0.82,
+      "mid-century-modern": 0.8,
+      "traditional": 0.28,
+      "farm-house": 0.48,
+      "biophilic": 0.58
+    },
+    "best_styles": [
+      "contemporary",
+      "mid-century-modern",
+      "modern"
+    ],
+    "not_for": [
+      "traditional"
+    ],
+    "rooms": [
+      "living",
+      "bedroom",
+      "study"
+    ],
+    "colours": [
+      "#70452F",
+      "#D2B48C",
+      "#F3E8CE"
+    ],
+    "materials": [
+      "wood",
+      "metal"
+    ],
+    "keywords": [
+      "wood",
+      "warm glow",
+      "geometric",
+      "handcrafted"
+    ],
+    "description": "Ball Table Lamp adds warm, low-key illumination through a distinctive sculptural form.",
+    "fields_found": {
+      "material": "Wood"
+    },
+    "taggedAt": "2026-11-23T09:23:38.667Z",
+    "job": "JMWT1RL0VQD"
+  }
+}

@@ -1,0 +1,272 @@
+{
+  "styles": {
+    "modern": "Modern",
+    "contemporary": "Contemporary",
+    "mid-century-modern": "Mid-Century Modern",
+    "farm-house": "Farm House",
+    "industrial": "Industrial",
+    "traditional": "Traditional",
+    "minimalism": "Minimalism",
+    "biophilic": "Biophilic",
+    "maximalism": "Maximalism"
+  },
+  "questions": [
+    {
+      "label": "01 · The first room",
+      "text": "You walk into three living rooms. Which one would you stay in?",
+      "opts": [
+        {
+          "img": "sq1-a",
+          "text": "Clean lines, a low sofa, glass and steel, one bold artwork on a plain wall.",
+          "find": "modern living room clean lines low sofa glass steel bold artwork",
+          "styles": {
+            "modern": 3,
+            "contemporary": 2,
+            "minimalism": 1
+          },
+          "scores": {
+            "HOST": 3,
+            "SEEKER": 1,
+            "SETTLER": 0
+          }
+        },
+        {
+          "img": "sq1-b",
+          "text": "Warm walnut, a curved armchair, a brass floor lamp and shelves of records.",
+          "find": "mid century modern living room walnut curved armchair brass lamp records",
+          "styles": {
+            "mid-century-modern": 3,
+            "contemporary": 1,
+            "industrial": 1
+          },
+          "scores": {
+            "HOST": 1,
+            "SEEKER": 2,
+            "SETTLER": 1
+          }
+        },
+        {
+          "img": "sq1-c",
+          "text": "Plants on every ledge, linen and rattan, light falling through leaves.",
+          "find": "biophilic living room many plants linen rattan natural light",
+          "styles": {
+            "biophilic": 3,
+            "farm-house": 2,
+            "contemporary": 1
+          },
+          "scores": {
+            "HOST": 0,
+            "SEEKER": 1,
+            "SETTLER": 3
+          }
+        }
+      ]
+    },
+    {
+      "label": "02 · The material",
+      "text": "Run your hand along a wall or a table. Which surface feels like home?",
+      "opts": [
+        {
+          "img": "sq2-a",
+          "text": "Exposed brick, raw concrete and blackened steel.",
+          "find": "industrial interior exposed brick concrete black steel",
+          "styles": {
+            "industrial": 3,
+            "modern": 1,
+            "farm-house": 1
+          },
+          "scores": {
+            "HOST": 1,
+            "SEEKER": 2,
+            "SETTLER": 0
+          }
+        },
+        {
+          "img": "sq2-b",
+          "text": "Limewashed walls and pale oak. Nothing more than it needs.",
+          "find": "minimalist interior limewash walls pale oak calm",
+          "styles": {
+            "minimalism": 3,
+            "contemporary": 2,
+            "biophilic": 1
+          },
+          "scores": {
+            "HOST": 3,
+            "SEEKER": 0,
+            "SETTLER": 1
+          }
+        },
+        {
+          "img": "sq2-c",
+          "text": "Carved teak, polished brass and hand-woven textiles.",
+          "find": "traditional indian interior carved teak brass handwoven textiles",
+          "styles": {
+            "traditional": 3,
+            "maximalism": 2,
+            "biophilic": 1
+          },
+          "scores": {
+            "HOST": 0,
+            "SEEKER": 1,
+            "SETTLER": 2
+          }
+        }
+      ]
+    },
+    {
+      "label": "03 · The colour",
+      "text": "Which colours could you live with every single day?",
+      "opts": [
+        {
+          "img": "sq3-a",
+          "text": "Black, white and grey, with one strong accent.",
+          "find": "modern monochrome interior black white grey one colour accent",
+          "styles": {
+            "modern": 3,
+            "industrial": 2,
+            "minimalism": 1
+          },
+          "scores": {
+            "HOST": 3,
+            "SEEKER": 1,
+            "SETTLER": 0
+          }
+        },
+        {
+          "img": "sq3-b",
+          "text": "Jewel tones: emerald, oxblood and ochre, pattern layered on pattern.",
+          "find": "maximalist interior jewel tones emerald oxblood layered patterns",
+          "styles": {
+            "maximalism": 3,
+            "traditional": 2,
+            "mid-century-modern": 1
+          },
+          "scores": {
+            "HOST": 0,
+            "SEEKER": 3,
+            "SETTLER": 1
+          }
+        },
+        {
+          "img": "sq3-c",
+          "text": "Earth colours: terracotta, sage, oatmeal and natural wood.",
+          "find": "farmhouse interior terracotta sage oatmeal natural wood earthy",
+          "styles": {
+            "farm-house": 3,
+            "biophilic": 2,
+            "contemporary": 1
+          },
+          "scores": {
+            "HOST": 0,
+            "SEEKER": 0,
+            "SETTLER": 3
+          }
+        }
+      ]
+    },
+    {
+      "label": "04 · The dinner",
+      "text": "Friends are coming for dinner. Which table do you set?",
+      "opts": [
+        {
+          "img": "sq4-a",
+          "text": "A long reclaimed-wood table, mismatched chairs, the kitchen open to the room.",
+          "find": "farmhouse dining reclaimed wood table mismatched chairs open kitchen",
+          "styles": {
+            "farm-house": 3,
+            "industrial": 2,
+            "traditional": 1
+          },
+          "scores": {
+            "HOST": 0,
+            "SEEKER": 1,
+            "SETTLER": 3
+          }
+        },
+        {
+          "img": "sq4-b",
+          "text": "A round marble table under a sculptural pendant light.",
+          "find": "contemporary dining round marble table sculptural pendant",
+          "styles": {
+            "contemporary": 3,
+            "mid-century-modern": 2,
+            "modern": 1
+          },
+          "scores": {
+            "HOST": 2,
+            "SEEKER": 1,
+            "SETTLER": 0
+          }
+        },
+        {
+          "img": "sq4-c",
+          "text": "A heavy carved table, silver serving dishes and family heirlooms.",
+          "find": "traditional dining room carved wood table silver heirlooms",
+          "styles": {
+            "traditional": 3,
+            "maximalism": 2,
+            "farm-house": 1
+          },
+          "scores": {
+            "HOST": 1,
+            "SEEKER": 2,
+            "SETTLER": 1
+          }
+        }
+      ]
+    },
+    {
+      "label": "05 · The quiet corner",
+      "text": "It is Sunday afternoon. Where do you sit and read?",
+      "opts": [
+        {
+          "img": "sq5-a",
+          "text": "One good chair by a window, and nothing else in sight.",
+          "find": "minimalist reading corner single chair window empty space",
+          "styles": {
+            "minimalism": 3,
+            "modern": 1,
+            "biophilic": 1
+          },
+          "scores": {
+            "HOST": 3,
+            "SEEKER": 0,
+            "SETTLER": 1
+          }
+        },
+        {
+          "img": "sq5-b",
+          "text": "A window seat looking into a garden, plants all around.",
+          "find": "biophilic window seat garden view plants reading nook",
+          "styles": {
+            "biophilic": 3,
+            "farm-house": 1,
+            "contemporary": 1
+          },
+          "scores": {
+            "HOST": 0,
+            "SEEKER": 1,
+            "SETTLER": 3
+          }
+        },
+        {
+          "img": "sq5-c",
+          "text": "A deep velvet chair among books, art and things you have collected.",
+          "find": "maximalist reading corner velvet armchair books art collected objects",
+          "styles": {
+            "maximalism": 3,
+            "mid-century-modern": 1,
+            "industrial": 1
+          },
+          "scores": {
+            "HOST": 0,
+            "SEEKER": 3,
+            "SETTLER": 1
+          }
+        }
+      ]
+    }
+  ],
+  "version": 1,
+  "updatedAt": "2026-11-18T08:17:22.365Z"
+}

@@ -1,0 +1,60 @@
+{
+  "id": "objectry-com-standing-ball-clock-u3jg",
+  "category": "decor/clock",
+  "vendor_id": "objectry-com",
+  "fields": {
+    "name": "Standing Ball Clock",
+    "model": "WMBLSC11",
+    "collection": "Clock",
+    "price_inr": 29750,
+    "price_unit": "piece",
+    "price_type": "Starting from",
+    "availability": "In stock",
+    "url": "https://objectry.com/products/standing-ball-clock",
+    "notes": "Standing Ball Clock is crafted from a single piece of wood and makes for a stunning sculpture on a dining or a coffee table. Ideal for gifting as a housewarming present.\nNo. of items: 1U = 1N"
+  },
+  "source": "vendor-site",
+  "createdAt": "2026-11-23T09:07:58.888Z",
+  "updatedAt": "2026-11-23T09:19:15.886Z",
+  "ai": {
+    "styles": {
+      "modern": 0.75,
+      "contemporary": 0.8,
+      "mid-century-modern": 0.62,
+      "traditional": 0.4,
+      "farm-house": 0.42,
+      "biophilic": 0.55
+    },
+    "best_styles": [
+      "contemporary",
+      "modern",
+      "mid-century-modern"
+    ],
+    "not_for": [],
+    "rooms": [
+      "living",
+      "study",
+      "passage"
+    ],
+    "colours": [
+      "#70452E",
+      "#252321",
+      "#C7B49A"
+    ],
+    "materials": [
+      "wood",
+      "metal"
+    ],
+    "keywords": [
+      "minimal",
+      "crafted",
+      "Indian design",
+      "timepiece",
+      "sculptural"
+    ],
+    "description": "Standing Ball Clock combines wood with a crafted silhouette for a tactile, considered interior.",
+    "fields_found": {},
+    "taggedAt": "2026-11-23T09:19:15.883Z",
+    "job": "JMWT1RKESA5"
+  }
+}

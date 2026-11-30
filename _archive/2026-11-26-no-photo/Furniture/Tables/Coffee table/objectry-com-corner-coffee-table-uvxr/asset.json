@@ -1,0 +1,19 @@
+{
+  "id": "objectry-com-corner-coffee-table-uvxr",
+  "category": "furniture/tables/coffee-table",
+  "vendor_id": "objectry-com",
+  "fields": {
+    "name": "Corner Coffee Table",
+    "model": "WOSTTA11",
+    "collection": "tables",
+    "price_inr": 62500,
+    "price_unit": "piece",
+    "price_type": "MRP",
+    "availability": "In stock",
+    "url": "https://objectry.com/products/corner-coffee-table",
+    "notes": "The Corner Coffee Table draws inspiration from pixelation, featuring a design that reflects a geometric aesthetic reminiscent of digital imagery. Meticulously crafted with a convenient concealed storage drawer, it serves as a versatile centrepiece, combining form and function for a clutter-free and sophisticated environment. \nThe small steps provide a dedicated space for your favourite collectibles or plants. \nNo. of items: 1U = 1N"
+  },
+  "source": "vendor-site",
+  "createdAt": "2026-11-23T09:07:51.724Z",
+  "updatedAt": "2026-11-23T09:07:51.724Z"
+}

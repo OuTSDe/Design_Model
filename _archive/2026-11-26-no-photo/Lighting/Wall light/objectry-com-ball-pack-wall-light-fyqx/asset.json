@@ -1,0 +1,61 @@
+{
+  "id": "objectry-com-ball-pack-wall-light-fyqx",
+  "category": "lighting/wall-light",
+  "vendor_id": "objectry-com",
+  "fields": {
+    "name": "Ball Pack Wall Light",
+    "model": "WLBPWL11",
+    "collection": "Light",
+    "price_inr": 42750,
+    "price_unit": "piece",
+    "price_type": "MRP",
+    "availability": "In stock",
+    "url": "https://objectry.com/products/ball-pack-wall-light",
+    "notes": "Ball Pack Wall Light is an extension to our Ball Collection. The backlit glow of the lights enhances the rich texture of wood while providing an ambient light to the room. The light can be mounted vertically or horizontally.\nPlease note: This product requires five existing electric points in a false wall behind.\nNo. of items: 1U = 1N"
+  },
+  "source": "vendor-site",
+  "createdAt": "2026-11-23T09:07:55.892Z",
+  "updatedAt": "2026-11-23T09:24:25.757Z",
+  "ai": {
+    "styles": {
+      "modern": 0.78,
+      "contemporary": 0.82,
+      "mid-century-modern": 0.8,
+      "traditional": 0.28,
+      "farm-house": 0.48,
+      "biophilic": 0.58
+    },
+    "best_styles": [
+      "contemporary",
+      "mid-century-modern",
+      "modern"
+    ],
+    "not_for": [
+      "traditional"
+    ],
+    "rooms": [
+      "living",
+      "bedroom",
+      "passage"
+    ],
+    "colours": [
+      "#70452F",
+      "#D2B48C",
+      "#F3E8CE"
+    ],
+    "materials": [
+      "wood",
+      "metal"
+    ],
+    "keywords": [
+      "wood",
+      "warm glow",
+      "geometric",
+      "handcrafted"
+    ],
+    "description": "Ball Pack Wall Light adds warm, low-key illumination through a distinctive sculptural form.",
+    "fields_found": {},
+    "taggedAt": "2026-11-23T09:24:25.753Z",
+    "job": "JMWT1RL0VQD"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "photo": "sd-186",
+  "space": "Passage",
+  "file": "Style_Data/Contemporary/image_186/image_186.jpg",
+  "styles": {
+    "1st": "Contemporary",
+    "2nd": "",
+    "3rd": ""
+  },
+  "view_type": "room",
+  "image": {
+    "width_px": 736,
+    "height_px": 920,
+    "aspect": "4:5",
+    "orientation": "portrait"
+  },
+  "perspective": {
+    "type": "one-point",
+    "vanishing_points": [
+      {
+        "x": 0.5,
+        "y": 0.5
+      }
+    ],
+    "horizon_y": 0.5,
+    "horizon_basis": "horizon read on the contact sheet against the ¼-½-¾ ticks, from where receding floor/ceiling/counter lines converge"
+  },
+  "camera": {
+    "height_mm": 1300,
+    "height_basis": "horizon at y≈0.50 read against known heights (counter 900, sofa back 800, table 750, door head 2100)",
+    "pitch_deg": 0.0,
+    "roll_deg": 0,
+    "vertical_correction": true,
+    "shift_or_crop": false,
+    "lens_mm_35eq": 20.0,
+    "lens_band": "wide",
+    "hfov_deg": 61.9,
+    "lens_basis": "visual band (stretch of corners, depth compression) per INSTRUCTIONS step 5",
+    "distance_to_subject_mm": 5000,
+    "position_in_room": "on axis along lit corridor",
+    "facing": "on axis along lit corridor",
+    "offset_from_axis": "on axis"
+  },
+  "framing": {
+    "subject": "on axis along lit corridor",
+    "subject_position": null,
+    "composition_rule": [
+      "leading lines",
+      "one-point depth"
+    ],
+    "layers": null,
+    "edge_crops": null,
+    "visible_share": null,
+    "leading_lines": "yes",
+    "negative_space": null,
+    "balance": null
+  },
+  "light": null,
+  "rhino": {
+    "lens": 20.0,
+    "cam_z": 1300,
+    "tgt_z": 1300,
+    "two_point_perspective": true,
+    "aspect": "4:5",
+    "render_px": [
+      1600,
+      2000
+    ],
+    "recipe": "On axis along lit corridor; camera 1300 mm, level, 20 mm, portrait 4:5."
+  },
+  "fits_frames": [
+    "Passage · Main view",
+    "Staircase / double height · From below"
+  ],
+  "confidence": "medium",
+  "checked": "not yet",
+  "notes": "Read from the Style_Data contact sheet (27 Nov 2026). Distance is a typical value for the view type; light, layers and crops were not recorded in this pass."
+}

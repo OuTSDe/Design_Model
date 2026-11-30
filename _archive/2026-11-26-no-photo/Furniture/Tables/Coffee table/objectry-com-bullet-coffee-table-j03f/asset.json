@@ -1,0 +1,19 @@
+{
+  "id": "objectry-com-bullet-coffee-table-j03f",
+  "category": "furniture/tables/coffee-table",
+  "vendor_id": "objectry-com",
+  "fields": {
+    "name": "Bullet Coffee Table",
+    "model": "WWCTBT11",
+    "collection": "Table",
+    "price_inr": 57380,
+    "price_unit": "piece",
+    "price_type": "Starting from",
+    "availability": "In stock",
+    "url": "https://objectry.com/products/bullet-coffee-table",
+    "notes": "Bullet Coffee Table is a table for any home. Its bullet like legs and simple Japanese top with the simple yet graceful finish fit into a modern or a traditional looking space. It can amplify a room with it rich grains and stunning tactile finish. \nApprox. 28Kg\nNo. of items: 1U = 1N"
+  },
+  "source": "vendor-site",
+  "createdAt": "2026-11-23T09:08:25.412Z",
+  "updatedAt": "2026-11-23T09:08:25.412Z"
+}

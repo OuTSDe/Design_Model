@@ -1,0 +1,23 @@
+{
+  "id": "objectry-com-beehive-nesting-coffee-table-tmw2",
+  "category": "furniture/tables/coffee-table",
+  "vendor_id": "objectry-com",
+  "fields": {
+    "name": "Beehive Nesting Coffee Tables",
+    "model": "WVCTBN12",
+    "collection": "Table",
+    "price_inr": 75200,
+    "price_unit": "piece",
+    "price_type": "Starting from",
+    "colours_available": [
+      "Black",
+      "Brown"
+    ],
+    "availability": "In stock",
+    "url": "https://objectry.com/products/beehive-nesting-coffee-tables",
+    "notes": "When asked to design a coffee table that's neither a circle nor a square, we found a simple solution and created our Beehive Nesting Coffee Tables. The faceted circle is a dodecagon thats a 12 sided polygon. Its a classic shape but still so underused in interiors. A keen observer and a trained eye will appreciate the subtleties that lie in this form. A set of 2 allows you to keep them together as nesting tables, or spread them out across the room. \nNo. of items: 1U = 2N"
+  },
+  "source": "vendor-site",
+  "createdAt": "2026-11-23T09:08:13.870Z",
+  "updatedAt": "2026-11-23T09:08:13.870Z"
+}

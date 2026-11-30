@@ -1,0 +1,78 @@
+{
+  "photo": "sd-209",
+  "space": "Passage",
+  "file": "Style_Data/Mid-Century Modern/image_209/image_209.jpg",
+  "styles": {
+    "1st": "Mid-Century Modern",
+    "2nd": "",
+    "3rd": ""
+  },
+  "view_type": "room",
+  "image": {
+    "width_px": 736,
+    "height_px": 736,
+    "aspect": "1:1",
+    "orientation": "square"
+  },
+  "perspective": {
+    "type": "one-point",
+    "vanishing_points": [
+      {
+        "x": 0.5,
+        "y": 0.5
+      }
+    ],
+    "horizon_y": 0.5,
+    "horizon_basis": "horizon read on the contact sheet against the ¼-½-¾ ticks, from where receding floor/ceiling/counter lines converge"
+  },
+  "camera": {
+    "height_mm": 1250,
+    "height_basis": "horizon at y≈0.50 read against known heights (counter 900, sofa back 800, table 750, door head 2100)",
+    "pitch_deg": 0.0,
+    "roll_deg": 0,
+    "vertical_correction": true,
+    "shift_or_crop": false,
+    "lens_mm_35eq": 24.0,
+    "lens_band": "wide",
+    "hfov_deg": 53.1,
+    "lens_basis": "visual band (stretch of corners, depth compression) per INSTRUCTIONS step 5",
+    "distance_to_subject_mm": 5000,
+    "position_in_room": "on axis along timber-ceilinged passage (square)",
+    "facing": "on axis along timber-ceilinged passage (square)",
+    "offset_from_axis": "on axis"
+  },
+  "framing": {
+    "subject": "on axis along timber-ceilinged passage (square)",
+    "subject_position": null,
+    "composition_rule": [
+      "leading lines",
+      "one-point depth"
+    ],
+    "layers": null,
+    "edge_crops": null,
+    "visible_share": null,
+    "leading_lines": "yes",
+    "negative_space": null,
+    "balance": null
+  },
+  "light": null,
+  "rhino": {
+    "lens": 24.0,
+    "cam_z": 1250,
+    "tgt_z": 1250,
+    "two_point_perspective": true,
+    "aspect": "1:1",
+    "render_px": [
+      2000,
+      2000
+    ],
+    "recipe": "On axis along timber-ceilinged passage (square); camera 1250 mm, level, 24 mm, square 1:1."
+  },
+  "fits_frames": [
+    "Passage · Main view",
+    "Staircase / double height · From below"
+  ],
+  "confidence": "medium",
+  "checked": "not yet",
+  "notes": "Read from the Style_Data contact sheet (27 Nov 2026). Distance is a typical value for the view type; light, layers and crops were not recorded in this pass."
+}

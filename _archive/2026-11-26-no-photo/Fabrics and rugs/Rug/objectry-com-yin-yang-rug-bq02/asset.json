@@ -1,0 +1,62 @@
+{
+  "id": "objectry-com-yin-yang-rug-bq02",
+  "category": "fabrics/rug",
+  "vendor_id": "objectry-com",
+  "fields": {
+    "name": "Yin Yang Rug",
+    "model": "EFYYRF11",
+    "collection": "Rug",
+    "price_inr": 69500,
+    "price_unit": "piece",
+    "price_type": "MRP",
+    "availability": "In stock",
+    "compare_at_inr": 85750,
+    "url": "https://objectry.com/products/ying-yang-rug",
+    "notes": "Our Ying Yang Rug is our rendition of the yin yang symbols. \nIts geometric perfection with subtle tones helps it sit in minimal modern homes.  \nNo. of items: 1U = 1N"
+  },
+  "source": "vendor-site",
+  "createdAt": "2026-11-23T09:07:35.444Z",
+  "updatedAt": "2026-11-23T09:23:30.947Z",
+  "ai": {
+    "styles": {
+      "modern": 0.58,
+      "contemporary": 0.78,
+      "mid-century-modern": 0.55,
+      "traditional": 0.5,
+      "farm-house": 0.7,
+      "biophilic": 0.6
+    },
+    "best_styles": [
+      "contemporary",
+      "farm-house",
+      "biophilic"
+    ],
+    "not_for": [],
+    "rooms": [
+      "living",
+      "bedroom",
+      "study"
+    ],
+    "colours": [
+      "#E9E0D2",
+      "#282624",
+      "#A88A6A"
+    ],
+    "materials": [
+      "wool"
+    ],
+    "keywords": [
+      "wool",
+      "textural",
+      "geometric",
+      "handcrafted",
+      "yin-yang",
+      "symbolic",
+      "organic"
+    ],
+    "description": "Yin Yang Rug grounds the room with a tactile wool surface and softly graphic, earthy character.",
+    "fields_found": {},
+    "taggedAt": "2026-11-23T09:23:30.942Z",
+    "job": "JMWT1RL0VQD"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "photo": "sd-076",
+  "space": "Dining",
+  "file": "Style_Data/Traditional/image_076/image_076.jpg",
+  "styles": {
+    "1st": "Traditional",
+    "2nd": "Biophilic",
+    "3rd": "Mid-Century Modern"
+  },
+  "view_type": "vignette",
+  "image": {
+    "width_px": 1200,
+    "height_px": 1599,
+    "aspect": "3:4",
+    "orientation": "portrait"
+  },
+  "perspective": {
+    "type": "one-point",
+    "vanishing_points": [
+      {
+        "x": 0.5,
+        "y": 0.62
+      }
+    ],
+    "horizon_y": 0.62,
+    "horizon_basis": "horizon read on the contact sheet against the ¼-½-¾ ticks, from where receding floor/ceiling/counter lines converge"
+  },
+  "camera": {
+    "height_mm": 1100,
+    "height_basis": "horizon at y≈0.62 read against known heights (counter 900, sofa back 800, table 750, door head 2100)",
+    "pitch_deg": 0.0,
+    "roll_deg": 0,
+    "vertical_correction": true,
+    "shift_or_crop": false,
+    "lens_mm_35eq": 40.0,
+    "lens_band": "editorial",
+    "hfov_deg": 33.4,
+    "lens_basis": "visual band (stretch of corners, depth compression) per INSTRUCTIONS step 5",
+    "distance_to_subject_mm": 3000,
+    "position_in_room": "square on to panelled wall with pedestal",
+    "facing": "square on to panelled wall with pedestal",
+    "offset_from_axis": "near axis"
+  },
+  "framing": {
+    "subject": "square on to panelled wall with pedestal",
+    "subject_position": null,
+    "composition_rule": [
+      "rule of thirds",
+      "light pattern"
+    ],
+    "layers": null,
+    "edge_crops": null,
+    "visible_share": null,
+    "leading_lines": null,
+    "negative_space": null,
+    "balance": null
+  },
+  "light": null,
+  "rhino": {
+    "lens": 40.0,
+    "cam_z": 1100,
+    "tgt_z": 1100,
+    "two_point_perspective": true,
+    "aspect": "3:4",
+    "render_px": [
+      1500,
+      2000
+    ],
+    "recipe": "Square on to panelled wall with pedestal; camera 1100 mm, level, 40 mm, portrait 3:4."
+  },
+  "fits_frames": [
+    "Dining · Main view"
+  ],
+  "confidence": "medium",
+  "checked": "not yet",
+  "notes": "Read from the Style_Data contact sheet (27 Nov 2026). Distance is a typical value for the view type; light, layers and crops were not recorded in this pass."
+}

@@ -1,0 +1,20 @@
+{
+  "id": "objectry-com-cane-two-tier-table-0tza",
+  "category": "furniture/tables/side-table",
+  "vendor_id": "objectry-com",
+  "fields": {
+    "name": "Cane Two Tier Table",
+    "model": "WKNKET11",
+    "collection": "Table",
+    "price_inr": 30000,
+    "price_unit": "piece",
+    "price_type": "MRP",
+    "availability": "In stock",
+    "compare_at_inr": 47175,
+    "url": "https://objectry.com/products/cane-side-table",
+    "notes": "Our unique rattan work developed over a period, excelling geometric form through pixellation has led us to develop this beautiful two layered side table that aces in functionality and is unlike any other cane work you've seen. \nApprox. 16kg\nNo. of items: 1U = 1N"
+  },
+  "source": "vendor-site",
+  "createdAt": "2026-11-23T09:08:08.363Z",
+  "updatedAt": "2026-11-23T09:08:08.363Z"
+}

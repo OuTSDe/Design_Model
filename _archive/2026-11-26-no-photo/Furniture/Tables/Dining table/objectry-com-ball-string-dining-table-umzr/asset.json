@@ -1,0 +1,19 @@
+{
+  "id": "objectry-com-ball-string-dining-table-umzr",
+  "category": "furniture/tables/dining-table",
+  "vendor_id": "objectry-com",
+  "fields": {
+    "name": "Ball String Dining Table",
+    "model": "MBDTBS11",
+    "collection": "Table",
+    "price_inr": 62200,
+    "price_unit": "piece",
+    "price_type": "MRP",
+    "availability": "In stock",
+    "url": "https://objectry.com/products/ball-string-dining-table",
+    "notes": "A string of pearls placed carefully together as a dining table. The sculptural beauty of our Ball String Dining T able  is not only present in the base, but also at the top with the meticulously  sprinkled   speckles. \nPairs well with a a matte black chair or any other solid colours. \nApprox. 40Kg"
+  },
+  "source": "vendor-site",
+  "createdAt": "2026-11-23T09:07:59.656Z",
+  "updatedAt": "2026-11-23T09:07:59.656Z"
+}

@@ -8,7 +8,8 @@ import ImageDrop from '../components/ImageDrop.jsx'
 import { EMBED, toCrm } from '../embed.js'
 
 const STATUS = ['Brief', 'References', 'Mood boards', 'Rendering', 'Review', 'Approved', 'On hold']
-const styleOptions = (vocab) => (vocab || []).map((s) => ({ value: s.id, label: `${s.parent ? '— ' : ''}${s.name} · Cat ${s.category}` }))
+// the listed styles and blends (a hidden style shows only if it is already chosen)
+const styleOptions = (vocab, cur) => (vocab || []).filter((s) => (!s.hidden && s.role !== 'secondary') || s.id === cur).map((s) => ({ value: s.id, label: `${s.parent || s.blend ? '— ' : ''}${s.name} · Cat ${s.category}` }))
 
 export default function Project() {
   const { id } = useParams()
@@ -28,7 +29,7 @@ export default function Project() {
   const styleName = (sid) => vocab.data?.find((s) => s.id === sid)?.name
   const js = jobs.data || []
   return <Page back="/projects" title={p.name}
-    subtitle={`${p.client} · ${p.type} · ${p.area ? p.area + ' sft · ' : ''}floor ${p.floor}${p.band ? ' · ' + p.band : ''}`}
+    subtitle={`${p.client} · ${p.type}${p.stylePriorities ? ' · ' + p.stylePriorities : ''}${p.intensity ? ' · ' + p.intensity : ''} · ${p.area ? p.area + ' sft · ' : ''}floor ${p.floor}${p.band ? ' · ' + p.band : ''}`}
     actions={<>{p.crmId && <Button size="sm" onClick={() => (EMBED ? toCrm('/accord/' + p.crmId) : window.open('/crm/#/accord/' + p.crmId, '_blank'))}>Open in Accord · BOQ</Button>}<Seg options={[{ value: 'rooms', label: 'Rooms' }, { value: 'brief', label: 'Brief' }, { value: 'client', label: 'Client and residence' }]} value={tab} onChange={setTab} /></>}>
     <div className="stats g5" style={{ display: 'grid' }}>
       <Stat long label="Persona" value={p.persona || '–'} sub={p.palette || (p.sessionScreen ? 'Experience stopped at ' + p.sessionScreen : 'No experience session')} tone={p.persona ? 'good' : 'warn'} />
@@ -41,7 +42,7 @@ export default function Project() {
     {tab === 'rooms' && <Rooms p={p} vocab={vocab.data} jobs={js} reload={P.reload} reloadJobs={jobs.reload} save={save} />}
     {tab === 'brief' && <Brief p={p} vocab={vocab.data} save={save} />}
     {tab === 'client' && <Card title="Client and residence (from Accord, no money)"><KV rows={[['Client', p.client], ['Booking', p.bookingId], ['Client ID', p.clientId], ['Residence', p.unit], ['Type', p.type], ['Area', p.area && p.area + ' sft'], ['Floor', p.floor], ['Band', p.band],
-      ['Experience session', p.session], ['Persona', p.persona], ['Palette', p.palette], ['Register', p.register], ['Project folder', 'Design_Model/Projects/' + p.id], ['Started', dt(p.createdAt)]]} /></Card>}
+      ['Typology', p.typology], ['Style survey', p.stylePriorities], ['Design intensity', p.intensity && `${p.intensity}${p.intensityPct !== '' && p.intensityPct != null ? ` (${p.intensityPct}% towards maximal)` : ''}`], ['Experience session', p.session], ['Persona', p.persona], ['Palette', p.palette], ['Register', p.register], ['Project folder', 'Design_Model/Projects/' + p.id], ['Started', dt(p.createdAt)]]} /></Card>}
   </Page>
 }
 
@@ -49,7 +50,7 @@ function Brief({ p, vocab, save }) {
   const [v, setV] = useState({ style: p.style, status: p.status, designer: p.designer, brief: p.brief })
   return <Card title="Project brief" actions={<Button variant="primary" onClick={() => save(v, 'Brief saved')}>Save</Button>}>
     <div className="grid g3">
-      <Field label="Residence style" hint="The overall theme. Each room can take its own."><Select options={styleOptions(vocab)} value={v.style} onChange={(e) => setV({ ...v, style: e.target.value })} placeholder="Choose a style" /></Field>
+      <Field label="Residence style" hint="The overall theme. Each room can take its own."><Select options={styleOptions(vocab, v.style)} value={v.style} onChange={(e) => setV({ ...v, style: e.target.value })} placeholder="Choose a style" /></Field>
       <Field label="Status"><Select options={STATUS} value={v.status} onChange={(e) => setV({ ...v, status: e.target.value })} /></Field>
       <Field label="Lead designer"><Input value={v.designer} onChange={(e) => setV({ ...v, designer: e.target.value })} /></Field>
     </div>
@@ -62,13 +63,15 @@ function Rooms({ p, vocab, jobs, reload, reloadJobs, save }) {
   const r = p.rooms.find((x) => x.id === sel) || p.rooms[0]
   const addRoom = () => { const name = prompt('Room name (for example Study, Pooja room, Utility)'); if (name) save({ rooms: [...p.rooms, { id: name, name, group: 'Added', style: '', notes: '' }] }, name + ' added') }
   const groups = [...new Set(p.rooms.map((x) => x.group || 'Rooms'))]
+  const notify = useNotify()
+  const frames = async () => { try { const x = await api.post('/api/projects/' + encodeURIComponent(p.id) + '/frames', {}); notify(`${x.framesCopied} base render(s) taken from the typology`); reload() } catch (e) { notify(e.message, 'bad') } }
   return <div className="split-r split">
-    <Card title="Rooms" actions={<Button size="sm" onClick={addRoom}>+ Room</Button>}>
+    <Card title="Rooms" actions={<><Button size="sm" onClick={frames} title="Copy the frames (base renders) of this residence's typology into its rooms">Frames from typology</Button><Button size="sm" onClick={addRoom}>+ Room</Button></>}>
       {groups.map((g) => <div key={g}><div className="label" style={{ margin: '6px 0' }}>{g}</div>
         {p.rooms.filter((x) => (x.group || 'Rooms') === g).map((x) => { const thumb = x.renders.at(-1) || x.principal[0]
           return <button key={x.id} className={'room-btn' + (x.id === r?.id ? ' on' : '')} onClick={() => setSel(x.id)}>
             {thumb ? <img src={thumb.url} alt="" /> : <span className="room-ph">{x.name[0]}</span>}
-            <span><b>{x.name}</b><small>{x.principal.length} refs · {x.blank.length ? 'blank ✓' : 'no blank'} · {x.renders.length} renders</small></span></button> })}</div>)}
+            <span><b>{x.name}</b><small>{x.principal.length} refs · {x.frames?.length ? `${x.blank.length}/${x.frames.length} frames` : x.blank.length ? 'blank ✓' : 'no blank'} · {x.renders.length} renders</small></span></button> })}</div>)}
     </Card>
     {r && <RoomPanel key={r.id} p={p} r={r} vocab={vocab} jobs={jobs.filter((j) => j.roomId === r.id)} reload={reload} reloadJobs={reloadJobs} save={save} />}
   </div>
@@ -98,7 +101,7 @@ function RoomPanel({ p, r, vocab, jobs, reload, reloadJobs, save }) {
       <Button size="sm" variant="primary" disabled={!st || !!active} onClick={() => runAll('research-room')}>{active ? 'Codex is working…' : 'Run the whole room with Codex'}</Button></>}>
       <div className="grid g2" style={{ marginBottom: 14 }}>
         <Field label="Room style" hint={st ? (r.style ? 'Own style for this room' : 'Same as the residence') : 'Choose a style first: every Codex step works from it'}>
-          <Select options={styleOptions(vocab)} value={r.style} onChange={(e) => setRoom({ style: e.target.value }, 'Style saved')} placeholder={p.style ? `Same as residence (${vocab?.find((s) => s.id === p.style)?.name || p.style})` : 'Choose a style'} /></Field>
+          <Select options={styleOptions(vocab, r.style)} value={r.style} onChange={(e) => setRoom({ style: e.target.value }, 'Style saved')} placeholder={p.style ? `Same as residence (${vocab?.find((s) => s.id === p.style)?.name || p.style})` : 'Choose a style'} /></Field>
         <Field label="Room notes" hint="Saved when you leave the box. Codex reads these in every step."><Textarea rows={3} value={notes} onChange={(e) => setNotes(e.target.value)} onBlur={() => notes !== r.notes && setRoom({ notes }, 'Notes saved')} placeholder="Corner details, storage count, marble colour, what to keep from the references…" /></Field>
       </div>
       <div className="steps">{STEPS.map(([type, label, help], i) => { const j = jobs.find((x) => x.type === type); const busy = j && ['queued', 'running'].includes(j.status)
@@ -132,7 +135,8 @@ function RoomPanel({ p, r, vocab, jobs, reload, reloadJobs, save }) {
         <Thumbs list={[...r.moodboard].reverse()} big onOpen={setFull} onRemove={(f) => remove('moodboard', f)} />
         <div style={{ marginTop: 10 }}><ImageDrop url={roomUrl(p.id, r.id, 'moodboard')} onDone={reload} hint="Your own board, if you have one." /></div>
       </Card>
-      <Card title="Blank view" actions={<span className="small muted">White volume, no furniture</span>}>
+      <Card title={r.frames?.length ? `Frames · ${r.frames.length}` : 'Blank view'} actions={<span className="small muted">{r.frames?.length ? 'Base renders from the typology · one render per frame' : 'White volume, no furniture'}</span>}>
+        {r.frames?.length > 0 && <div className="sv-pts-row" style={{ marginBottom: 8 }}>{r.frames.map((f) => <span key={f.id} className={'sv-chip' + (r.blank.some((b) => b.name.startsWith(`frame-${f.id}.`)) ? ' w3' : '')}>{f.name}</span>)}</div>}
         <ImageDrop url={roomUrl(p.id, r.id, 'blank')} onDone={reload} hint="Plain white view of the room from the render camera (Rhino, SketchUp or a site photo)." />
         <Thumbs list={r.blank} onOpen={setFull} onRemove={(f) => remove('blank', f)} />
       </Card>
@@ -174,10 +178,10 @@ export function JobRow({ j, onChange, showWhere }) {
   const notify = useNotify(); const [open, setOpen] = useState(false); const [full, setFull] = useState(null)
   const tone = { done: 'good', failed: 'bad', running: 'warn', queued: 'info', cancelled: '' }[j.status]
   const toggle = async () => { if (!open) { try { setFull(await api.get('/api/jobs/' + j.id)) } catch (e) { notify(e.message, 'bad') } } setOpen(!open) }
-  const act = async (a) => { try { if (a === 'delete') await api.del('/api/jobs/' + j.id); else await api.post(`/api/jobs/${j.id}/${a}`); onChange?.(); notify({ rerun: 'Sent to Codex again', cancel: 'Cancelled', delete: 'Job deleted' }[a]) } catch (e) { notify(e.message, 'bad') } }
+  const act = async (a) => { try { if (a === 'delete') await api.del('/api/jobs/' + j.id); else await api.post(`/api/jobs/${j.id}/${a}`); onChange?.(); notify({ rerun: 'Sent to Codex again', cancel: 'Cancelled', run: 'Started: Codex is running this job now', delete: 'Job deleted' }[a]) } catch (e) { notify(e.message, 'bad') } }
   return <div className="job"><div className="check-row" style={{ cursor: 'pointer' }} onClick={toggle}>
     <span><Badge tone={tone}>{j.status}</Badge> <b>{j.label || j.type}</b> <span className="small muted">{showWhere && j.cwd + ' · '}{dt(j.createdAt)}{j.output ? ' → ' + j.output : ''}</span></span>
-    <span className="row gap-s" onClick={(e) => e.stopPropagation()}>{['queued', 'running'].includes(j.status) ? <Button size="sm" variant="ghost" onClick={() => act('cancel')}>Cancel</Button> : <><Button size="sm" variant="ghost" onClick={() => act('rerun')}>Re-run</Button><Button size="sm" variant="ghost" onClick={() => act('delete')}>Delete</Button></>}</span></div>
+    <span className="row gap-s" onClick={(e) => e.stopPropagation()}>{['queued', 'running'].includes(j.status) ? <>{j.status === 'queued' && <Button size="sm" variant="primary" onClick={() => act('run')}>Run</Button>}<Button size="sm" variant="ghost" onClick={() => act('cancel')}>Cancel</Button></> : <><Button size="sm" variant="ghost" onClick={() => act('rerun')}>Re-run</Button><Button size="sm" variant="ghost" onClick={() => act('delete')}>Delete</Button></>}</span></div>
     {open && full && <div className="job-detail">{j.status === 'failed' && <p className="small muted" style={{ marginTop: 0 }}>This record keeps the command it ran with. Re-run makes a new job with the engine's current settings.</p>}<div className="label">Command</div><pre>{full.command || '(not started)'}</pre><div className="label">Prompt</div><pre>{full.prompt}</pre><div className="label">Codex output</div><pre>{full.log || '(nothing yet)'}</pre></div>}
   </div>
 }

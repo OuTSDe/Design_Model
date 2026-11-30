@@ -14,13 +14,24 @@ import Engine from './pages/Engine.jsx'
 import Library from './pages/Library.jsx'
 import Vendors, { Vendor } from './pages/Vendors.jsx'
 import Asset, { NewAsset } from './pages/Asset.jsx'
+import Survey from './pages/Survey.jsx'
+import { MoodBoards, MoodBoard } from './pages/MoodBoards.jsx'
+import References from './pages/References.jsx'
+import Typologies, { Typology, TypologyStyles } from './pages/Typology.jsx'
 
 createRoot(document.getElementById('root')).render(
   <ToastHost><HashRouter><Routes><Route element={<Layout />}>
     <Route index element={<Overview />} />
     <Route path="projects" element={<Projects />} />
     <Route path="projects/:id" element={<Project />} />
+    <Route path="typology" element={<Typologies />} />
+    <Route path="typology/:id" element={<TypologyStyles />} />
+    <Route path="typology/:id/:style" element={<Typology />} />
+    <Route path="moodboards" element={<MoodBoards />} />
+    <Route path="moodboards/:t/:s/:r" element={<MoodBoard />} />
     <Route path="vocabulary" element={<Vocabulary />} />
+    <Route path="survey" element={<Survey />} />
+    <Route path="references" element={<References />} />
     <Route path="jobs" element={<Jobs />} />
     <Route path="engine" element={<Engine />} />
     <Route path="library" element={<Library />} />

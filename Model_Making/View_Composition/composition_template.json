@@ -1,0 +1,62 @@
+{
+  "photo": "sd-NNN",
+  "space": "Living",
+  "file": "Reference_Images/<Space>/<file name>.jpg",
+  "styles": { "1st": "", "2nd": "", "3rd": "" },
+  "view_type": "room | vignette | detail",
+  "image": { "width_px": 0, "height_px": 0, "aspect": "4:5", "orientation": "portrait | landscape | square" },
+  "perspective": {
+    "type": "one-point | two-point | three-point",
+    "vanishing_points": [ { "x": 0.5, "y": 0.5 } ],
+    "horizon_y": 0.5,
+    "horizon_basis": ""
+  },
+  "camera": {
+    "height_mm": 0,
+    "height_basis": "",
+    "pitch_deg": 0,
+    "roll_deg": 0,
+    "vertical_correction": true,
+    "shift_or_crop": false,
+    "lens_mm_35eq": 0,
+    "lens_band": "ultra-wide | wide | natural | editorial | tele",
+    "hfov_deg": 0,
+    "lens_basis": "",
+    "distance_to_subject_mm": 0,
+    "position_in_room": "",
+    "facing": "",
+    "offset_from_axis": ""
+  },
+  "framing": {
+    "subject": "",
+    "subject_position": { "x": 0.5, "y": 0.5 },
+    "composition_rule": [],
+    "layers": { "foreground": "", "midground": "", "background": "" },
+    "edge_crops": "",
+    "visible_share": { "ceiling": 0, "walls": 0, "floor": 0 },
+    "leading_lines": "",
+    "negative_space": "",
+    "balance": ""
+  },
+  "light": {
+    "key_light": "",
+    "quality": "soft | hard",
+    "contrast": "low key | balanced | high key",
+    "colour_temp_k": 0,
+    "time_of_day": "",
+    "depth_of_field": "deep | shallow (f/…)"
+  },
+  "rhino": {
+    "lens": 0,
+    "cam_z": 0,
+    "tgt_z": 0,
+    "two_point_perspective": true,
+    "aspect": "4:5",
+    "render_px": [1600, 2000],
+    "recipe": ""
+  },
+  "fits_frames": [],
+  "confidence": "high | medium | low",
+  "checked": "not yet",
+  "notes": ""
+}

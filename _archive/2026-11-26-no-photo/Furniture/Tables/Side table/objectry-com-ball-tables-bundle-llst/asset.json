@@ -1,0 +1,20 @@
+{
+  "id": "objectry-com-ball-tables-bundle-llst",
+  "category": "furniture/tables/side-table",
+  "vendor_id": "objectry-com",
+  "fields": {
+    "name": "Ball Tables Bundle",
+    "model": "37f4b99e-76b9-4553-acc0-74b856eb6106",
+    "collection": "Table",
+    "price_inr": 53865,
+    "price_unit": "piece",
+    "price_type": "Starting from",
+    "availability": "In stock",
+    "compare_at_inr": 59850,
+    "url": "https://objectry.com/products/ball-tables-bundle",
+    "notes": "A set of 2 side tables that compliment each other with completely matching.\n1U = 2N"
+  },
+  "source": "vendor-site",
+  "createdAt": "2026-11-23T09:08:06.001Z",
+  "updatedAt": "2026-11-23T09:08:06.001Z"
+}

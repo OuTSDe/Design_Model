@@ -1,6 +1,6 @@
 // Asset library: the folder system (Furniture › Seating › Chair …) of every vendor asset, with the theme filter.
 // Pinterest references found for rooms are in the second tab.
-import React, { useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { Page, Card, Seg, Select, Input, Badge, Button, useLoad, useNotify } from '../components/ui.jsx'
 import { api } from '../api.js'
@@ -8,13 +8,16 @@ import { topStyles, inr } from './Project.jsx'
 
 export const priceLine = (a) => (a.price_inr ? `${inr(a.price_inr)}${a.price_unit ? ' / ' + a.price_unit : ''}` : 'Price on request')
 
+// 26 Nov: every asset's 1st, 2nd and 3rd style preference
+export const STYLE_NAMES = { modern: 'Modern', contemporary: 'Contemporary', 'mid-century-modern': 'Mid-Century Modern', traditional: 'Traditional', 'farm-house': 'Farm House', biophilic: 'Biophilic' }
+export const rankLine = (r) => (r || []).map((k, i) => `${['1st', '2nd', '3rd'][i]} ${STYLE_NAMES[k] || k}`).join(' · ')
 export function AssetCard({ a, onClick, style }) {
   return <div className="lib-card" onClick={onClick} style={{ cursor: 'pointer' }}>
-    {a.thumb ? <img src={a.thumb} alt="" className={a.standardised ? 'std' : ''} /> : <div className="lib-ph">No image yet</div>}
+    {a.thumb ? <img src={a.thumb} alt="" loading="lazy" decoding="async" className={a.standardised ? 'std' : ''} /> : <div className="lib-ph">No image yet</div>}
     <div className="lib-body"><div className="row between" style={{ gap: 6 }}><b>{a.name}</b>{a.standardised ? <Badge tone="good">std</Badge> : null}</div>
       <div className="small muted">{a.vendor || 'No vendor'}{a.city ? ' · ' + a.city : ''}</div>
       <div className="small"><b>{priceLine(a)}</b></div>
-      <div className="small muted" style={{ textTransform: 'capitalize' }}>{style ? `${style.replace(/-/g, ' ')} ${Math.round((a.styles[style] || 0) * 100)}` : (a.tagged ? topStyles(a.styles) : 'Not tagged yet')}</div>
+      <div className="small muted" style={{ textTransform: 'capitalize' }}>{a.ranks?.length ? rankLine(a.ranks) : style ? `${style.replace(/-/g, ' ')} ${Math.round((a.styles[style] || 0) * 100)}` : (a.tagged ? topStyles(a.styles) : 'Not rated yet')}</div>
       {a.missing?.length ? <div className="small" style={{ color: 'var(--warn)' }}>Missing: {a.missing.slice(0, 3).join(', ')}{a.missing.length > 3 ? ` +${a.missing.length - 3}` : ''}</div> : null}</div></div>
 }
 
@@ -30,7 +33,7 @@ export default function Library() {
 function Assets() {
   const nav = useNavigate(); const notify = useNotify()
   const T = useLoad('/api/taxonomy'), C = useLoad('/api/assets/counts', 15000), V = useLoad('/api/vocabulary'), VS = useLoad('/api/vendors')
-  const [cat, setCat] = useState(''), [style, setStyle] = useState(''), [vendor, setVendor] = useState(''), [q, setQ] = useState(''), [open, setOpen] = useState({ furniture: true })
+  const [cat, setCat] = useState(''), [style, setStyle] = useState(''), [vendor, setVendor] = useState(''), [q, setQ] = useState(''), [open, setOpen] = useState({ furniture: true }), [first, setFirst] = useState('')
   const qs = new URLSearchParams({ ...(cat && { cat }), ...(style && { style }), ...(vendor && { vendor }), ...(q && { q }) }).toString()
   const L = useLoad('/api/assets?' + qs, 15000)
   const nodes = T.data?.nodes || [], counts = C.data || {}
@@ -42,7 +45,10 @@ function Assets() {
       <span className="tree-name" onClick={() => setCat(cat === n.id ? '' : n.id)}>{n.name}</span><span className="tree-n">{counts[n.id] || ''}</span></div>
       {ch.length > 0 && isOpen && <Tree list={ch} />}</div> })}</div>
   const tagAll = async () => { try { const r = await api.post('/api/assets-codex-all', { kind: 'tag' }); notify(`Codex will tag ${r.queued} asset(s)`) } catch (e) { notify(e.message, 'bad') } }
-  const list = L.data || []
+  const list = (L.data || []).filter((a) => !first || a.ranks?.[0] === first)
+  // 25 Nov: 60 cards at a time (1,600+ products made the page ask for every photo at once)
+  const [shown, setShown] = useState(60)
+  useEffect(() => setShown(60), [cat, style, vendor, q, first])
   return <div className="lib-layout">
     <Card title="Folders" actions={<span className="small muted">{counts.furniture !== undefined || Object.keys(counts).length ? `${Object.entries(counts).filter(([k]) => !k.includes('/')).reduce((s, [, v]) => s + v, 0)} assets` : ''}</span>}>
       <div className={'tree-row' + (!cat ? ' on' : '')}><span className="tree-tw" /><span className="tree-name" onClick={() => setCat('')}>All assets</span></div>
@@ -53,6 +59,7 @@ function Assets() {
       <Card>
         <div className="row gap-s" style={{ flexWrap: 'wrap' }}>
           <div style={{ width: 250 }}><Select value={style} onChange={(e) => setStyle(e.target.value)} placeholder="Theme: all pieces" options={(V.data || []).map((s) => ({ value: s.id, label: `Theme: ${s.name}` }))} /></div>
+          <div style={{ width: 230 }}><Select value={first} onChange={(e) => setFirst(e.target.value)} placeholder="1st preference: any" options={Object.entries(STYLE_NAMES).map(([k, n]) => ({ value: k, label: `1st preference: ${n}` }))} /></div>
           <div style={{ width: 210 }}><Select value={vendor} onChange={(e) => setVendor(e.target.value)} placeholder="All vendors" options={(VS.data || []).map((v) => ({ value: v.id, label: v.name }))} /></div>
           <div style={{ flex: 1, minWidth: 160 }}><Input placeholder="Search name, material, vendor…" value={q} onChange={(e) => setQ(e.target.value)} /></div>
           <Button size="sm" onClick={tagAll} title="Research and tag every asset that has no tags yet">Tag untagged with Codex</Button>
@@ -61,7 +68,8 @@ function Assets() {
         <div className="small muted" style={{ marginTop: 10 }}>{sel ? sel.names.join(' › ') : 'All folders'} · {list.length} asset{list.length === 1 ? '' : 's'}{style ? ` that fit ${V.data?.find((s) => s.id === style)?.name} (score 60 or more)` : ''}</div>
       </Card>
       {!list.length && <div className="empty"><h3>{style ? 'Nothing tagged for this theme here yet' : 'No assets here yet'}</h3>{sel?.leaf ? `Add a ${sel.name.toLowerCase()} with "+ Add", or run "Find vendor products" on a room.` : 'Pick a folder, then the exact kind (e.g. Chair) to add one.'}</div>}
-      <div className="lib-grid">{list.map((a) => <AssetCard key={a.id} a={a} style={style} onClick={() => nav('/library/asset/' + encodeURIComponent(a.id))} />)}</div>
+      <div className="lib-grid">{list.slice(0, shown).map((a) => <AssetCard key={a.id} a={a} style={style} onClick={() => nav('/library/asset/' + encodeURIComponent(a.id))} />)}</div>
+      {list.length > shown && <div style={{ textAlign: 'center', margin: '16px 0' }}><Button onClick={() => setShown(shown + 60)}>Show more ({list.length - shown} left)</Button></div>}
     </div>
   </div>
 }

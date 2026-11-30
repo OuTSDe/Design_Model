@@ -1,0 +1,97 @@
+{
+  "photo": "sd-001",
+  "space": "Living",
+  "file": "Reference_Images/Living/sd-001 - 1st Mid-Century Modern - 2nd Modern - 3rd Contemporary.jpg",
+  "styles": {
+    "1st": "Mid-Century Modern",
+    "2nd": "Modern",
+    "3rd": "Contemporary"
+  },
+  "view_type": "room",
+  "image": {
+    "width_px": 736,
+    "height_px": 912,
+    "aspect": "4:5",
+    "orientation": "portrait"
+  },
+  "perspective": {
+    "type": "one-point",
+    "vanishing_points": [
+      {
+        "x": 0.6,
+        "y": 0.54
+      }
+    ],
+    "horizon_y": 0.54,
+    "horizon_basis": "Back-wall joinery lines stay horizontal; the bar counter top reads as a thin edge at y≈0.54, its surface not visible, so the horizon sits at the counter top."
+  },
+  "camera": {
+    "height_mm": 1050,
+    "height_basis": "Horizon at the top of the stone bar counter (~1000–1100); armchair seats and the coffee table are seen from above.",
+    "pitch_deg": 0,
+    "roll_deg": 0,
+    "vertical_correction": true,
+    "shift_or_crop": false,
+    "lens_mm_35eq": 40,
+    "lens_band": "editorial",
+    "hfov_deg": 33,
+    "lens_basis": "Flat, compressed depth: the joinery wall feels close behind the chairs; about 4.5–5 m of wall width in frame at ~5 m distance.",
+    "distance_to_subject_mm": 5000,
+    "position_in_room": "Behind the coffee table, in the living, looking across into the open kitchen",
+    "facing": "Kitchen joinery wall and bar counter, square on",
+    "offset_from_axis": "Slightly right of the joinery's centre; the door on the left is included"
+  },
+  "framing": {
+    "subject": "Paper lamp on the stone counter, above the black leather armchairs",
+    "subject_position": {
+      "x": 0.45,
+      "y": 0.47
+    },
+    "composition_rule": [
+      "frame within frame",
+      "horizontal banding"
+    ],
+    "layers": {
+      "foreground": "Burl coffee table with vase and books, cut by the bottom and right edges",
+      "midground": "Pair of black leather LC-type armchairs",
+      "background": "Wood-veneer kitchen joinery, stone counter and full-height door"
+    },
+    "edge_crops": "Right armchair cut by the right edge; coffee table cut at the bottom; ceiling strip at the top",
+    "visible_share": {
+      "ceiling": 0.1,
+      "walls": 0.62,
+      "floor": 0.28
+    },
+    "leading_lines": "Strong horizontals: cabinet line, backsplash light strip, counter top",
+    "negative_space": "The dark ceiling strip and the flat cabinet faces",
+    "balance": "Weight low and centre-right (the chairs); the lamp is the bright accent"
+  },
+  "light": {
+    "key_light": "Warm under-cabinet strip and soft daylight from the right, out of frame",
+    "quality": "soft",
+    "contrast": "low key",
+    "colour_temp_k": 3000,
+    "time_of_day": "evening / dusk",
+    "depth_of_field": "deep (f/8)"
+  },
+  "rhino": {
+    "lens": 40,
+    "cam_z": 1050,
+    "tgt_z": 1050,
+    "two_point_perspective": true,
+    "aspect": "4:5",
+    "render_px": [
+      1600,
+      2000
+    ],
+    "recipe": "Stand ~5 m from the kitchen joinery, behind the coffee table, camera at counter height (1050), level, 40 mm, portrait 4:5."
+  },
+  "fits_frames": [
+    "Living · Towards the entrance",
+    "Family lounge · Main view",
+    "Kitchen · Main view (open kitchen seen from the living)"
+  ],
+  "confidence": "medium",
+  "checked": "not yet",
+  "notes": "A view from living into an open kitchen; it only fits typologies where the kitchen opens to the living."
+}

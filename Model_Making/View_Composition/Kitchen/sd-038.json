@@ -1,0 +1,77 @@
+{
+  "photo": "sd-038",
+  "space": "Kitchen",
+  "file": "Style_Data/Industrial/image_038/image_038.jpg",
+  "styles": {
+    "1st": "Industrial",
+    "2nd": "Modern",
+    "3rd": "Contemporary"
+  },
+  "view_type": "room",
+  "image": {
+    "width_px": 946,
+    "height_px": 1183,
+    "aspect": "4:5",
+    "orientation": "portrait"
+  },
+  "perspective": {
+    "type": "one-point",
+    "vanishing_points": [
+      {
+        "x": 0.5,
+        "y": 0.5
+      }
+    ],
+    "horizon_y": 0.5,
+    "horizon_basis": "horizon read on the contact sheet against the ¼-½-¾ ticks, from where receding floor/ceiling/counter lines converge"
+  },
+  "camera": {
+    "height_mm": 1250,
+    "height_basis": "horizon at y≈0.50 read against known heights (counter 900, sofa back 800, table 750, door head 2100)",
+    "pitch_deg": 0.0,
+    "roll_deg": 0,
+    "vertical_correction": true,
+    "shift_or_crop": false,
+    "lens_mm_35eq": 28.0,
+    "lens_band": "natural",
+    "hfov_deg": 46.4,
+    "lens_basis": "visual band (stretch of corners, depth compression) per INSTRUCTIONS step 5",
+    "distance_to_subject_mm": 5000,
+    "position_in_room": "from living",
+    "facing": "from living, on axis, square on to kitchen and dining",
+    "offset_from_axis": "on axis"
+  },
+  "framing": {
+    "subject": "from living, on axis, square on to kitchen and dining",
+    "subject_position": null,
+    "composition_rule": [
+      "centred symmetry",
+      "leading lines"
+    ],
+    "layers": null,
+    "edge_crops": null,
+    "visible_share": null,
+    "leading_lines": "yes",
+    "negative_space": null,
+    "balance": null
+  },
+  "light": null,
+  "rhino": {
+    "lens": 28.0,
+    "cam_z": 1250,
+    "tgt_z": 1250,
+    "two_point_perspective": true,
+    "aspect": "4:5",
+    "render_px": [
+      1600,
+      2000
+    ],
+    "recipe": "From living, on axis, square on to kitchen and dining; camera 1250 mm, level, 28 mm, portrait 4:5."
+  },
+  "fits_frames": [
+    "Kitchen · Main view"
+  ],
+  "confidence": "medium",
+  "checked": "not yet",
+  "notes": "Read from the Style_Data contact sheet (27 Nov 2026). Distance is a typical value for the view type; light, layers and crops were not recorded in this pass."
+}

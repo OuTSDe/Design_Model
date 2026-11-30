@@ -1,0 +1,97 @@
+{
+  "photo": "sd-027",
+  "space": "Living",
+  "file": "Reference_Images/Living/sd-027 - 1st Traditional - 2nd Mid-Century Modern - 3rd Contemporary.jpg",
+  "styles": {
+    "1st": "Traditional",
+    "2nd": "Mid-Century Modern",
+    "3rd": "Contemporary"
+  },
+  "view_type": "vignette",
+  "image": {
+    "width_px": 1200,
+    "height_px": 1483,
+    "aspect": "4:5",
+    "orientation": "portrait"
+  },
+  "perspective": {
+    "type": "one-point",
+    "vanishing_points": [
+      {
+        "x": 0.55,
+        "y": 0.33
+      }
+    ],
+    "horizon_y": 0.33,
+    "horizon_basis": "In the second row of niches, both the top and bottom inner faces are barely visible; above it the niche ceilings show, below it the shelf tops show."
+  },
+  "camera": {
+    "height_mm": 1350,
+    "height_basis": "Horizon through the second niche row; the dining table top (~750) is well below it and seen slightly from above.",
+    "pitch_deg": 0,
+    "roll_deg": 0,
+    "vertical_correction": true,
+    "shift_or_crop": true,
+    "lens_mm_35eq": 50,
+    "lens_band": "editorial",
+    "hfov_deg": 27,
+    "lens_basis": "Strong flattening; about 3 niche bays (~2.4 m) span the frame at ~3.5 m distance.",
+    "distance_to_subject_mm": 3500,
+    "position_in_room": "Beyond the dining table, looking at the display wall",
+    "facing": "Coffered timber display wall, square on",
+    "offset_from_axis": "On the wall's bay grid; a column of niches is centred"
+  },
+  "framing": {
+    "subject": "Clay sculpture on the right third, against the niche grid",
+    "subject_position": {
+      "x": 0.86,
+      "y": 0.5
+    },
+    "composition_rule": [
+      "rule of thirds",
+      "pattern / grid",
+      "layered depth"
+    ],
+    "layers": {
+      "foreground": "Burl dining table edge and timber chairs, cut on the left and bottom",
+      "midground": "Tall clay sculpture",
+      "background": "Coffered niche wall with ceramics and dentil cornice"
+    },
+    "edge_crops": "Table and a chair cut by the left edge; the wall continues past both sides; cornice and a strip of the timber ceiling at the top",
+    "visible_share": {
+      "ceiling": 0.03,
+      "walls": 0.72,
+      "floor": 0.25
+    },
+    "leading_lines": "The niche grid, with its bevels pointing to the vanishing point",
+    "negative_space": "Little; the frame is filled with pattern",
+    "balance": "The sculpture on the right balances the table on the left"
+  },
+  "light": {
+    "key_light": "Soft daylight from the left, out of frame",
+    "quality": "soft",
+    "contrast": "balanced",
+    "colour_temp_k": 3800,
+    "time_of_day": "day",
+    "depth_of_field": "deep (f/8–11)"
+  },
+  "rhino": {
+    "lens": 50,
+    "cam_z": 1350,
+    "tgt_z": 1350,
+    "two_point_perspective": true,
+    "aspect": "4:5",
+    "render_px": [
+      1600,
+      2000
+    ],
+    "recipe": "Stand ~3.5 m from the feature or display wall, past the dining table, camera at 1350, level, 50 mm, portrait 4:5; keep the table in the near left corner."
+  },
+  "fits_frames": [
+    "Dining · Main view",
+    "Living · Towards the entrance"
+  ],
+  "confidence": "medium",
+  "checked": "not yet",
+  "notes": "A dining/display-wall vignette filed under Living. It is better used for a feature-wall frame than for a whole-room frame."
+}

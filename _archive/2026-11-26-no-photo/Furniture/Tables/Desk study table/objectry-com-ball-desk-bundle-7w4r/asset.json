@@ -1,0 +1,20 @@
+{
+  "id": "objectry-com-ball-desk-bundle-7w4r",
+  "category": "furniture/tables/desk",
+  "vendor_id": "objectry-com",
+  "fields": {
+    "name": "Ball Desk Bundle",
+    "model": "bd30f598-9a9e-494c-b2db-8a18dd09a9d5",
+    "collection": "Pen Stand",
+    "price_inr": 9675,
+    "price_unit": "piece",
+    "price_type": "Starting from",
+    "availability": "In stock",
+    "compare_at_inr": 10750,
+    "url": "https://objectry.com/products/ball-desk-bundle",
+    "notes": "A set of solid wood accessories that present themselves as sculptures on your desk. Muted yet distinctive, these products are useful, and are unmissable on a work station. Ideal for someone who likes a table that holds character on its done."
+  },
+  "source": "vendor-site",
+  "createdAt": "2026-11-23T09:08:08.982Z",
+  "updatedAt": "2026-11-23T09:08:08.982Z"
+}

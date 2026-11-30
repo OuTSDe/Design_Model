@@ -1,0 +1,59 @@
+{
+  "id": "objectry-com-semi-dining-chair-1qs1",
+  "category": "furniture/seating/chair",
+  "vendor_id": "objectry-com",
+  "fields": {
+    "name": "Semi Dining Chair",
+    "model": "MSDSDC11",
+    "collection": "Chair",
+    "price_inr": 22500,
+    "price_unit": "piece",
+    "price_type": "MRP",
+    "availability": "In stock",
+    "url": "https://objectry.com/products/semi-dining-chair",
+    "notes": "A sleek yet snug dining chair that holds style and comfort together. Our Semi Chair is a chic dining chair that sits elegantly with any design of dining table. Its sleekness allows it to be narrower and fit in another chair, should you need to add it. \nOnly for indoor use.\nNo. of items: 1U = 1N"
+  },
+  "source": "vendor-site",
+  "createdAt": "2026-11-23T09:08:02.603Z",
+  "updatedAt": "2026-11-23T09:17:47.652Z",
+  "ai": {
+    "styles": {
+      "modern": 0.62,
+      "contemporary": 0.72,
+      "mid-century-modern": 0.62,
+      "traditional": 0.18,
+      "farm-house": 0.42,
+      "biophilic": 0.55
+    },
+    "best_styles": [
+      "contemporary",
+      "mid-century-modern",
+      "modern"
+    ],
+    "not_for": [],
+    "rooms": [
+      "dining",
+      "kitchen"
+    ],
+    "colours": [
+      "#70452E",
+      "#252321",
+      "#C7B49A"
+    ],
+    "materials": [
+      "solid wood",
+      "upholstery"
+    ],
+    "keywords": [
+      "minimal",
+      "crafted",
+      "Indian design",
+      "seating",
+      "sculptural"
+    ],
+    "description": "Semi Dining Chair combines solid wood with a crafted silhouette for a tactile, considered interior.",
+    "fields_found": {},
+    "taggedAt": "2026-11-23T09:17:47.649Z",
+    "job": "JMWT1RKESA5"
+  }
+}

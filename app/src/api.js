@@ -11,7 +11,7 @@ export function connect(engine, key) { try { localStorage.setItem('de.engine', (
   try { document.cookie = 'de_k=' + encodeURIComponent((key || '').trim()) + '; path=/; max-age=' + (key ? 31536000 : 0) + '; samesite=lax' } catch { /* */ } location.reload() }
 const withKey = (u) => (KEY ? u + (u.includes('?') ? '&' : '?') + 'k=' + encodeURIComponent(KEY) : u)
 // engine answers contain '/files/…' links; point them at the engine and add the key
-export const fix = (v) => typeof v === 'string' ? (v.startsWith('/files/') ? withKey(ENGINE + v) : v) : Array.isArray(v) ? v.map(fix) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, fix(x)])) : v
+export const fix = (v) => typeof v === 'string' ? (v.startsWith('/files/') || v.startsWith('/thumb/') ? withKey(ENGINE + v) : v) : Array.isArray(v) ? v.map(fix) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, fix(x)])) : v
 export const engineUrl = (u) => (u.startsWith('/') ? ENGINE + u : u)
 export const headers = (h = {}) => (KEY ? { ...h, 'x-engine-key': KEY } : h)
 export class NeedKey extends Error {}

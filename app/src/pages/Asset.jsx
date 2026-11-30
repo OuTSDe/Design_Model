@@ -2,6 +2,7 @@
 // the Codex-standardised image side by side, all the data fields of its kind, price, vendor, and the theme tags.
 // /library/new?cat=furniture/seating/chair&vendor=x creates one with the same form.
 import React, { useEffect, useState } from 'react'
+import { STYLE_NAMES } from './Library.jsx'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { Page, Card, Button, Badge, Field, Input, Textarea, Select, useLoad, useNotify, dt } from '../components/ui.jsx'
 import { api } from '../api.js'
@@ -40,7 +41,7 @@ export default function Asset() {
   const { id } = useParams(); const aid = decodeURIComponent(id); const notify = useNotify(); const nav = useNavigate()
   const A = useLoad('/api/assets/' + encodeURIComponent(aid)), VS = useLoad('/api/vendors'), V = useLoad('/api/vocabulary')
   const J = useLoad('/api/jobs', 4000)
-  const [vals, setVals] = useState(null), [vendor, setVendor] = useState(''), [full, setFull] = useState(null), [busySlot, setBusySlot] = useState('')
+  const [vals, setVals] = useState(null), [vendor, setVendor] = useState(''), [full, setFull] = useState(null), [busySlot, setBusySlot] = useState(''), [views, setViews] = useState(false)
   const a = A.data
   useEffect(() => { if (a) { setVals(a.fields); setVendor(a.vendor_id || '') } }, [a?.id, a?.updatedAt]) // eslint-disable-line
   const jobs = (J.data || []).filter((j) => j.assetId === aid)
@@ -58,9 +59,15 @@ export default function Asset() {
   const haveOriginals = a.slots.some((s) => s.original)
   return <Page back="/library" title={a.name} subtitle={`${a.categoryNames.join(' › ')} · ${a.vendor || 'no vendor'}${a.city ? ' · ' + a.city : ''} · ${a.price_inr ? inr(a.price_inr) + (a.price_unit ? ' / ' + a.price_unit : '') : 'price on request'}`}
     actions={<><Button disabled={!!active} onClick={() => codex('tag')}>Research and tag</Button><Button disabled={!!active || !haveOriginals} onClick={() => codex('standardise')}>Standardise images</Button><Button variant="primary" disabled={!!active || !haveOriginals} onClick={() => codex('both')}>{active ? 'Codex is working…' : 'Both with Codex'}</Button></>}>
-    {a.missing?.length > 0 && <div className="note">Still missing from the vendor: <b>{a.missing.join(', ')}</b>.</div>}
+    {a.missing?.length > 0 && <div className="note">Not stated by the vendor: <b>{a.missing.join(', ')}</b>.</div>}
 
-    <Card title="Images" actions={<span className="small muted">Left: what the vendor sent · right: standardised by Codex</span>}>
+    <Card title={`Photos · ${a.photos?.length || 0}`} actions={<span className="small muted">As the vendor shows them on their site</span>}>
+      {a.photos?.length ? <div className="as-photos">{a.photos.map((p) => <img key={p.name} src={p.url} alt="" loading="lazy" onClick={() => setFull(p.url)} title={p.name} />)}</div>
+        : <p className="small muted" style={{ margin: 0 }}>No photo yet.{a.fields?.url ? ' Collect the vendor again (Vendors page) to fetch them.' : ''}</p>}
+      {a.fields?.url && <p className="small" style={{ marginBottom: 0 }}><a href={a.fields.url} target="_blank" rel="noreferrer">Open the product on the vendor's site</a></p>}
+      <a className="small" style={{ cursor: 'pointer', display: 'inline-block', marginTop: 10 }} onClick={() => setViews(!views)}>{views ? 'Hide' : 'Add or replace photos by view (optional)'}</a>
+    </Card>
+    {views && <Card title="Photos by view (optional)" actions={<span className="small muted">Left: original · right: standardised by Codex</span>}>
       <div className="slots">{a.slots.map((s) => <div key={s.key} className="slot">
         <div className="row between"><b>{s.label}{s.required ? ' *' : ''}</b>{s.standard ? <Badge tone="good">standard</Badge> : s.original ? <Badge>original</Badge> : <Badge tone={s.required ? 'warn' : ''}>{s.required ? 'needed' : 'optional'}</Badge>}</div>
         <div className="small muted slot-hint">{s.hint}</div>
@@ -68,8 +75,8 @@ export default function Asset() {
           <SlotImage url={s.original} label="Original" busy={busySlot === s.key} onFiles={(f, u) => upload(s.key, f, u)} onOpen={setFull} onRemove={() => remove(s.key)} />
           <SlotImage url={s.standard} label="Standard" busy={busySlot === s.key + 'std'} onFiles={(f, u) => upload(s.key, f, u, 'std')} onOpen={setFull} onRemove={() => remove(s.key, 'std')} />
         </div></div>)}</div>
-      {a.extra?.length > 0 && <><div className="label" style={{ marginTop: 14 }}>Other files</div><div className="thumbs">{a.extra.map((x) => <div key={x.kind + x.name} className="thumb" title={x.name}><img src={x.url} alt="" onClick={() => setFull(x.url)} /><div className="thumb-cap">{x.kind === 'std' ? 'std · ' : ''}{x.name}</div></div>)}</div></>}
-    </Card>
+      {false && a.extra?.length > 0 && <><div className="label" style={{ marginTop: 14 }}>Other files</div><div className="thumbs">{a.extra.map((x) => <div key={x.kind + x.name} className="thumb" title={x.name}><img src={x.url} alt="" onClick={() => setFull(x.url)} /><div className="thumb-cap">{x.kind === 'std' ? 'std · ' : ''}{x.name}</div></div>)}</div></>}
+    </Card>}
 
     <div className="split">
       <Card title="Data" actions={<Button variant="primary" size="sm" onClick={save}>Save</Button>}>
@@ -77,10 +84,19 @@ export default function Asset() {
         <div className="grid g2" style={{ marginBottom: 0, marginTop: 12 }}>{(a.node?.fields || []).map((f) => <Field key={f.key} label={fieldLabel(f)}><FieldInput f={f} value={vals[f.key]} onChange={(v) => setVals({ ...vals, [f.key]: v })} /></Field>)}</div>
         <p className="hint" style={{ marginTop: 10 }}>Folder: <span className="mono">{a.folder}</span>{a.source === 'codex' ? ' · found by Codex' : ''}</p>
       </Card>
+      <Card title="Style preference" actions={<span className="small muted">{a.ranksBy === 'team' ? 'Set by the team' : a.ranksBy === 'codex' ? 'Set by Codex (from the team\'s reference photos)' : a.ranksBy === 'scores' ? 'From the style scores' : 'Not rated yet'}</span>}>
+        <div className="row gap-s" style={{ flexWrap: 'wrap' }}>{[0, 1, 2].map((i) => <div key={i} style={{ width: 200 }}><div className="label">{['1st', '2nd', '3rd'][i]} preference</div>
+          <Select value={a.ranks?.[i] || ''} placeholder="—" options={Object.entries(STYLE_NAMES).map(([k, n]) => ({ value: k, label: n }))} onChange={async (e) => { const r = [...(a.ranks || [])]; r[i] = e.target.value; const clean = [...new Set(r.filter(Boolean))]
+            try { await api.put('/api/assets/' + encodeURIComponent(aid) + '/ranks', { ranks: clean }); A.reload(); notify('Style preference saved') } catch (er) { notify(er.message, 'bad') } }} /></div>)}
+          {a.ranksBy === 'team' && <Button size="sm" variant="ghost" onClick={async () => { await api.put('/api/assets/' + encodeURIComponent(aid) + '/ranks', { ranks: [] }); A.reload(); notify('Back to Codex\'s preference') }}>Use Codex's preference</Button>}</div>
+      </Card>
       <Card title="Where it can be used" actions={a.ai?.taggedAt ? <span className="small muted">Tagged {dt(a.ai.taggedAt)}</span> : null}>
         {!a.ai ? <div className="empty" style={{ padding: 20 }}>Not tagged yet. "Research and tag" makes Codex study this piece and score it for every Accord theme.</div> : <>
           {a.ai.description && <p style={{ marginTop: 0 }}>{a.ai.description}</p>}
           <div className="scores">{scores.map(([k, v]) => <div key={k} className={'score' + (v >= 0.6 ? ' fit' : '')}><span>{styleName(k)}</span><span className="bar"><i style={{ width: `${Math.round(v * 100)}%` }} /></span><span className="mono small">{Math.round(v * 100)}</span></div>)}</div>
+          {(a.ai.best_styles?.length > 0 || a.ai.not_for?.length > 0) && <p className="small" style={{ margin: '10px 0 0' }}>{a.ai.best_styles?.length > 0 && <>Best with <b>{a.ai.best_styles.map(styleName).join(', ')}</b>. </>}{a.ai.not_for?.length > 0 && <>Not for {a.ai.not_for.map(styleName).join(', ')}.</>}</p>}
+          {a.ai.contexts?.length > 0 && <div style={{ marginTop: 10 }}><div className="label">Where a designer would use it</div><ul className="small" style={{ margin: '4px 0 0', paddingLeft: 18 }}>{a.ai.contexts.map((c) => <li key={c}>{c}</li>)}</ul></div>}
+          {a.ai.tagVersion >= 2 ? <p className="small muted" style={{ margin: '6px 0 0' }}>Rated next to the team's own reference photos of each style.</p> : <p className="small muted" style={{ margin: '6px 0 0' }}>Rated before the team's reference photos were used; a new rating is on its way.</p>}
           {a.ai.why && <div style={{ marginTop: 10 }}>{Object.entries(a.ai.why).map(([k, w]) => <div key={k} className="small"><b>{styleName(k)}:</b> {w}</div>)}</div>}
           <div className="small muted" style={{ marginTop: 10 }}>{[a.ai.rooms?.length && 'Rooms: ' + a.ai.rooms.join(', '), a.ai.materials?.length && 'Materials: ' + a.ai.materials.join(', '), a.ai.craft && 'Craft: ' + a.ai.craft, a.ai.scale && 'Scale: ' + a.ai.scale, a.ai.category2_shared && 'Shared across Category 2 styles'].filter(Boolean).join(' · ')}</div>
           {a.ai.pairs_with?.length > 0 && <div className="small muted">Pairs with: {a.ai.pairs_with.join(', ')}</div>}

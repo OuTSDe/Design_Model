@@ -1,0 +1,71 @@
+{
+  "photo": "sd-201",
+  "space": "Kitchen",
+  "file": "Style_Data/Mid-Century Modern/image_201/image_201.jpg",
+  "styles": {
+    "1st": "Mid-Century Modern",
+    "2nd": "",
+    "3rd": ""
+  },
+  "view_type": "room",
+  "image": {
+    "width_px": 735,
+    "height_px": 913,
+    "aspect": "4:5",
+    "orientation": "portrait"
+  },
+  "perspective": {
+    "type": "two-point",
+    "vanishing_points": null,
+    "horizon_y": 0.62,
+    "horizon_basis": "horizon read on the contact sheet against the ¼-½-¾ ticks, from where receding floor/ceiling/counter lines converge"
+  },
+  "camera": {
+    "height_mm": 1050,
+    "height_basis": "horizon at y≈0.62 read against known heights (counter 900, sofa back 800, table 750, door head 2100)",
+    "pitch_deg": 0.0,
+    "roll_deg": 0,
+    "vertical_correction": true,
+    "shift_or_crop": false,
+    "lens_mm_35eq": 28.0,
+    "lens_band": "natural",
+    "hfov_deg": 46.4,
+    "lens_basis": "visual band (stretch of corners, depth compression) per INSTRUCTIONS step 5",
+    "distance_to_subject_mm": 4500,
+    "position_in_room": "oblique into kitchen corner by window",
+    "facing": "oblique into kitchen corner by window",
+    "offset_from_axis": "oblique"
+  },
+  "framing": {
+    "subject": "oblique into kitchen corner by window",
+    "subject_position": null,
+    "composition_rule": [
+      "diagonal"
+    ],
+    "layers": null,
+    "edge_crops": null,
+    "visible_share": null,
+    "leading_lines": null,
+    "negative_space": null,
+    "balance": null
+  },
+  "light": null,
+  "rhino": {
+    "lens": 28.0,
+    "cam_z": 1050,
+    "tgt_z": 1050,
+    "two_point_perspective": true,
+    "aspect": "4:5",
+    "render_px": [
+      1600,
+      2000
+    ],
+    "recipe": "Oblique into kitchen corner by window; camera 1050 mm, level, 28 mm, portrait 4:5."
+  },
+  "fits_frames": [
+    "Kitchen · Main view"
+  ],
+  "confidence": "medium",
+  "checked": "not yet",
+  "notes": "Read from the Style_Data contact sheet (27 Nov 2026). Distance is a typical value for the view type; light, layers and crops were not recorded in this pass."
+}

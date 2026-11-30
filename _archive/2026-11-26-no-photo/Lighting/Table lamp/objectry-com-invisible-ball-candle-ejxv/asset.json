@@ -1,0 +1,59 @@
+{
+  "id": "objectry-com-invisible-ball-candle-ejxv",
+  "category": "lighting/table-lamp",
+  "vendor_id": "objectry-com",
+  "fields": {
+    "name": "Invisible Ball candle",
+    "model": "CCMGBL13",
+    "collection": "Candle",
+    "price_inr": 1650,
+    "price_unit": "piece",
+    "price_type": "MRP",
+    "availability": "In stock",
+    "url": "https://objectry.com/products/invisible-ball-mug-copy",
+    "notes": "Our playful Ball Mug is now transparent! With a soft round wooden ball, works best for solo coffee and tea breaks.\nNo. of items: 1U = 1N"
+  },
+  "source": "vendor-site",
+  "createdAt": "2026-11-23T09:08:05.689Z",
+  "updatedAt": "2026-11-23T09:23:59.937Z",
+  "ai": {
+    "styles": {
+      "modern": 0.62,
+      "contemporary": 0.76,
+      "mid-century-modern": 0.72,
+      "traditional": 0.44,
+      "farm-house": 0.61,
+      "biophilic": 0.42
+    },
+    "best_styles": [
+      "contemporary",
+      "mid-century-modern",
+      "modern"
+    ],
+    "not_for": [],
+    "rooms": [
+      "living",
+      "dining",
+      "bedroom",
+      "powder"
+    ],
+    "colours": [
+      "#F0E8DC",
+      "#3A3632",
+      "#8A5738"
+    ],
+    "materials": [
+      "wax"
+    ],
+    "keywords": [
+      "wax",
+      "candlelight",
+      "sculptural",
+      "decorative"
+    ],
+    "description": "Invisible Ball candle creates a playful candlelit accent for a shelf, table or bedside vignette.",
+    "fields_found": {},
+    "taggedAt": "2026-11-23T09:23:59.927Z",
+    "job": "JMWT1RL0VQD"
+  }
+}

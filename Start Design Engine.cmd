@@ -18,6 +18,7 @@ if %ERRORLEVEL% GEQ 8 (echo Could not copy the app folder. & pause & exit /b 1)
 set "DESIGN_MODEL=%DM%"
 cd /d "%LOCAL%"
 echo Projects are saved in "%DESIGN_MODEL%"
+echo When the engine is ready, Accord opens in your browser (Accord Design, with the Design Engine inside it).
 echo.
 call npm run dev
 pause

@@ -23,3 +23,25 @@ app/accord-design-engine@*
 .DS_Store
 Thumbs.db
 desktop.ini
+# the server's access key, wherever it is saved
+Access_Key.txt
+access-key.txt
+# the style photo pool (reference photos; read by the engine from the Drive)
+Style_Data/
+# 30 Nov: more client, vendor and image data that lives only in Google Drive
+_archive/
+_review/
+Reference_Images/
+Moodboards/
+Typologies/*/
+# Model_Making: the project CAD, Rhino models and captured views stay out; scripts, READMEs and lists go in
+*.dwg
+*.dwl
+*.dwl2
+*.bak
+*.3dm
+*.3dmbak
+Model_Making/CAD_File/
+Model_Making/Typology_View/
+Model_Making/Rhino_Modeling/_work/
+__pycache__/

@@ -1,0 +1,82 @@
+{
+  "photo": "sd-119",
+  "space": "Living",
+  "file": "Style_Data/Modern/image_119/image_119.jpg",
+  "styles": {
+    "1st": "Modern",
+    "2nd": "Mid-Century Modern",
+    "3rd": "Contemporary"
+  },
+  "view_type": "room",
+  "image": {
+    "width_px": 736,
+    "height_px": 1308,
+    "aspect": "9:16",
+    "orientation": "portrait"
+  },
+  "perspective": {
+    "type": "one-point",
+    "vanishing_points": [
+      {
+        "x": 0.5,
+        "y": 0.6
+      }
+    ],
+    "horizon_y": 0.6,
+    "horizon_basis": "horizon read on the contact sheet against the ¼-½-¾ ticks, from where receding floor/ceiling/counter lines converge"
+  },
+  "camera": {
+    "height_mm": 1250,
+    "height_basis": "horizon at y≈0.60 read against known heights (counter 900, sofa back 800, table 750, door head 2100)",
+    "pitch_deg": -5.0,
+    "roll_deg": 0,
+    "vertical_correction": true,
+    "shift_or_crop": false,
+    "lens_mm_35eq": 20.0,
+    "lens_band": "wide",
+    "hfov_deg": 61.9,
+    "lens_basis": "visual band (stretch of corners, depth compression) per INSTRUCTIONS step 5",
+    "distance_to_subject_mm": 5000,
+    "position_in_room": "elevated",
+    "facing": "elevated, on axis, square on into double-height living",
+    "offset_from_axis": "on axis"
+  },
+  "framing": {
+    "subject": "elevated, on axis, square on into double-height living",
+    "subject_position": null,
+    "composition_rule": [
+      "centred symmetry",
+      "depth"
+    ],
+    "layers": null,
+    "edge_crops": null,
+    "visible_share": null,
+    "leading_lines": null,
+    "negative_space": null,
+    "balance": null
+  },
+  "light": null,
+  "rhino": {
+    "lens": 20.0,
+    "cam_z": 1250,
+    "tgt_z": 813,
+    "two_point_perspective": true,
+    "aspect": "9:16",
+    "render_px": [
+      1350,
+      2400
+    ],
+    "recipe": "Elevated, on axis, square on into double-height living; camera 1250 mm, tilted -5°, 20 mm, portrait 9:16."
+  },
+  "fits_frames": [
+    "Living · Towards the windows",
+    "Living · Towards the entrance",
+    "Living · View 3",
+    "Family lounge · Main view",
+    "Family lounge · Towards the windows",
+    "Upper lounge · Main view"
+  ],
+  "confidence": "medium",
+  "checked": "not yet",
+  "notes": "Read from the Style_Data contact sheet (27 Nov 2026). Distance is a typical value for the view type; light, layers and crops were not recorded in this pass."
+}

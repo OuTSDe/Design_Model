@@ -1,0 +1,62 @@
+{
+  "id": "objectry-com-step-console-5xp9",
+  "category": "furniture/tables/console",
+  "vendor_id": "objectry-com",
+  "fields": {
+    "name": "Step Console",
+    "model": "EWSTSC12",
+    "collection": "Console",
+    "price_inr": 153500,
+    "price_unit": "piece",
+    "price_type": "MRP",
+    "availability": "In stock",
+    "url": "https://objectry.com/products/step-console",
+    "notes": "Step Console is a sleek addition to a modern space. Its neutral color seamlessly blend in while its pixelation-inspired steps that have been carved and  evoke the geometric optical illusion, offering a unique focal point for a room.\nNo. of items: 1U = 1N"
+  },
+  "source": "vendor-site",
+  "createdAt": "2026-11-23T09:08:18.269Z",
+  "updatedAt": "2026-11-23T09:19:59.160Z",
+  "ai": {
+    "styles": {
+      "modern": 0.84,
+      "contemporary": 0.84,
+      "mid-century-modern": 0.46,
+      "traditional": 0.18,
+      "farm-house": 0.22,
+      "biophilic": 0.38
+    },
+    "best_styles": [
+      "modern",
+      "contemporary"
+    ],
+    "not_for": [
+      "farm-house",
+      "traditional"
+    ],
+    "rooms": [
+      "living",
+      "dining",
+      "passage"
+    ],
+    "colours": [
+      "#292725",
+      "#55483E",
+      "#A98C6C"
+    ],
+    "materials": [
+      "wood",
+      "metal"
+    ],
+    "keywords": [
+      "modular",
+      "stepped",
+      "cabinet",
+      "geometric",
+      "dark finish"
+    ],
+    "description": "A sculptural console with a warm, contemporary profile and considered material presence.",
+    "fields_found": {},
+    "taggedAt": "2026-11-23T09:19:59.156Z",
+    "job": "JMWT1RK0RY9"
+  }
+}

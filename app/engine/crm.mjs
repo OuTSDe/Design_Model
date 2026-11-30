@@ -38,6 +38,14 @@ export function createCrm(ctx) {
   const SITE = path.join(ROOT, 'CRM_Application', 'site')
   let db = readJson(DBF, null)
   const sessions = new Map(Object.entries(readJson(SESSF, {})))   // token → { id, at }
+  // people who test the copy but are not in the CRM's starting team: made on every start if missing (first sign-in: Accord2026)
+  const TEST_USERS = [{ id: 'T-09', name: 'Sanath', team: 'Management', role: 'Researcher, OuTSDe', designation: 'Researcher', appRole: 'admin', active: 'Yes' }]
+  function ensureTestUsers() { if (!db || !Array.isArray(db.users) || !db.users.length) return
+    let added = 0; TEST_USERS.forEach((t) => { const uname = t.name.toLowerCase().replace(/[^a-z]/g, '')
+      if (db.users.some((u) => String(u.username || '').toLowerCase() === uname)) return
+      const id = db.users.some((u) => u.id === t.id) ? 'T-' + String(Math.max(0, ...db.users.map((u) => Number(String(u.id).replace(/\D/g, '')) || 0)) + 1).padStart(2, '0') : t.id
+      db.users.push({ ...t, id, username: uname, shiftStart: '09:30', shiftEnd: '18:30', workDays: 'Mon-Sat', remoteAllowed: 'Yes', reportsTo: '', phone: '', email: '', deviceLock: 'No', devices: [], mustChange: 'Yes', pwSalt: '', pwHash: '' }); added++ })
+    if (added) { bump('users'); save(); console.log(`[crm] test accounts added: ${added}`) } }
   let timer = null
   const save = () => { clearTimeout(timer); timer = setTimeout(() => { ensure(TD); const t = DBF + '.tmp'; fs.writeFileSync(t, JSON.stringify(db)); fs.renameSync(t, DBF); writeJson(SESSF, Object.fromEntries(sessions)) }, 300) }
   const bump = (c) => { db._ver = db._ver || {}; db._ver[c] = (db._ver[c] || 0) + 1 }
@@ -54,6 +62,7 @@ export function createCrm(ctx) {
   const auth = (token, allowUnenrolled) => { const u = userOf(token); if (!u) throw new Error('Session expired, please sign in again')
     if (!allowUnenrolled && !u.totpSecret && settings().authMode !== 'password') throw new Error('Link your authenticator app first (sign in again)'); return u }
   const empty = () => !db || !list('users').length
+  setTimeout(ensureTestUsers, 0) // after the helpers below exist
   const today = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' })
   const clock = () => new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit' })
 
@@ -76,7 +85,7 @@ export function createCrm(ctx) {
       const s = list('settings'); if (!s.length) s.push({ id: 'main' })
       list('vendors').forEach(mirrorVendor)
       if (!list('clients').length) { const t = testClients(); db.clients = t.clients; db.accordSessions = [...list('accordSessions'), ...t.sessions.filter((x) => !find('accordSessions', x.id))]; bump('clients'); bump('accordSessions') }
-      save(); return { ok: true, serverTime: now(), clients: list('clients').length }
+      ensureTestUsers(); save(); return { ok: true, serverTime: now(), clients: list('clients').length }
     },
     login: (req) => {
       if (empty()) throw new Error('The test database is empty. Reload the page; it is set up on the first visit.')
@@ -200,9 +209,10 @@ window.ACCORD_CONFIG = { backendUrl: location.origin + '/crm-api', testBackend: 
 
   /* ── the design link ───────────────────────────────────────── */
   const KEYWORDS = [['rich-indian-traditional', /indian|heritage|temple|carved|jaali|ornate/i], ['antique-eclectic', /antique|eclectic|collector|vintage/i], ['biophilic', /biophil|green|garden|nature|botanic|living wall/i],
-    ['farm-house', /farm|rustic|cottage/i], ['industrial', /industrial|loft|concrete|steel/i], ['minimalism', /minimal|quiet|calm|bare|zen|japandi|bone|white/i], ['mid-century-modern', /mid.?century|retro|teak|60s/i],
+    ['farm-house', /farm|rustic|cottage/i], ['minimalism', /minimal|quiet|calm|bare|zen|japandi|bone|white/i], ['mid-century-modern', /mid.?century|retro|teak|60s/i],
     ['maximal-traditional-minimal', /maximal.*minimal|layered|jewel|emerald|lacquer/i], ['traditional', /traditional|classic/i], ['modern', /modern|sleek|monochrome|black/i], ['contemporary', /warm|travertine|walnut|oak|contemporary/i]]
-  const styleFor = (s = {}) => { const t = [s.persona, s.palette, s.register].filter(Boolean).join(' '); const hit = KEYWORDS.find(([, re]) => re.test(t)); return hit ? hit[0] : '' }
+  // the style survey's 1st priority when the session has one; otherwise a guess from the persona and palette words
+  const styleFor = (s = {}) => { if (s.style && STYLES.some((x) => x.id === s.style || (x.subs || []).some((y) => y.id === s.style))) return s.style; const t = [s.persona, s.palette, s.register].filter(Boolean).join(' '); const hit = KEYWORDS.find(([, re]) => re.test(t)); return hit ? hit[0] : '' }
   const styleName = (id) => { for (const s of STYLES) { if (s.id === id) return s.name; const x = (s.subs || []).find((y) => y.id === id); if (x) return x.name } return id }
   const byCrm = (crmId) => listProjects().find((p) => p.crmId === crmId)
   const engineAuth = (req) => req.engineOk || userOf(cookie(req, 'crm_t'))
@@ -219,9 +229,10 @@ window.ACCORD_CONFIG = { backendUrl: location.origin + '/crm-api', testBackend: 
     Object.assign(p, { crmId: crm.id, name: crm.name || p.name, bookingId: facts.bookingId || p.bookingId || '', clientId: facts.clientId || p.clientId || '', unit: facts.unitNo || p.unit || '', client: facts.name || p.client || '',
       type: facts.type || p.type || '', area: facts.area || p.area || '', floor: facts.floor ?? p.floor ?? '', band: facts.band || p.band || '', designer: crm.designer || p.designer || '', crmStatus: crm.status || '',
       budget: crm.budget || '', due: crm.due || '', session: session.id || p.session || '', persona: session.persona || p.persona || '', palette: session.palette || p.palette || '', register: session.register || p.register || '',
-      sessionScreen: session.screen || p.sessionScreen || '', suggestedStyle: suggested || p.suggestedStyle || '' })
+      sessionScreen: session.screen || p.sessionScreen || '', suggestedStyle: suggested || p.suggestedStyle || '', stylePriorities: session.styleMix || p.stylePriorities || '', intensity: session.intensity || p.intensity || '', intensityPct: session.intensityPct ?? p.intensityPct ?? '' })
     if (!p.style && suggested) p.style = suggested
-    const crmBrief = [crm.notes, session.id && `Accord experience ${session.id}: persona ${session.persona || '–'}, palette ${session.palette || '–'}, register ${session.register || '–'}${session.coherence ? ', coherence ' + session.coherence : ''}`].filter(Boolean).join('\n\n')
+    const crmBrief = [crm.notes, session.id && `Accord experience ${session.id}: persona ${session.persona || '–'}, palette ${session.palette || '–'}, register ${session.register || '–'}${session.coherence ? ', coherence ' + session.coherence : ''}`,
+      session.styleMix && `Style survey: ${session.styleMix}`, session.intensity && `Design intensity: ${session.intensity} (${session.intensityPct}% towards maximal)`].filter(Boolean).join('\n\n')
     if (crmBrief && !String(p.brief || '').includes(crmBrief.slice(0, 60))) p.brief = [p.brief, crmBrief].filter(Boolean).join('\n\n')
     const have = new Set((p.rooms || []).map((r) => r.name.toLowerCase()))
     const add = (rooms.length ? rooms.map((r) => ({ id: slug(r.name), name: r.name, group: 'Accord', crmRoomId: r.id })) : p.rooms?.length ? [] : roomsFor(p.type).map((r) => ({ ...r })))
@@ -248,7 +259,9 @@ window.ACCORD_CONFIG = { backendUrl: location.origin + '/crm-api', testBackend: 
       return { bookingId: c.bookingId, clientId: c.clientId, unit: String(c.unit), title: c.title || '', name: c.name || '', status: c.status || '', owner: c.owner || '', occupant: c.occupant || '', familyProfile: c.familyProfile || '',
         purpose: c.purpose || '', type: u.type || c.config || '', area: u.area || c.area || '', floor: u.floor ?? Math.floor(Number(c.unit) / 100), pos: u.pos || '', band: u.band || '' } }).sort((a, b) => Number(a.unit) - Number(b.unit))
     const sessions = list('accordSessions').filter((x) => x.id).map((x) => ({ id: x.id, buyer: x.buyer, unitRef: x.unitRef, recordId: x.recordId, residence: x.residence, persona: x.persona || '', palette: x.palette || '', register: x.register || '',
-      coherence: x.coherence ?? '', configId: x.configId || '', screen: x.screen || '', by: x.by || '', unit: x.unit || '', floor: x.floor || '', updatedAt: x.updatedAt || x.startedAt || '' }))
+      coherence: x.coherence ?? '', configId: x.configId || '', screen: x.screen || '', by: x.by || '', unit: x.unit || '', floor: x.floor || '', updatedAt: x.updatedAt || x.startedAt || '',
+      // the style survey (1st, 2nd and 3rd style, design intensity)
+      style: x.style || '', style1: x.style1 || '', style2: x.style2 || '', style3: x.style3 || '', styleMix: x.styleMix || '', intensity: x.intensity || '', intensityPct: x.intensityPct ?? '', startedAt: x.startedAt || '' }))
     return { ok: true, path: 'Design_Model/CRM_Test_Data (test CRM)', exportedAt: now(), clients, sessions }
   }
   return { accord, engineAuth, userOf: (req) => userOf(cookie(req, 'crm_t')), isTestPath: (p) => p === '/crm-api' || p.startsWith('/crm/') || p === '/crm' || p.startsWith('/crm-file/') }

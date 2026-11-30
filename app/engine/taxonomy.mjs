@@ -18,6 +18,7 @@ export const COMMON_FIELDS = [
   F('price_type', 'Price type', 'select', { options: ['MRP', 'Dealer / trade', 'Quoted for this project', 'Starting from', 'On request'] }),
   F('gst_included', 'GST included', 'bool'), F('moq', 'Minimum order'), F('lead_time_days', 'Lead time', 'number', { unit: 'days' }),
   F('warranty', 'Warranty'), F('colours_available', 'Colours / finishes available', 'list'), F('customisable', 'Customisable (size, finish, fabric)', 'bool'),
+  F('transport_charge_inr', 'Transport / delivery charge', 'number', { unit: '₹' }), F('transport_note', 'Delivery terms'), F('availability', 'Availability'), F('compare_at_inr', 'Price before discount', 'number', { unit: '₹' }),
   F('url', 'Product page'), F('notes', 'Notes', 'textarea')
 ]
 

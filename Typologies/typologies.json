@@ -1,0 +1,963 @@
+{
+  "version": 6,
+  "typologies": [
+    {
+      "id": "2bhk",
+      "name": "2 BHK",
+      "bhk": 2,
+      "saleable": 1580,
+      "baths": 2,
+      "plan": "plans/typical.jpg",
+      "note": "Typical floor plate, eight residences to a floor. Sea-facing and hill-facing stacks.",
+      "rooms": [
+        {
+          "id": "foyer",
+          "name": "Foyer",
+          "group": "Transitional",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "From the entrance"
+            },
+            {
+              "id": "f2",
+              "name": "Towards the entrance"
+            }
+          ]
+        },
+        {
+          "id": "living",
+          "name": "Living",
+          "group": "Primary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Towards the windows"
+            },
+            {
+              "id": "f2",
+              "name": "Towards the entrance"
+            }
+          ]
+        },
+        {
+          "id": "dining",
+          "name": "Dining",
+          "group": "Secondary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Main view"
+            }
+          ]
+        },
+        {
+          "id": "pooja",
+          "name": "Pooja",
+          "group": "Secondary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Main view"
+            }
+          ]
+        },
+        {
+          "id": "kitchen",
+          "name": "Kitchen",
+          "group": "Secondary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Main view"
+            }
+          ]
+        },
+        {
+          "id": "utility",
+          "name": "Utility",
+          "group": "Secondary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Main view"
+            }
+          ]
+        },
+        {
+          "id": "master-bedroom",
+          "name": "Master bedroom",
+          "group": "Primary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Towards the bed"
+            },
+            {
+              "id": "f2",
+              "name": "From the bed"
+            }
+          ]
+        },
+        {
+          "id": "master-bath",
+          "name": "Master bathroom",
+          "group": "Secondary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Main view"
+            }
+          ]
+        },
+        {
+          "id": "bedroom-2",
+          "name": "Bedroom 2",
+          "group": "Primary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Main view"
+            },
+            {
+              "id": "f2",
+              "name": "From the bed"
+            }
+          ]
+        },
+        {
+          "id": "bath-2",
+          "name": "Bathroom 2",
+          "group": "Secondary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Main view"
+            }
+          ]
+        },
+        {
+          "id": "passage",
+          "name": "Passage",
+          "group": "Transitional",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Main view"
+            }
+          ]
+        },
+        {
+          "id": "balcony",
+          "name": "Balcony",
+          "group": "Transitional",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Main view"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3bhk",
+      "name": "3 BHK",
+      "bhk": 3,
+      "saleable": 2205,
+      "baths": 3,
+      "plan": "plans/typical.jpg",
+      "note": "Corner residence. Living and master both hold the sea elevation.",
+      "rooms": [
+        {
+          "id": "foyer",
+          "name": "Foyer",
+          "group": "Transitional",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "From the entrance"
+            },
+            {
+              "id": "f2",
+              "name": "Towards the entrance"
+            }
+          ]
+        },
+        {
+          "id": "living",
+          "name": "Living",
+          "group": "Primary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Towards the windows"
+            },
+            {
+              "id": "f2",
+              "name": "Towards the entrance"
+            }
+          ]
+        },
+        {
+          "id": "dining",
+          "name": "Dining",
+          "group": "Secondary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Main view"
+            }
+          ]
+        },
+        {
+          "id": "pooja",
+          "name": "Pooja",
+          "group": "Secondary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Main view"
+            }
+          ]
+        },
+        {
+          "id": "kitchen",
+          "name": "Kitchen",
+          "group": "Secondary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Main view"
+            }
+          ]
+        },
+        {
+          "id": "utility",
+          "name": "Utility",
+          "group": "Secondary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Main view"
+            }
+          ]
+        },
+        {
+          "id": "master-bedroom",
+          "name": "Master bedroom",
+          "group": "Primary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Towards the bed"
+            },
+            {
+              "id": "f2",
+              "name": "From the bed"
+            }
+          ]
+        },
+        {
+          "id": "master-bath",
+          "name": "Master bathroom",
+          "group": "Secondary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Main view"
+            }
+          ]
+        },
+        {
+          "id": "bedroom-2",
+          "name": "Bedroom 2",
+          "group": "Primary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Main view"
+            },
+            {
+              "id": "f2",
+              "name": "From the bed"
+            }
+          ]
+        },
+        {
+          "id": "bath-2",
+          "name": "Bathroom 2",
+          "group": "Secondary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Main view"
+            }
+          ]
+        },
+        {
+          "id": "bedroom-3",
+          "name": "Bedroom 3",
+          "group": "Primary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Main view"
+            },
+            {
+              "id": "f2",
+              "name": "From the bed"
+            }
+          ]
+        },
+        {
+          "id": "bath-3",
+          "name": "Bathroom 3",
+          "group": "Secondary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Main view"
+            }
+          ]
+        },
+        {
+          "id": "powder",
+          "name": "Powder room",
+          "group": "Secondary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Main view"
+            }
+          ]
+        },
+        {
+          "id": "passage",
+          "name": "Passage",
+          "group": "Transitional",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Main view"
+            }
+          ]
+        },
+        {
+          "id": "balcony",
+          "name": "Balcony",
+          "group": "Transitional",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Main view"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4bhk",
+      "name": "4 BHK Sky Residence",
+      "bhk": 4,
+      "saleable": 4764,
+      "baths": 4,
+      "plan": "plans/sky.jpg",
+      "note": "Three residences to a floor. Double aspect, 250 ft balcony band.",
+      "rooms": [
+        {
+          "id": "foyer",
+          "name": "Foyer",
+          "group": "Transitional",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "From the entrance"
+            },
+            {
+              "id": "f2",
+              "name": "Towards the entrance"
+            }
+          ]
+        },
+        {
+          "id": "living",
+          "name": "Living",
+          "group": "Primary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Towards the windows"
+            },
+            {
+              "id": "f2",
+              "name": "Towards the entrance"
+            },
+            {
+              "id": "f39cv",
+              "name": "View 3"
+            }
+          ]
+        },
+        {
+          "id": "family-lounge",
+          "name": "Family lounge",
+          "group": "Primary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Main view"
+            },
+            {
+              "id": "f2",
+              "name": "Towards the windows"
+            }
+          ]
+        },
+        {
+          "id": "dining",
+          "name": "Dining",
+          "group": "Secondary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Main view"
+            }
+          ]
+        },
+        {
+          "id": "pooja",
+          "name": "Pooja",
+          "group": "Secondary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Main view"
+            }
+          ]
+        },
+        {
+          "id": "kitchen",
+          "name": "Kitchen",
+          "group": "Secondary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Main view"
+            }
+          ]
+        },
+        {
+          "id": "utility",
+          "name": "Utility",
+          "group": "Secondary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Main view"
+            }
+          ]
+        },
+        {
+          "id": "master-bedroom",
+          "name": "Master bedroom",
+          "group": "Primary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Towards the bed"
+            },
+            {
+              "id": "f2",
+              "name": "From the bed"
+            }
+          ]
+        },
+        {
+          "id": "master-bath",
+          "name": "Master bathroom",
+          "group": "Secondary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Main view"
+            }
+          ]
+        },
+        {
+          "id": "bedroom-2",
+          "name": "Bedroom 2",
+          "group": "Primary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Main view"
+            },
+            {
+              "id": "f2alm",
+              "name": "View 2"
+            }
+          ]
+        },
+        {
+          "id": "bath-2",
+          "name": "Bathroom 2",
+          "group": "Secondary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Main view"
+            },
+            {
+              "id": "f2orx",
+              "name": "View 2"
+            }
+          ]
+        },
+        {
+          "id": "bedroom-3",
+          "name": "Bedroom 3",
+          "group": "Primary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Main view"
+            },
+            {
+              "id": "f25v0",
+              "name": "View 2"
+            }
+          ]
+        },
+        {
+          "id": "bath-3",
+          "name": "Bathroom 3",
+          "group": "Secondary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Main view"
+            },
+            {
+              "id": "f248u",
+              "name": "View 2"
+            }
+          ]
+        },
+        {
+          "id": "bedroom-4",
+          "name": "Bedroom 4",
+          "group": "Secondary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Main view"
+            },
+            {
+              "id": "f2",
+              "name": "From the bed"
+            }
+          ]
+        },
+        {
+          "id": "bath-4",
+          "name": "Bathroom 4",
+          "group": "Secondary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Main view"
+            }
+          ]
+        },
+        {
+          "id": "powder",
+          "name": "Powder room",
+          "group": "Secondary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Main view"
+            }
+          ]
+        },
+        {
+          "id": "passage",
+          "name": "Passage",
+          "group": "Transitional",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Main view"
+            }
+          ]
+        },
+        {
+          "id": "balcony",
+          "name": "Balcony",
+          "group": "Transitional",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Main view"
+            }
+          ]
+        },
+        {
+          "id": "study",
+          "name": "Study",
+          "group": "Primary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Towards the desk"
+            },
+            {
+              "id": "f2",
+              "name": "From the desk"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "5bhk",
+      "name": "5 BHK Duplex",
+      "bhk": 5,
+      "saleable": 11544,
+      "baths": 6,
+      "plan": "plans/fullfloor.jpg",
+      "note": "One residence to a floor. Private lift lobby, 300 ft balcony.",
+      "rooms": [
+        {
+          "id": "foyer",
+          "name": "Foyer",
+          "group": "Transitional",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "From the entrance"
+            },
+            {
+              "id": "f2",
+              "name": "Towards the entrance"
+            }
+          ]
+        },
+        {
+          "id": "living",
+          "name": "Living",
+          "group": "Primary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Towards the windows"
+            },
+            {
+              "id": "f2",
+              "name": "Towards the entrance"
+            }
+          ]
+        },
+        {
+          "id": "family-lounge",
+          "name": "Family lounge",
+          "group": "Primary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Main view"
+            },
+            {
+              "id": "f2",
+              "name": "Towards the windows"
+            }
+          ]
+        },
+        {
+          "id": "dining",
+          "name": "Dining",
+          "group": "Secondary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Main view"
+            }
+          ]
+        },
+        {
+          "id": "pooja",
+          "name": "Pooja",
+          "group": "Secondary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Main view"
+            }
+          ]
+        },
+        {
+          "id": "kitchen",
+          "name": "Kitchen",
+          "group": "Secondary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Main view"
+            }
+          ]
+        },
+        {
+          "id": "utility",
+          "name": "Utility",
+          "group": "Secondary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Main view"
+            }
+          ]
+        },
+        {
+          "id": "master-bedroom",
+          "name": "Master bedroom",
+          "group": "Primary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Towards the bed"
+            },
+            {
+              "id": "f2",
+              "name": "From the bed"
+            }
+          ]
+        },
+        {
+          "id": "master-bath",
+          "name": "Master bathroom",
+          "group": "Secondary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Main view"
+            }
+          ]
+        },
+        {
+          "id": "bedroom-2",
+          "name": "Bedroom 2",
+          "group": "Primary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Main view"
+            },
+            {
+              "id": "f2",
+              "name": "From the bed"
+            }
+          ]
+        },
+        {
+          "id": "bath-2",
+          "name": "Bathroom 2",
+          "group": "Secondary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Main view"
+            }
+          ]
+        },
+        {
+          "id": "bedroom-3",
+          "name": "Bedroom 3",
+          "group": "Primary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Main view"
+            },
+            {
+              "id": "f2",
+              "name": "From the bed"
+            }
+          ]
+        },
+        {
+          "id": "bath-3",
+          "name": "Bathroom 3",
+          "group": "Secondary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Main view"
+            }
+          ]
+        },
+        {
+          "id": "bedroom-4",
+          "name": "Bedroom 4",
+          "group": "Primary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Main view"
+            },
+            {
+              "id": "f2",
+              "name": "From the bed"
+            }
+          ]
+        },
+        {
+          "id": "bath-4",
+          "name": "Bathroom 4",
+          "group": "Secondary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Main view"
+            }
+          ]
+        },
+        {
+          "id": "bedroom-5",
+          "name": "Bedroom 5",
+          "group": "Primary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Main view"
+            },
+            {
+              "id": "f2",
+              "name": "From the bed"
+            }
+          ]
+        },
+        {
+          "id": "bath-5",
+          "name": "Bathroom 5",
+          "group": "Secondary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Main view"
+            }
+          ]
+        },
+        {
+          "id": "powder",
+          "name": "Powder room",
+          "group": "Secondary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Main view"
+            }
+          ]
+        },
+        {
+          "id": "passage",
+          "name": "Passage",
+          "group": "Transitional",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Main view"
+            }
+          ]
+        },
+        {
+          "id": "staircase",
+          "name": "Staircase / double height",
+          "group": "Transitional",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "From below"
+            },
+            {
+              "id": "f2",
+              "name": "From the upper landing"
+            }
+          ]
+        },
+        {
+          "id": "upper-lounge",
+          "name": "Upper lounge",
+          "group": "Primary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Main view"
+            },
+            {
+              "id": "f2",
+              "name": "Towards the stair"
+            }
+          ]
+        },
+        {
+          "id": "balcony",
+          "name": "Balcony",
+          "group": "Transitional",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Main view"
+            }
+          ]
+        },
+        {
+          "id": "terrace",
+          "name": "Terrace",
+          "group": "Transitional",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Towards the view"
+            },
+            {
+              "id": "f2",
+              "name": "Towards the house"
+            }
+          ]
+        },
+        {
+          "id": "study",
+          "name": "Study",
+          "group": "Primary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Towards the desk"
+            },
+            {
+              "id": "f2",
+              "name": "From the desk"
+            }
+          ]
+        },
+        {
+          "id": "home-theatre",
+          "name": "Home theatre",
+          "group": "Primary",
+          "frames": [
+            {
+              "id": "f1",
+              "name": "Towards the screen"
+            },
+            {
+              "id": "f2",
+              "name": "From the screen"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-11-23T09:07:19.054Z"
+}

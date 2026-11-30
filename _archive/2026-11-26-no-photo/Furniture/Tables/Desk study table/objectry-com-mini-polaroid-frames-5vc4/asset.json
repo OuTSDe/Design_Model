@@ -1,0 +1,19 @@
+{
+  "id": "objectry-com-mini-polaroid-frames-5vc4",
+  "category": "furniture/tables/desk",
+  "vendor_id": "objectry-com",
+  "fields": {
+    "name": "Mini Polaroid Frames",
+    "model": "EWMPF11",
+    "collection": "Cutlery",
+    "price_inr": 3250,
+    "price_unit": "piece",
+    "price_type": "MRP",
+    "availability": "In stock",
+    "url": "https://objectry.com/products/mini-polaroid-frames",
+    "notes": "We've all over the years collected our Instax Mini Polaroid moments. To store and look at them from time to time, we designed a box that allows you to change these images when you like. While also having a place to store them, it's an adorable addition to a bedside or a living room wall. \nOne box can comfortably store 15-20 films \nNo. of items: 1U = 1N"
+  },
+  "source": "vendor-site",
+  "createdAt": "2026-11-23T09:07:36.826Z",
+  "updatedAt": "2026-11-23T09:07:36.826Z"
+}

@@ -1,0 +1,76 @@
+{
+  "photo": "sd-063",
+  "space": "Living",
+  "file": "Style_Data/Mid-Century Modern/image_063/image_063.jpg",
+  "styles": {
+    "1st": "Mid-Century Modern",
+    "2nd": "Traditional",
+    "3rd": "Contemporary"
+  },
+  "view_type": "room",
+  "image": {
+    "width_px": 1080,
+    "height_px": 719,
+    "aspect": "3:2",
+    "orientation": "landscape"
+  },
+  "perspective": {
+    "type": "two-point",
+    "vanishing_points": null,
+    "horizon_y": 0.35,
+    "horizon_basis": "horizon read on the contact sheet against the ¼-½-¾ ticks, from where receding floor/ceiling/counter lines converge"
+  },
+  "camera": {
+    "height_mm": 1400,
+    "height_basis": "horizon at y≈0.35 read against known heights (counter 900, sofa back 800, table 750, door head 2100)",
+    "pitch_deg": -6.0,
+    "roll_deg": 0,
+    "vertical_correction": true,
+    "shift_or_crop": true,
+    "lens_mm_35eq": 28.0,
+    "lens_band": "natural",
+    "hfov_deg": 65.5,
+    "lens_basis": "visual band (stretch of corners, depth compression) per INSTRUCTIONS step 5",
+    "distance_to_subject_mm": 4500,
+    "position_in_room": "oblique across coffee table to panelled sofa wall (landscape)",
+    "facing": "oblique across coffee table to panelled sofa wall (landscape)",
+    "offset_from_axis": "oblique"
+  },
+  "framing": {
+    "subject": "oblique across coffee table to panelled sofa wall (landscape)",
+    "subject_position": null,
+    "composition_rule": [
+      "diagonal"
+    ],
+    "layers": null,
+    "edge_crops": null,
+    "visible_share": null,
+    "leading_lines": null,
+    "negative_space": null,
+    "balance": null
+  },
+  "light": null,
+  "rhino": {
+    "lens": 28.0,
+    "cam_z": 1400,
+    "tgt_z": 927,
+    "two_point_perspective": true,
+    "aspect": "3:2",
+    "render_px": [
+      2400,
+      1600
+    ],
+    "recipe": "Oblique across coffee table to panelled sofa wall (landscape); camera 1400 mm, tilted -6°, 28 mm, landscape 3:2."
+  },
+  "fits_frames": [
+    "Living · Towards the windows",
+    "Living · Towards the entrance",
+    "Living · View 3",
+    "Family lounge · Main view",
+    "Family lounge · Towards the windows",
+    "Upper lounge · Main view"
+  ],
+  "confidence": "medium",
+  "checked": "not yet",
+  "notes": "Read from the Style_Data contact sheet (27 Nov 2026). Distance is a typical value for the view type; light, layers and crops were not recorded in this pass."
+}

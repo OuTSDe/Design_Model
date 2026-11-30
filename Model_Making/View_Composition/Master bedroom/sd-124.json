@@ -1,0 +1,75 @@
+{
+  "photo": "sd-124",
+  "space": "Master bedroom",
+  "file": "Style_Data/Modern/image_124/image_124.jpg",
+  "styles": {
+    "1st": "Modern",
+    "2nd": "Contemporary",
+    "3rd": ""
+  },
+  "view_type": "room",
+  "image": {
+    "width_px": 736,
+    "height_px": 981,
+    "aspect": "3:4",
+    "orientation": "portrait"
+  },
+  "perspective": {
+    "type": "two-point",
+    "vanishing_points": null,
+    "horizon_y": 0.45,
+    "horizon_basis": "horizon read on the contact sheet against the ¼-½-¾ ticks, from where receding floor/ceiling/counter lines converge"
+  },
+  "camera": {
+    "height_mm": 1400,
+    "height_basis": "horizon at y≈0.45 read against known heights (counter 900, sofa back 800, table 750, door head 2100)",
+    "pitch_deg": -4.0,
+    "roll_deg": 0,
+    "vertical_correction": true,
+    "shift_or_crop": false,
+    "lens_mm_35eq": 24.0,
+    "lens_band": "wide",
+    "hfov_deg": 53.1,
+    "lens_basis": "visual band (stretch of corners, depth compression) per INSTRUCTIONS step 5",
+    "distance_to_subject_mm": 4500,
+    "position_in_room": "from doorway",
+    "facing": "from doorway, oblique across bed to window",
+    "offset_from_axis": "oblique"
+  },
+  "framing": {
+    "subject": "from doorway, oblique across bed to window",
+    "subject_position": null,
+    "composition_rule": [
+      "diagonal",
+      "frame edge"
+    ],
+    "layers": null,
+    "edge_crops": null,
+    "visible_share": null,
+    "leading_lines": null,
+    "negative_space": null,
+    "balance": null
+  },
+  "light": null,
+  "rhino": {
+    "lens": 24.0,
+    "cam_z": 1400,
+    "tgt_z": 1085,
+    "two_point_perspective": true,
+    "aspect": "3:4",
+    "render_px": [
+      1500,
+      2000
+    ],
+    "recipe": "From doorway, oblique across bed to window; camera 1400 mm, tilted -4°, 24 mm, portrait 3:4."
+  },
+  "fits_frames": [
+    "Master bedroom · Towards the bed",
+    "Master bedroom · From the bed",
+    "Bedroom 2 · Main view",
+    "Bedroom 3 · Main view"
+  ],
+  "confidence": "medium",
+  "checked": "not yet",
+  "notes": "Read from the Style_Data contact sheet (27 Nov 2026). Distance is a typical value for the view type; light, layers and crops were not recorded in this pass."
+}

@@ -1,0 +1,20 @@
+{
+  "id": "objectry-com-dinner-bundle-nkql",
+  "category": "furniture/tables/desk",
+  "vendor_id": "objectry-com",
+  "fields": {
+    "name": "Dinner Bundle",
+    "model": "38cf0d44-d12e-409a-a2e3-4a436d001293",
+    "collection": "Mug",
+    "price_inr": 3015,
+    "price_unit": "piece",
+    "price_type": "MRP",
+    "availability": "In stock",
+    "compare_at_inr": 3350,
+    "url": "https://objectry.com/products/dinner-bundle",
+    "notes": "If your clothes change from morning to night, why wouldn't you dishes? Our Ball Mug and Bowl are a nice way to transition into your evening meals of fruits, soups, salads and anything you can jam together in a bowl, enjoyed with a cup of green tea.\nNo. of items: 1U = 2N - Black Ball Bowl x 1, Black Ball Mug x 1 \nWeight - 369+305gm"
+  },
+  "source": "vendor-site",
+  "createdAt": "2026-11-23T09:08:19.792Z",
+  "updatedAt": "2026-11-23T09:08:19.792Z"
+}

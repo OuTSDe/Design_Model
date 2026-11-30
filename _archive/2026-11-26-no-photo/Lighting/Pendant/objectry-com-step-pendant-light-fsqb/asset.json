@@ -1,0 +1,63 @@
+{
+  "id": "objectry-com-step-pendant-light-fsqb",
+  "category": "lighting/pendant",
+  "vendor_id": "objectry-com",
+  "fields": {
+    "name": "Step Pendant Light",
+    "model": "WLPLSL11",
+    "collection": "Light",
+    "price_inr": 26750,
+    "price_unit": "piece",
+    "price_type": "MRP",
+    "availability": "In stock",
+    "url": "https://objectry.com/products/step-pendant-light",
+    "notes": "Ball Pack Wall Light is an extension to our Ball Collection. The backlit glow of the lights enhances the rich texture of wood while providing an ambient light to the room. The light can be mounted vertically or horizontally.\nPlease note: This product requires an existing electric point in the wall behind.\nNo. of items: 1U = 1N"
+  },
+  "source": "vendor-site",
+  "createdAt": "2026-11-23T09:07:55.316Z",
+  "updatedAt": "2026-11-23T09:24:43.892Z",
+  "ai": {
+    "styles": {
+      "modern": 0.78,
+      "contemporary": 0.82,
+      "mid-century-modern": 0.8,
+      "traditional": 0.28,
+      "farm-house": 0.48,
+      "biophilic": 0.58
+    },
+    "best_styles": [
+      "contemporary",
+      "mid-century-modern",
+      "modern"
+    ],
+    "not_for": [
+      "traditional"
+    ],
+    "rooms": [
+      "dining",
+      "kitchen",
+      "living"
+    ],
+    "colours": [
+      "#70452F",
+      "#D2B48C",
+      "#F3E8CE"
+    ],
+    "materials": [
+      "wood",
+      "metal"
+    ],
+    "keywords": [
+      "wood",
+      "warm glow",
+      "geometric",
+      "handcrafted",
+      "stepped geometry",
+      "modular"
+    ],
+    "description": "Step Pendant Light adds warm, low-key illumination through a distinctive sculptural form.",
+    "fields_found": {},
+    "taggedAt": "2026-11-23T09:24:43.888Z",
+    "job": "JMWT1RL0VQD"
+  }
+}
