@@ -90,6 +90,7 @@ export function MoodBoard() {
         </Card>
       </div>
     </div>
+    <RenderBrief D={D} base={base} reload={B.reload} />
     <Rounds D={D} base={base} busy={busy || live} run={run} frame={frame} setFrame={setFrame} />
   </Page>
 }
@@ -161,4 +162,39 @@ function Round({ x, base, run, busy }) {
         <Button size="sm" disabled={busy} onClick={() => { const why = prompt('Approve this render as final. What makes it right? (it is remembered for this style)', ''); if (why !== null) run(() => api.post(`${base}/rounds/${x.n}/final`, { why }), () => 'Approved as the final render') }}>Approve as final</Button></div></>}
     {x.final && x.markedImage == null && null}
   </div>
+}
+
+/* 1 Dec: the render brief, below the board: the ceiling, the light, the sea view and notes, saved on the board; and the render
+   language (learned from all the team's reference photos) that every render is taught, with "Train again". */
+function RenderBrief({ D, base, reload }) {
+  const notify = useNotify(), o = D.options || { ceilings: [], lights: [] }, [b, setB] = useState(D.brief || {}), [show, setShow] = useState(false), [text, setText] = useState(''), [notes, setNotes] = useState(D.brief?.notes || '')
+  useEffect(() => { setB(D.brief || {}); setNotes(D.brief?.notes || '') }, [D.brief?.ceiling, D.brief?.light, D.brief?.sea, D.brief?.notes]) // eslint-disable-line
+  const primary = String(D.style?.id || '').split('--')[0]
+  const save = async (x) => { const nb = { ...b, ...x }; setB(nb); try { const r = await api.put(`${base}/brief`, x); setB(r); if (show) load() } catch (e) { notify(e.message, 'bad') } }
+  const load = async () => { try { setText((await api.get(`${base}/language`)).text) } catch (e) { notify(e.message, 'bad') } }
+  const ceils = [...o.ceilings].sort((x, y) => (y.styles?.includes(primary) ? 1 : 0) - (x.styles?.includes(primary) ? 1 : 0))
+  const c = o.ceilings.find((x) => x.id === b.ceiling), tr = D.language?.trained, busy = D.language?.training
+  const train = async () => { if (!confirm('Train the render language again?\n\nCodex re-reads every reference photo (it takes a while and uses Codex usage) and rewrites the files in Design_Model/Render_Language. The current files are kept in Render_Language/_history first.')) return
+    try { await api.post('/api/render-language/train'); notify('Training queued: it shows in Codex jobs'); reload() } catch (e) { notify(e.message, 'bad') } }
+  return <Card title="Render brief" actions={<span className="small muted">Read by every render of this board</span>}>
+    <div className="mb-brief">
+      <label><span className="small muted">Ceiling</span>
+        <Select value={b.ceiling || ''} onChange={(e) => save({ ceiling: e.target.value })} options={ceils.map((x) => ({ value: x.id, label: `${x.name}${x.styles?.includes(primary) ? ' · suits this style' : ''}` }))} />
+        {c && <span className="small muted">{c.render}</span>}</label>
+      <label><span className="small muted">Light and atmosphere</span>
+        <Select value={b.light || ''} onChange={(e) => save({ light: e.target.value })} options={o.lights.map((x) => ({ value: x.id, label: x.name }))} />
+        <span className="small muted">The time of day and mood of the render, with the sea outside to match.</span></label>
+      <label className="mb-sea"><input type="checkbox" checked={b.sea !== false} onChange={(e) => save({ sea: e.target.checked })} /> <span>The view through every window is <b>the sea</b> (Yamuna Sky City looks out over the Arabian Sea), and the room is arranged to look at it</span></label>
+      <label><span className="small muted">Anything else for this render</span>
+        <Textarea rows={2} value={notes} placeholder="e.g. keep the floor light oak; a reading corner by the window" onChange={(e) => setNotes(e.target.value)} onBlur={() => notes !== (b.notes || '') && save({ notes })} /></label>
+    </div>
+    <div className="mb-lang">
+      <span className="small">Render language: {tr ? <>trained {dt(tr.trainedAt)} by {tr.by || 'Codex'} from {tr.photos} reference photos</> : 'not trained yet'}{busy ? <> · <Badge tone="warn">training {busy.status}</Badge></> : ''}</span>
+      <span className="row" style={{ gap: 6 }}>
+        <Button size="sm" variant="ghost" onClick={() => { const v = !show; setShow(v); if (v) load() }}>{show ? 'Hide' : 'Show'} what the render is told</Button>
+        <Button size="sm" disabled={!!busy} onClick={train}>Train again</Button></span>
+    </div>
+    {show && <pre className="mb-langtext">{text || 'Loading…'}</pre>}
+    <p className="small muted" style={{ marginBottom: 0 }}>The language lives in <span className="mono">Design_Model/Render_Language</span>: placement for each room, composition, the sea view, light, ceilings, styling objects and one file per style. Edit any file there and the next render uses it.</p>
+  </Card>
 }

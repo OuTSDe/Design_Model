@@ -11,6 +11,7 @@
 // combination the primary must fit (≥ 0.55) and the secondary at least a little (≥ 0.3), and the room must match.
 import fs from 'node:fs'
 import path from 'node:path'
+import { createRenderLanguage } from './renderlang.mjs'
 
 export const BOARD_W = 1600, BOARD_H = 1000
 const IMGX = /\.(jpe?g|png|webp)$/i
@@ -33,6 +34,8 @@ export function createMoodboards({ app, ROOT, h, upload, readJson, writeJson, en
   const DIR = path.join(ROOT, 'Moodboards'), LEARN = path.join(DIR, '_learning')
   const ID = /^[a-z0-9-]{1,90}$/
   const style = (sid) => { const s = styles().find((x) => x.id === sid && !x.hidden); if (!s) throw new Error('Unknown style'); return s }
+  // 1 Dec: the render language (Render_Language/), and each board's render brief (ceiling, light, sea view, notes)
+  const lang = createRenderLanguage({ ROOT, readJson, writeJson, ensure, now })
   const parts = (sid) => { const s = style(sid); return s.blend ? { primary: s.primary, secondary: s.secondary, s } : { primary: s.id, secondary: '', s } }
   // 26 Nov (Sanath): a board is made for one FRAME of a room: the room key is "<room>~<frame>" (e.g. foyer~f1), its folder
   // Moodboards/<typology>/<style>/<room>/<frame>/. A key without a frame is the room's earlier board (kept, and copied
@@ -119,7 +122,9 @@ export function createMoodboards({ app, ROOT, h, upload, readJson, writeJson, en
     const out = `renders/round-${String(n).padStart(2, '0')}.png`
     return { cwd: d, out, images: imgs, vars: { typology: t.name, room: r.name, frame: fr.name, style: p.s.name, blendNote: p.secondary ? `A BLEND: primarily ${style(p.primary).name} (about 70%), with an essence of ${style(p.secondary).name} (about 30%).` : '',
       palette: b.items.filter((x) => x.type === 'colour').map((x) => x.hex).join(', ') || '(none)', products: prods.map((x) => `- ${x.label || x.assetId}${x.vendor ? ', ' + x.vendor : ''}`).join('\n') || '(none)',
-      notes: b.items.filter((x) => x.type === 'text').map((x) => x.text).join('\n'), feedback: fb, learning: learning(sid), output: out, baseNote: base ? '' : 'There is NO base render for this frame yet: compose a believable view of this room yourself (eye level, 24 mm, the room proportions of an Indian premium apartment).' }, n }
+      notes: b.items.filter((x) => x.type === 'text').map((x) => x.text).join('\n'), feedback: fb, learning: learning(sid), output: out,
+      language: lang.compile({ primary: p.primary, secondary: p.secondary, roomId: plain, frameName: fr.name, brief: lang.brief(b, p.primary) }),
+      baseNote: base ? '' : 'There is NO base render for this frame yet: compose a believable view of this room yourself (camera level at about 1.2 m, a 28–35 mm lens, verticals straight, the room proportions of an Indian premium apartment, with the sea glazing on one side).' }, n }
   }
   // after the render job: record the round
   function afterRender(job) { const [tid, sid, rid] = String(job.ext || '').split('/'); const d = bDir(tid, sid, rid), f = path.join(d, job.output)
@@ -142,7 +147,15 @@ export function createMoodboards({ app, ROOT, h, upload, readJson, writeJson, en
     const busy = jobs().filter((j) => j.type === 'render-board' && j.ext === key(t, s, r) && ['queued', 'running'].includes(j.status)).map((j) => ({ id: j.id, status: j.status }))
     const { f: FR } = room(t, r), plain = split(r).rid, fb = FR && (typo.styleFile(t, plain, FR.id, s) || typo.frameFile(t, plain, FR.id))
     return { board: b, frame: FR ? { id: FR.id, name: FR.name, index: R.frames.findIndex((x) => x.id === FR.id) + 1, base: fb ? url(fb) : null } : null, typology: { id: T.id, name: T.name }, room: { id: R.id, name: R.name, frames: R.frames.map((f) => ({ ...f, base: (() => { const x = typo.styleFile(t, plain, f.id, s) || typo.frameFile(t, plain, f.id); return x ? url(x) : null })() })) },
-      style: { id: s, name: style(s).name }, rounds: roundsView(t, s, r), busy, learning: learning(s) } }))
+      style: { id: s, name: style(s).name }, rounds: roundsView(t, s, r), busy, learning: learning(s),
+      brief: lang.brief(b0, parts(s).primary), options: lang.options(), language: { ...lang.meta(), training: trainingJob() } } }))
+  // the render brief of a board: ceiling, light, sea view, notes (saved apart from the canvas items)
+  app.put('/api/moodboards/:t/:s/:r/brief', h((req) => { const [t, s, r] = P(req); room(t, r); style(s); const old = get(t, s, r)
+    const b = { ...old, brief: { ...(old.brief || {}), ...lang.cleanBrief(req.body || {}) }, updatedAt: now() }; writeJson(path.join(bDir(t, s, r), 'board.json'), b)
+    return lang.brief(b, parts(s).primary) }))
+  // exactly what the next render of this board will be told (the language parts for its style, room, ceiling, light and view)
+  app.get('/api/moodboards/:t/:s/:r/language', h((req) => { const [t, s, r] = P(req), { f: FR } = room(t, r), p = parts(s), b = get(t, s, r)
+    return { text: lang.compile({ primary: p.primary, secondary: p.secondary, roomId: split(r).rid, frameName: FR?.name || '', brief: lang.brief(b, p.primary) }) } }))
   app.put('/api/moodboards/:t/:s/:r', h((req) => { const [t, s, r] = P(req); room(t, r); style(s); const old = get(t, s, r)
     const items = (Array.isArray(req.body?.items) ? req.body.items : []).slice(0, 120).map(cleanItem)
     const b = { ...old, items, updatedAt: now(), madeBy: 'team' }; writeJson(path.join(bDir(t, s, r), 'board.json'), b); return b }))
@@ -171,5 +184,10 @@ export function createMoodboards({ app, ROOT, h, upload, readJson, writeJson, en
     learn(s, [`Do (${RR.name}, approved round ${x.n}): ${why || 'the team approved this render'}; palette ${b.items.filter((i) => i.type === 'colour').map((i) => i.hex).join(' ')}; pieces: ${b.items.filter((i) => i.type === 'product').map((i) => i.label).slice(0, 6).join(', ')}`])
     return { ok: true } }))
   app.get('/api/moodboards-learning/:style', h((req) => { const f = learnFile(parts(req.params.style).primary); return { text: fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : '' } }))
-  return { renderJob, afterRender, get, compose, products, photos, DIR }
+  // "Train again": Codex re-reads every reference photo and rewrites the render language (the old files go to _history/)
+  function trainingJob() { const j = jobs().find((x) => x.type === 'render-language' && ['queued', 'running'].includes(x.status)); return j ? { id: j.id, status: j.status } : null }
+  app.get('/api/render-language', h(() => ({ ...lang.meta(), options: lang.options(), training: trainingJob() })))
+  app.post('/api/render-language/train', h(() => { const busy = trainingJob(); if (busy) return { ...busy, already: true }
+    const kept = lang.archive(); const j = queue('render-language', {}); return { id: j.id, status: j.status, kept } }))
+  return { renderJob, afterRender, get, compose, products, photos, DIR, lang }
 }

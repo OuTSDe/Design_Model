@@ -208,7 +208,7 @@ function codexCheckNow() {
 // 13 Nov: vendor products come before the mood board, so the generated board shows the real, priced pieces
 const PIPELINE = ['research-room', 'find-references', 'vendor-research', 'compose-moodboard', 'render-room']
 const JOB_LABEL = { 'research-room': 'Research the room', 'find-references': 'Find references', 'compose-moodboard': 'Make the mood board', 'vendor-research': 'Find vendor products',
-  'render-room': 'Render', 'style-references': 'Style references', 'survey-images': 'Survey photos (Pinterest)', 'reference-hunt': 'Reference images (Pinterest)', 'reference-check': 'Check Pinterest finds against the team\'s photos', 'render-board': 'Render from the mood board', 'vendor-scrape': 'Collect a vendor\'s catalogue', 'vendor-tag': 'Tag vendor products with styles', 'vendor-discover': 'Find new vendors that match the references', 'style-brief': 'Style brief and render values', 'find-principal': 'Principal references (Pinterest)', 'make-blank': 'Blank view (Codex)', 'asset-tag': 'Research and tag', 'asset-standardise': 'Standardise images', 'analyse-reference': 'Research the room', ping: 'Test Codex', free: 'Free prompt' }
+  'render-room': 'Render', 'style-references': 'Style references', 'survey-images': 'Survey photos (Pinterest)', 'reference-hunt': 'Reference images (Pinterest)', 'reference-check': 'Check Pinterest finds against the team\'s photos', 'render-board': 'Render from the mood board', 'render-language': 'Train the render language (all reference photos)', 'vendor-scrape': 'Collect a vendor\'s catalogue', 'vendor-tag': 'Tag vendor products with styles', 'vendor-discover': 'Find new vendors that match the references', 'style-brief': 'Style brief and render values', 'find-principal': 'Principal references (Pinterest)', 'make-blank': 'Blank view (Codex)', 'asset-tag': 'Research and tag', 'asset-standardise': 'Standardise images', 'analyse-reference': 'Research the room', ping: 'Test Codex', free: 'Free prompt' }
 const seq = (dir, prefix, ext) => { const n = (fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.startsWith(prefix) && f.endsWith(ext)).length : 0) + 1; return `${prefix}${String(n).padStart(3, '0')}${ext}` }
 
 const RULES = `
@@ -245,6 +245,7 @@ function buildJob(type, { projectId, roomId, prompt, output, then, styleId, asse
   }
   // 23 Nov: mood-board renders and the vendor collection jobs (engine/moodboard.mjs, engine/vendorimport.mjs)
   if (type === 'render-board') { const [tid, sid, rid] = String(ext || '').split('/'); const r = boards.renderJob({ tid, sid, rid, frame: boardFrame }); cwd = r.cwd; out = r.out; Object.assign(v, r.vars); imgs = r.images }
+  if (type === 'render-language') { const r = boards.lang.trainJob(); cwd = r.cwd; out = r.out; Object.assign(v, r.vars) }
   if (type === 'vendor-scrape') { const r = vendorImport.scrapeJob(ext); cwd = r.cwd; out = r.out; Object.assign(v, r.vars) }
   if (type === 'vendor-discover') { const r = vendorImport.discoverJob(Number(ext) || 10); cwd = r.cwd; out = r.out; Object.assign(v, r.vars); imgs = r.images }
   if (type === 'vendor-tag') { const r = vendorImport.tagJob(ext, first); cwd = r.cwd; out = r.out; Object.assign(v, r.vars); imgs = r.images }
@@ -344,6 +345,7 @@ function afterJob(job) {
   if (/^asset-/.test(job.type) && job.assetId && A.byId(job.assetId)) A.forgetDir(A.byId(job.assetId)._dir)
   else if (/^asset-|vendor-research|find-|research-room/.test(job.type)) A.invalidate()
   if (job.type === 'render-board') { boards.afterRender(job); return }
+  if (job.type === 'render-language') { boards.lang.afterTrain(job); return }
   if (job.type === 'vendor-tag') { const n = vendorImport.afterTag(job); job.log += `\n[engine] tagged ${n} product(s)`; return }
   if (job.type === 'vendor-discover') { vendorImport.afterDiscover(job).then((n) => { job.log += `\n[engine] ${n} new vendor(s) wait for approval`; saveJobs() }).catch((e) => { job.log += '\n[engine] ' + e.message; saveJobs() }); return }
   if (job.type === 'vendor-scrape') { vendorImport.afterScrape(job).then((n) => { job.log += `\n[engine] saved ${n} product(s) from the site`; saveJobs() }).catch((e) => { job.log += '\n[engine] could not save the products: ' + e.message; saveJobs() }); return }
@@ -449,7 +451,7 @@ function runJob(job) {
   // Codex that exits at once (not installed, not logged in) closes its input early: note it on the job, never crash the engine
   p.stdin.on('error', (e) => add('\n[engine] could not send the prompt to Codex: ' + e.code))
   if (stdin) { p.stdin.write(job.prompt); p.stdin.end() }
-  const t = setTimeout(() => { add('\n[engine] timed out'); p.kill() }, (['reference-hunt', 'reference-check', 'vendor-scrape', 'vendor-tag', 'vendor-discover'].includes(job.type) ? Math.max(job.type === 'vendor-scrape' ? 180 : 90, CFG.codex.timeoutMinutes || 20) : (CFG.codex.timeoutMinutes || 20)) * 60000) // a 100-image hunt needs longer
+  const t = setTimeout(() => { add('\n[engine] timed out'); p.kill() }, (['reference-hunt', 'reference-check', 'vendor-scrape', 'vendor-tag', 'vendor-discover', 'render-language'].includes(job.type) ? Math.max(job.type === 'vendor-scrape' || job.type === 'render-language' ? 180 : 90, CFG.codex.timeoutMinutes || 20) : (CFG.codex.timeoutMinutes || 20)) * 60000) // a 100-image hunt needs longer
   p.on('close', (code) => { clearTimeout(t); running.delete(job.id)
     if (local) { try { const n = copyBack(cwd, src, started); add(`\n[engine] copied ${n} file(s) back to ${job.cwd}`); fs.rmSync(cwd, { recursive: true, force: true }) } catch (e) { add('\n[engine] copy back failed: ' + e.message + ' (the files are still in ' + cwd + ')') } }
     const outOk = !job.output || fs.existsSync(path.join(src, job.output))
@@ -486,7 +488,7 @@ function finish(job, status, extra = '') {
   if (status === 'done') { try { afterJob(job) } catch (e) { job.log += '\n[engine] could not read the results: ' + e.message } }
   fs.writeFileSync(path.join(DIR.state, 'jobs', job.id, 'log.txt'), job.log)
   // a failed Codex step is tried once more before the pipeline stops
-  const RETRY = ['vendor-discover', 'render-board', 'vendor-scrape', 'vendor-tag', 'reference-check', 'reference-hunt', 'survey-images', 'asset-tag', 'asset-standardise', 'find-principal', 'research-room', 'find-references', 'compose-moodboard', 'vendor-research', 'make-blank', 'render-room', 'style-references', 'style-brief']
+  const RETRY = ['vendor-discover', 'render-board', 'render-language', 'vendor-scrape', 'vendor-tag', 'reference-check', 'reference-hunt', 'survey-images', 'asset-tag', 'asset-standardise', 'find-principal', 'research-room', 'find-references', 'compose-moodboard', 'vendor-research', 'make-blank', 'render-room', 'style-references', 'style-brief']
   if (status === 'failed' && RETRY.includes(job.type) && (job.attempt || 1) < 2) {
     try { const again = buildJob(job.frame ? `${job.type}@${job.frame}` : job.type, { projectId: job.projectId, roomId: job.roomId, styleId: job.styleId, assetId: job.assetId, then: job.then }); again.attempt = (job.attempt || 1) + 1; again.retryOf = job.id; jobs.unshift(again) } catch (e) { job.log += '\n[engine] could not retry: ' + e.message }
   }

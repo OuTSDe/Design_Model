@@ -184,6 +184,23 @@ try {
   ok(q_fr.status === 200 && q_fr.body.type === 'render-board' && /round-01\.png/.test(q_fr.body.prompt) && q_fr.body.prompt.includes(q_fb.frame.name) && /living[\\/]f2$/.test(q_fr.body.cwd), 'Render from a frame board renders that frame (its own rounds)')
   await j('/api/queue/clear', { method: 'POST', body: JSON.stringify({ running: true }) })
   ok((await j('/api/moodboards/2bhk/modern/living~f9')).status === 404 || (await j('/api/moodboards/2bhk/modern/living~f9')).status === 400, 'an unknown frame is refused')
+  // 1 Dec: the render brief (ceiling, light, sea) and the render language every render is taught
+  const L_b = (await j('/api/moodboards/2bhk/modern/living~f2')).body
+  ok(L_b.brief?.ceiling === 'perimeter-cove' && L_b.brief.light === 'golden-hour' && L_b.brief.sea === true && L_b.options.ceilings.length >= 15 && L_b.options.lights.length === 5 && L_b.language.trained?.photos > 0, 'a board has a render brief with the style\'s default ceiling, golden hour and the sea view, and the language is in place')
+  const L_p = await j('/api/moodboards/2bhk/modern/living~f2/brief', { method: 'PUT', body: JSON.stringify({ ceiling: 'timber-planks', light: 'night', notes: 'keep the oak floor' }) })
+  const L_t = (await j('/api/moodboards/2bhk/modern/living~f2/language')).body.text
+  ok(L_p.status === 200 && L_p.body.ceiling === 'timber-planks' && /Ceiling: Timber planks/.test(L_t) && /### Light: Night/.test(L_t) && /Arabian Sea/.test(L_t) && /Placement in this room \(living\)/.test(L_t) && /keep the oak floor/.test(L_t) && /Style: modern/.test(L_t), 'the brief is saved and the language sent is the one for this room, ceiling, light and style')
+  ok((await j('/api/moodboards/2bhk/modern/living~f2/brief', { method: 'PUT', body: JSON.stringify({ ceiling: 'no-such' }) })).body.ceiling === 'perimeter-cove', 'an unknown ceiling falls back to the style default')
+  await j('/api/moodboards/2bhk/modern/living~f2/brief', { method: 'PUT', body: JSON.stringify({ ceiling: 'timber-planks', sea: false }) })
+  const L_r = (await j('/api/moodboards/2bhk/modern/living~f2/render', { method: 'POST', body: '{}' })).body
+  ok(/THE RENDER LANGUAGE/.test(L_r.prompt) && /Timber planks/.test(L_r.prompt) && /do not add a sea view/.test(L_r.prompt) && !/\{\{language\}\}/.test(L_r.prompt), 'a render is taught the language (here without the sea, as the brief says)')
+  await j('/api/queue/clear', { method: 'POST', body: JSON.stringify({ running: true }) })
+  ok((await j('/api/moodboards/2bhk/contemporary--modern/master-bedroom~f1/language')).body.text.includes('Placement in this room (bedroom)') && (await j('/api/moodboards/3bhk/traditional/bath-2~f1')).body.brief.ceiling === 'cornice-rose', 'bedrooms get the bedroom placement, a bathroom of a traditional board gets its default ceiling')
+  await j('/api/queue/pause', { method: 'POST', body: '{}' })
+  const L_tr = await j('/api/render-language/train', { method: 'POST', body: '{}' })
+  const L_job = (await j('/api/jobs/' + L_tr.body.id)).body
+  ok(L_tr.status === 200 && L_job.type === 'render-language' && /Reference_Images/.test(L_job.prompt) && fs.existsSync(path.join(tmp, L_tr.body.kept, 'placement.md')) && (await j('/api/render-language/train', { method: 'POST', body: '{}' })).body.already, 'Train again queues one Codex job that re-reads the reference photos; the old language is kept in _history')
+  await j('/api/queue/clear', { method: 'POST', body: JSON.stringify({ running: true }) }); await j('/api/queue/resume', { method: 'POST', body: '{}' })
   const q_vs = (await j('/api/vendor-sources', { method: 'POST', body: JSON.stringify({ text: '1. https://studio-one.example.com/collections/furniture?srsltid=abc 2. https://maker-two.example.in/lamps not-a-link' }) })).body
   ok(q_vs.added === 2 && q_vs.sources.some((x) => x.url === 'https://studio-one.example.com/collections/furniture') && q_vs.sources.some((x) => x.id === 'objectry-com'), 'vendor list: links added once, tracking parameters removed')
   const { kindOf, sizesOf } = await import('./vendorimport.mjs')

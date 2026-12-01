@@ -238,3 +238,12 @@ body { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-are
 .ty-open{cursor:pointer;position:relative}
 .ty-open .ty-mb{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;padding:3px 9px;border-radius:12px}
 .ty-open:hover .ty-mb{background:var(--accent,#8a1538)}
+
+/* 1 Dec: render brief under the mood board */
+.mb-brief { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
+.mb-brief label { display: flex; flex-direction: column; gap: 6px; }
+.mb-brief .mb-sea { grid-column: 1 / -1; flex-direction: row; align-items: flex-start; gap: 8px; }
+.mb-brief label:last-child { grid-column: 1 / -1; }
+.mb-lang { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line, rgba(255,255,255,.1)); }
+.mb-langtext { white-space: pre-wrap; font-size: 12px; line-height: 1.5; max-height: 420px; overflow: auto; background: var(--panel-2, rgba(255,255,255,.04)); padding: 12px; border-radius: 6px; margin: 12px 0 0; }
+@media (max-width: 900px) { .mb-brief { grid-template-columns: 1fr; } }

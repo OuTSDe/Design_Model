@@ -1,0 +1,16 @@
+{
+ "trainedAt": "2026-12-01T15:30:00+05:30",
+ "by": "Claude",
+ "photos": 225,
+ "rooms": {
+  "Living": 101,
+  "Dining": 21,
+  "Passage": 28,
+  "Kitchen": 28,
+  "Master bedroom": 16,
+  "Master bathroom": 3,
+  "Powder room": 18,
+  "Balcony": 5,
+  "Bedroom 2": 5
+ }
+}

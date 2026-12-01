@@ -161,3 +161,40 @@ Causes and fixes:
 - **Big answers uncompressed**: JSON over 16 KB is sent gzip-compressed (library list 1.28 MB → about 66 KB on the test copy).
 - **Full-size images in grids**: typology frames, style covers, project strips, vocabulary photos, room thumbnails, library grid, mood board photo picker and the frame's base render now show the 400 px preview (`small()` in `src/api.js` turns `/files/…` into `/thumb/…`), lazy-loaded; the full image opens on click. A 4 BHK style page was about 18 MB of renders.
 - **Browser caching**: `/files/…?v=<date>` and `/thumb/…?v=` links are kept by the browser (the link changes when the file does); other thumbnails for an hour (was a week, which could show an old preview).
+
+## 1 Dec — render language (trained from all reference photos), ceiling choice, render brief
+- **Training:** Claude studied all 225 team reference photos (Reference_Images = the same photos as Style_Data), room by room on sheets of six, and wrote the **render language** into `Design_Model/Render_Language/`:
+  - `site.md`: Yamuna Sky City; the sea view through every window, with the horizon at camera eye level and exposure balanced.
+  - `composition.md`: camera eye, layers, focal point, crops, by room.
+  - `placement.md`: one `## ` section per room kind (living, lounge, dining, kitchen, bedroom, bathroom, powder, foyer, passage, staircase, study, pooja, utility, balcony, terrace, home-theatre). Placement is driven by human behaviour, with distances, rugs and orientation to the sea. Pooja, utility, study, home theatre, staircase and terrace have no photos yet: general guidance, marked as such.
+  - `lighting.md`: general layers plus five moods (golden-hour default, morning, monsoon, blue-hour, night).
+  - `styling.md`: object vocabulary, grouping rules, local Mangaluru/Konkan touches, never-list.
+  - `styles/*.md`: one per style (contemporary, modern, mid-century-modern, traditional, farm-house, biophilic).
+  - `options.json`: 17 ceilings and 5 lights, with the render text for each, and a default ceiling per primary style.
+  - `ceilings.md`, `sources.md` (photos per room and style) and `trained.json`.
+
+  A copy ships in `app/engine/defaults/Render_Language` and is seeded when the folder is missing.
+- **Engine:** `engine/renderlang.mjs`. Sections are found by `## name`. `compile()` builds one text for each render, containing:
+  - site and sea view (or "no sea" if the brief turns it off);
+  - composition: general, plus the room's line;
+  - the room's placement;
+  - light: general, plus the chosen mood;
+  - the chosen ceiling;
+  - styling;
+  - the primary style in full, plus the secondary's essence;
+  - the board's notes.
+
+  `prompts/render-board.md` has `{{language}}`. The room id maps to a section via `spaceOf()` (bath-* → bathroom, bedroom-*/master-bedroom → bedroom, lounges → lounge…).
+- **Board brief:** `board.json.brief` holds `{ceiling, light, sea, notes}`.
+  - `PUT /api/moodboards/:t/:s/:r/brief`.
+  - `GET …/language`: exactly what the next render is told.
+  - The GET board response returns `brief`, `options` and `language` meta.
+  - Defaults: the style's ceiling (contemporary/modern → perimeter-cove, MCM → timber-planks, traditional → cornice-rose), golden hour, sea on.
+- **UI:** a "Render brief" card under the canvas (MoodBoards.jsx `RenderBrief`) with:
+  - a Ceiling select (ceilings that suit the board's primary style listed first, with their description);
+  - Light and atmosphere;
+  - the sea-view checkbox;
+  - notes;
+  - "Show what the render is told";
+  - "Train again".
+- **Train again:** `POST /api/render-language/train` archives the current files to `Render_Language/_history/<time>/` and queues Codex job `render-language` (prompt `render-language.md`: re-read every photo in index.csv, keep file names, section names and option ids, rewrite in place, write trained.json). It has a 180-min timeout. `afterTrain` checks the files, puts back the last good version of any unreadable one, and fails the job. Only one training job runs at a time.
