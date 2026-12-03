@@ -175,6 +175,33 @@ const QSTATE = path.join(DIR.state, 'queue.json')
 let held = !!readJson(QSTATE)?.held
 const setHeld = (v) => { held = v; writeJson(QSTATE, { held: v, at: now() }) }
 const LIMIT = /usage limit|rate limit|too many requests|quota/i
+// 2 Dec: Codex signed out on the server laptop (401 "Missing bearer or basic authentication"): 292 jobs failed in an hour,
+// one every 20 s, each also wasting its retry. Now that is not the job's fault: the job goes back to the queue, the queue
+// waits, and the engine asks `codex login status` every minute; as soon as Codex is signed in again the queue carries on.
+const AUTH = /401 Unauthorized|Missing bearer|not logged in|logged out|refresh[_ ]token|token (?:has |is )?expired|invalid_api_key|Please (?:run|log in|sign in)[^\n]{0,30}codex login/i
+const authErr = (log) => String(log || '').split('\n').slice(-40).filter((l) => /error|unauthori[sz]ed|login|token/i.test(l)).some((l) => AUTH.test(l))
+const SIGNED_OUT = 'Codex is signed out'
+function loginStatus() {
+  return new Promise((res) => { let out = ''; let p
+    try { p = spawn(CFG.codex.bin, ['login', 'status'], { shell: process.platform === 'win32' }) } catch { return res({ ok: null, detail: '' }) }
+    const t = setTimeout(() => { try { p.kill() } catch { /* */ } res({ ok: null, detail: 'no answer' }) }, 20000)
+    p.stdout?.on('data', (d) => (out += d)); p.stderr?.on('data', (d) => (out += d))
+    p.on('error', () => { clearTimeout(t); res({ ok: null, detail: '' }) })
+    p.on('close', (code) => { clearTimeout(t); const o = out.trim()
+      // only a clear "not logged in" counts: an older Codex without `login status` must not look signed out
+      if (/not logged in|logged out|no credentials|not signed in/i.test(o)) return res({ ok: false, detail: o })
+      res({ ok: code === 0 && /logged in|signed in|api key/i.test(o) ? true : null, detail: o }) }) })
+}
+function authTimer() {
+  clearTimeout(authTimer.t); if (pauseReason !== SIGNED_OUT) return
+  authTimer.t = setTimeout(async () => { const r = await loginStatus()
+    if (pauseReason !== SIGNED_OUT) return
+    if (r.ok === true || (r.ok === null && Date.now() - (authTimer.since || 0) > 10 * 60e3)) { // signed in again (or, if Codex cannot say, try one job every 10 min)
+      if (r.ok === null) { authTimer.since = Date.now(); probing = true; pump(); authTimer(); return }
+      pausedUntil = 0; pauseReason = ''; probing = false; codexMemo = null; console.log('[engine] Codex is signed in again: the queue carries on'); pump(); return }
+    authTimer() }, Number(process.env.AUTH_RECHECK_MS) || 60000)
+  authTimer.t.unref?.()
+}
 function limitTime(log) {
   const m = log.match(/try again (?:at|in) ([^\n.]+)/i); const now = new Date()
   if (m) { const t = m[1].trim()
@@ -191,6 +218,7 @@ const quote = (s) => (process.platform === 'win32' ? `"${String(s).replace(/"/g,
 // 30 Nov: the sidebar asks every 15 s; starting the codex program each time took seconds on Windows. Asked at most every 2 min.
 let codexMemo = null
 function codexCheck() {
+  if (pauseReason === SIGNED_OUT) return Promise.resolve({ ok: false, detail: 'Codex is signed out on this laptop: run "codex login" in a terminal here. Waiting jobs start again by themselves once it is signed in.' })
   if (codexMemo && Date.now() - codexMemo.at < 120000) return codexMemo.p
   const p = codexCheckNow(); codexMemo = { at: Date.now(), p }; p.then((r) => { if (!r.ok) codexMemo.at = Date.now() - 100000 }) // a failure is asked again after 20 s
   return p
@@ -477,6 +505,15 @@ function finish(job, status, extra = '') {
   try { DC.forget(path.join(ROOT, job.cwd || '.')) } catch { /* */ } // whatever the job wrote in its folder is read fresh
   job.status = status; job.finishedAt = now(); job.log += extra
   if (status === 'cancelled') { try { fs.writeFileSync(path.join(DIR.state, 'jobs', job.id, 'log.txt'), job.log) } catch { /* */ } saveJobs(); pump(); return }
+  if (status === 'failed' && authErr(job.log)) {
+    const first = pauseReason !== SIGNED_OUT
+    pausedUntil = Date.now() + 30 * 24 * 3600e3; pauseReason = SIGNED_OUT; probing = false; clearTimeout(limitTimer.t); if (first) authTimer.since = Date.now()
+    job.status = 'queued'; delete job.finishedAt; job.waitNote = 'Codex is signed out on the engine laptop: open a terminal there and run "codex login". The queue carries on by itself once Codex is signed in.'
+    job.log += '\n[engine] Codex is signed out (401). This job went back to the queue; the queue waits until Codex is signed in again.'
+    try { fs.writeFileSync(path.join(DIR.state, 'jobs', job.id, 'log.txt'), job.log) } catch { /* */ }
+    if (first) console.log('[engine] Codex is signed out: the queue waits. Run "codex login" on this laptop.')
+    saveJobs(); authTimer(); return
+  }
   if (status === 'failed' && LIMIT.test(job.log.slice(-3000))) { // not the job's fault: put it back and pause the queue
     pausedUntil = Math.max(pausedUntil, limitTime(job.log.slice(-3000))); pauseReason = 'Codex usage limit'; probing = false
     job.status = 'queued'; job.waitNote = `Codex usage limit: Codex said try again at ${new Date(pausedUntil).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })} (the engine checks every 15 min)`; job.log += `\n[engine] Codex usage limit: queue paused until ${new Date(pausedUntil).toLocaleString('en-IN')}; this job will run again then.`
@@ -490,7 +527,7 @@ function finish(job, status, extra = '') {
   // a failed Codex step is tried once more before the pipeline stops
   const RETRY = ['vendor-discover', 'render-board', 'render-language', 'vendor-scrape', 'vendor-tag', 'reference-check', 'reference-hunt', 'survey-images', 'asset-tag', 'asset-standardise', 'find-principal', 'research-room', 'find-references', 'compose-moodboard', 'vendor-research', 'make-blank', 'render-room', 'style-references', 'style-brief']
   if (status === 'failed' && RETRY.includes(job.type) && (job.attempt || 1) < 2) {
-    try { const again = buildJob(job.frame ? `${job.type}@${job.frame}` : job.type, { projectId: job.projectId, roomId: job.roomId, styleId: job.styleId, assetId: job.assetId, then: job.then }); again.attempt = (job.attempt || 1) + 1; again.retryOf = job.id; jobs.unshift(again) } catch (e) { job.log += '\n[engine] could not retry: ' + e.message }
+    try { const again = buildJob(job.type === 'render-room' && job.frame ? `render-room@${job.frame}` : job.type, { projectId: job.projectId, roomId: job.roomId, styleId: job.styleId, assetId: job.assetId, then: job.then, ext: job.ext, frame: job.type === 'render-room' ? undefined : job.frame || undefined, first: /shipping policy this time: yes/i.test(job.prompt || '') }); again.attempt = (job.attempt || 1) + 1; again.retryOf = job.id; jobs.unshift(again) } catch (e) { job.log += '\n[engine] could not retry: ' + e.message }
   }
   // pipeline: queue the next step when this one worked
   if (status === 'done' && job.then?.length) {
@@ -694,7 +731,7 @@ app.post('/api/jobs', h((req) => { if (busyRoom(req.body.projectId, req.body.roo
 app.post('/api/jobs/:id/rerun', h((req) => { const o = jobs.find((x) => x.id === req.params.id); if (!o) throw new Error('Job not found')
   const j = buildJob(o.type, { projectId: o.projectId, roomId: o.roomId, styleId: o.styleId, assetId: o.assetId, prompt: req.body?.prompt }); if (req.body?.promptOverride) j.prompt = req.body.promptOverride
   j.rerunOf = o.id; jobs.unshift(j); saveJobs(); pump(); return j }))
-app.post('/api/queue/resume', h(() => { pausedUntil = 0; pauseReason = ''; probing = false; clearTimeout(limitTimer.t); setHeld(false); pump(); return { ok: true } }))
+app.post('/api/queue/resume', h(() => { pausedUntil = 0; pauseReason = ''; probing = false; clearTimeout(limitTimer.t); clearTimeout(authTimer.t); setHeld(false); pump(); return { ok: true } }))
 // pause everything: nothing starts by itself; running jobs are stopped and go back to the queue (unless { running: false })
 app.post('/api/queue/pause', h((req) => { setHeld(true); let stopped = 0
   if (req.body?.running !== false) for (const j of jobs) if (j.status === 'running' && holdJob(j)) stopped++
@@ -705,6 +742,7 @@ app.get('/api/queue', h(() => ({ held, pausedUntil: pausedUntil > Date.now() ? n
 // run one waiting job now, whatever the queue is doing (paused, usage-limit wait, or both slots busy)
 app.post('/api/jobs/:id/run', h((req) => { const j = jobs.find((x) => x.id === req.params.id); if (!j) throw new Error('Job not found')
   if (j.status !== 'queued') throw new Error('Only a waiting job can be started')
+  if (pauseReason === SIGNED_OUT && !req.body?.force) { const e = new Error('Codex is signed out on the engine laptop: run "codex login" there first. Running now will be refused and the job comes back to the queue.'); e.status = 409; e.code = 'limit'; throw e }
   if (pausedUntil > Date.now() && !req.body?.force) { const e = new Error(`Codex has hit its usage limit and said to try again at ${new Date(pausedUntil).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}. Running now will most likely be refused and the job comes back to the queue.`); e.status = 409; e.code = 'limit'; throw e }
   runJob(j); return { ok: true, id: j.id, status: j.status } }))
 app.post('/api/jobs/:id/cancel', h((req) => { const j = jobs.find((x) => x.id === req.params.id); if (!j) throw new Error('Job not found')
@@ -715,6 +753,19 @@ app.post('/api/queue/clear', h((req) => {
   for (const j of jobs) { if (j.status === 'queued') { j.status = 'cancelled'; j.finishedAt = now(); j.log = (j.log || '') + '\n[engine] removed from the queue'; waiting++ } else if (req.body?.running && j.status === 'running' && killJob(j)) stopped++ }
   pausedUntil = 0; pauseReason = ''; saveJobs(); return { waiting, stopped }
 }))
+// 2 Dec: put failed jobs back in the queue (by default only those that failed because Codex was signed out). One per
+// target (asset, vendor batch, style, board…), and none whose target has since been done or is already waiting.
+const jobKey = (j) => [j.type, j.assetId || '', j.styleId || '', j.projectId || '', j.roomId || '', j.frame || '', j.type === 'vendor-tag' ? j.ext : String(j.ext || '').slice(0, 200), j.cwd || ''].join('|')
+function requeueFailed({ all = false, start = true } = {}) {
+  const seen = new Set(jobs.filter((j) => ['done', 'queued', 'running'].includes(j.status)).map(jobKey)); let n = 0, skipped = 0
+  for (const j of jobs) { // newest first
+    if (j.status !== 'failed' || !(all || authErr(j.log)) || typeof j.cwd !== 'string' || typeof j.prompt !== 'string') continue
+    const k = jobKey(j); if (seen.has(k)) { skipped++; continue } seen.add(k)
+    j.status = 'queued'; j.attempt = 1; delete j.finishedAt; delete j.startedAt; delete j.waitNote
+    j.log = (j.log || '') + `\n[engine] ${now()}: put back in the queue (${all ? 'run failed jobs again' : 'it failed only because Codex was signed out'})`; n++ }
+  saveJobs(); if (start) pump(); return { requeued: n, skipped }
+}
+app.post('/api/jobs/requeue-failed', h((req) => requeueFailed({ all: !!req.body?.all })))
 // delete job records (not waiting or running ones): one, or all finished ones of the given statuses
 const dropJob = (j) => { try { fs.rmSync(path.join(DIR.state, 'jobs', j.id), { recursive: true, force: true }) } catch { /* */ } }
 app.delete('/api/jobs/:id', h((req) => { const j = jobs.find((x) => x.id === req.params.id); if (!j) throw new Error('Job not found')
@@ -820,6 +871,7 @@ vendorImport = createVendorImport({ app, ROOT, DIR, h, readJson, writeJson, ensu
 // typology was missing are added (never removed): foyer, utility, pooja, family lounge, study, and the 5 BHK duplex's
 // staircase, upper lounge, home theatre and terrace; rooms with one view get a second.
 { const MIG = path.join(DIR.state, 'migrations.json'), mg = readJson(MIG, {})
+  if (!mg.authRequeue1202) { const r = requeueFailed({ start: false }); mg.authRequeue1202 = now(); writeJson(MIG, mg); if (r.requeued) console.log(`Put ${r.requeued} job(s) back in the queue that failed only because Codex was signed out (${r.skipped} already done again).`) }
   if (!mg.vendorsArchived1123) { const arch = path.join(ROOT, '_archive', '2026-11-23'); let moved = 0
     for (const [from, name, keep] of [[DIR.vendors, 'Vendors', []], [DIR.library, 'Library', ['taxonomy.json', '_taxonomy-flat.json']]]) { if (!fs.existsSync(from)) continue
       for (const e of fs.readdirSync(from)) { if (keep.includes(e)) continue; const to = path.join(arch, name); ensure(to)

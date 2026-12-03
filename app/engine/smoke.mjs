@@ -231,6 +231,24 @@ try {
   const z_ap0 = await j('/api/jobs-apply-test', { method: 'POST', body: JSON.stringify({ id: z_tagJob.id }) })
   const z_chair2 = (await j('/api/assets/' + z_chair.id)).body, z_mbp = (await j('/api/moodboards/2bhk/modern/living/products')).body, z_mbt = (await j('/api/moodboards/2bhk/traditional/living/products')).body
   ok(z_ap0.status === 200 && z_chair2.ai?.tagVersion === 2 && z_chair2.ai?.styles?.modern === 0.8 && z_chair2.fields.transport_charge_inr === 1500 && z_mbp.some((x) => x.id === z_chair.id && x.transport_inr === 1500) && !z_mbt.some((x) => x.id === z_chair.id), 'tagged products appear only on the boards of the styles they suit, with the transport charge')
+  // node view (1 Dec): only nodes wired into the Scene go into the render; the library by its folders; a product chosen for a render box
+  { await j('/api/queue/pause', { method: 'POST', body: '{}' })
+    const N_u = '/api/moodboards/2bhk/modern/living~f1', N_b = (await j(N_u)).body.board
+    const N_its = [...N_b.items.filter((x) => x.type !== 'product'), { id: 'pa', type: 'product', assetId: z_chair.id, label: 'Wired Chair', x: 300, y: 40 }, { id: 'pb', type: 'product', assetId: z_chair.id, label: 'Loose Chair', x: 530, y: 40 }]
+    const N_p = (await j(N_u, { method: 'PUT', body: JSON.stringify({ items: N_its, links: ['pa', 'nope', ...N_its.filter((x) => x.type !== 'product').map((x) => x.id)], scene: { x: 1200.4, y: 90 } }) })).body
+    const N_p2 = (await j(N_u, { method: 'PUT', body: JSON.stringify({ items: N_its }) })).body
+    ok(N_p.links.includes('pa') && !N_p.links.includes('pb') && !N_p.links.includes('nope') && N_p.scene.x === 1200 && N_p2.links.join() === N_p.links.join() && N_p2.scene.y === 90, 'the board keeps its wires and Scene position (unknown ids dropped)')
+    const N_r = (await j(N_u + '/render', { method: 'POST', body: '{}' })).body
+    ok(/Wired Chair/.test(N_r.prompt + JSON.stringify(N_r.images || [])) && !/Loose Chair/.test(N_r.prompt + JSON.stringify(N_r.images || [])), 'only the nodes connected to the Scene go into the render')
+    await j('/api/queue/clear', { method: 'POST', body: JSON.stringify({ running: true }) })
+    const N_g = (await j(N_u + '/groups')).body, N_lk = (await j(N_u + '/products?all=1&like=' + encodeURIComponent(z_chair.id))).body
+    ok(Array.isArray(N_g) && N_g.some((g) => g.depth === 0 && z_chair.category.startsWith(g.id) && g.all >= 1) && N_g.some((g) => g.id === z_chair.category) && N_lk.some((x) => x.id === z_chair.id) && N_lk.every((x) => x.category.startsWith(z_chair.category)), 'the product picker: library groups with counts, and "same kind" for Replace')
+    const N_bd = path.join(tmp, 'Moodboards', '2bhk', 'modern', 'living', 'f1'); fs.mkdirSync(path.join(N_bd, 'renders'), { recursive: true }); fs.writeFileSync(path.join(N_bd, 'renders', 'round-01.png'), Buffer.from(JPG))
+    fs.writeFileSync(path.join(N_bd, 'rounds.json'), JSON.stringify({ rounds: [{ n: 1, file: 'round-01.png', frame: 'f1', at: new Date().toISOString(), boxes: [], note: '' }] }))
+    const N_fb = await j(N_u + '/rounds/1/feedback', { method: 'POST', body: JSON.stringify({ note: '', boxes: [{ x: 0.5, y: 0.1, w: 0.2, h: 0.2, note: '', product: { assetId: z_chair.id } }, { x: 0.1, y: 0.1, w: 0.1, h: 0.1, note: '' }] }) })
+    const N_r2 = (await j(N_u + '/render', { method: 'POST', body: '{}' })).body
+    ok(N_fb.status === 200 && (await j(N_u)).body.rounds[0].boxes.length === 1 && /Box 1 .*put THIS product here/.test(N_r2.prompt) && (N_r2.images || []).length > 0 && /Do \(Living\): the team chose/.test((await j('/api/moodboards-learning/modern')).body.text), 'a product chosen for a render box goes into the next render (prompt and image) and is learned')
+    await j('/api/queue/clear', { method: 'POST', body: JSON.stringify({ running: true }) }); await j('/api/queue/resume', { method: 'POST', body: '{}' }) }
   { const r1 = (await j('/api/assets/' + z_chair.id)).body
     const r2 = (await j('/api/assets/' + z_chair.id + '/ranks', { method: 'PUT', body: JSON.stringify({ ranks: ['contemporary', 'modern', 'nonsense', 'modern', 'biophilic'] }) })).body
     const r3 = (await j('/api/assets/' + z_chair.id + '/ranks', { method: 'PUT', body: JSON.stringify({ ranks: [] }) })).body

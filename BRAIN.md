@@ -198,3 +198,28 @@ Causes and fixes:
   - "Show what the render is told";
   - "Train again".
 - **Train again:** `POST /api/render-language/train` archives the current files to `Render_Language/_history/<time>/` and queues Codex job `render-language` (prompt `render-language.md`: re-read every photo in index.csv, keep file names, section names and option ids, rewrite in place, write trained.json). It has a 180-min timeout. `afterTrain` checks the files, puts back the last good version of any unreadable one, and fails the job. Only one training job runs at a time.
+
+## Mood board as a node editor, and products chosen for render boxes (1 Dec)
+- **Node view** (`MoodBoards.jsx` `NodeCanvas`): the board is a node graph on a dark dotted canvas.
+  - A **Scene** node (the frame's base render, the render brief, counts of what is connected, the Render button) and a **Final render** node (the latest round; "Mark up and change elements" scrolls to it).
+  - **Reference / Image / Asset / Note / Colour** nodes, each with ×-delete, a Connected pill and an output port (●). Drag a port onto the Scene to connect; click a wire to disconnect. Delete/Backspace removes the selected node.
+  - Scroll zooms at the pointer; drag the background to pan; − / % / + / Fit / Tidy up buttons.
+  - Saved as `board.json` `links` (ids wired into the Scene) and `scene {x,y}`; `version: 2` boards from `compose()` start in a node layout. Old boards without `links` count everything as connected.
+  - `renderJob` uses only connected items (`on()` filter) for references, products, palette and notes. Render saves the board first if a change is pending.
+- **Product picker** (`ProductPicker`): chips per top-level library group (Furniture, Lighting…) with counts, a sub-group select, search, "Show all, not only this style". `GET …/groups` gives `{id,name,path,depth,leaf,fit,all}` per taxonomy node; `…/products?group=` filters by category prefix, `?like=<assetId>` gives the same kind (Replace).
+  - Used for adding asset nodes, **Replace with another product** (keeps the node, its place and its wires) and per render box.
+  - References/images: **Replace photo** (team photos or an upload).
+- **Render boxes with a product**: each box on a round can carry `product {assetId}` (Lighting shows every fixture). The engine stores `{assetId,name,vendor,category,kind,thumb,price_inr}`, attaches the product's image to the next render ("product for box N") and tells Codex to put THIS product in the box. Learning gets "Do (room): the team chose X (kind)". A checkbox (on by default) also adds the chosen products to the board as connected asset nodes.
+- Smoke: wires/scene kept, only connected nodes rendered, groups + same kind, box product in the next render.
+
+## Codex signed out: jobs wait instead of failing (2 Dec)
+- **What happened:** on 2 Dec, 12:18–13:13 IST, Codex on the engine laptop was signed out. Every job ended with `ERROR: unexpected status 401 Unauthorized: Missing bearer or basic authentication` (292 failures: 280 asset-tag, 6 reference-check, 5 vendor-tag, 1 render-board). The engine treated each one as a job failure, so it emptied the queue at one job every ~20 s and wasted each job's one retry. Jobs worked again after the restart at 13:16.
+- **Now (`server.mjs`):** `AUTH` / `authErr()` look only at the error lines at the end of the log (not the echoed prompt).
+  - On a 401 / not-logged-in error the job goes back to the queue with a `waitNote`, with no retry used.
+  - The queue waits with `pauseReason = 'Codex is signed out'`, and `authTimer` asks `codex login status` every minute (`AUTH_RECHECK_MS`). When Codex says it is logged in, the queue carries on.
+  - If Codex cannot say (an older CLI without `login status`), one job is tried every 10 min. Only a clear "Not logged in" counts as signed out.
+  - `codexCheck()` (the sidebar health) reports signed out; Run on a job answers 409 with the reason; Resume clears the wait.
+- **Retry fix:** a retry now carries `ext`, the board frame and `first` (the shipping-policy flag). The vendor-tag retry used to crash with "could not retry: Cannot read properties of undefined (reading 'split')".
+- **Run failed jobs again:** `POST /api/jobs/requeue-failed` (`{all:true}` for all failed jobs, otherwise only signed-out ones). One per target (`jobKey`); targets done or waiting since are skipped; malformed records (no cwd/prompt) are skipped. Button on the Codex jobs page.
+  - Migration `authRequeue1202` ran it once at start for the signed-out failures: 94 back in the queue, 198 skipped.
+- **UI:** the Codex jobs page and the Overview say "Codex is signed out: run `codex login` on the engine laptop".

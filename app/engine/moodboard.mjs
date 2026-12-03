@@ -50,12 +50,12 @@ export function createMoodboards({ app, ROOT, h, upload, readJson, writeJson, en
   /* ── what fits a board: products by style tag and room, reference photos by style rank and space ── */
   function fits(a, p) { const sc = a.ai?.styles || {}; return (sc[p.primary] || 0) >= 0.55 && (!p.secondary || (sc[p.secondary] || 0) >= 0.3) }
   const fitScore = (a, p) => { const sc = a.ai?.styles || {}; return (sc[p.primary] || 0) + (p.secondary ? 0.5 * (sc[p.secondary] || 0) : 0) }
-  function products(tid, sid, rid, { q = '', group = '', all = false } = {}) {
+  function products(tid, sid, rid, { q = '', group = '', all = false, limit = 200 } = {}) {
     rid = split(rid).rid; const p = parts(sid), kinds = ROOM_KIND(rid), vm = Object.fromEntries(A.listVendors().map((v) => [v.id, v]))
     return A.scan().filter((a) => !a.aside).filter((a) => all || fits(a, p)).filter((a) => !group || a.category.startsWith(group))
       .filter((a) => all || !(a.ai?.rooms || []).length || (a.ai.rooms || []).some((x) => kinds.includes(x) || (x === 'bedroom' && kinds.includes('bedroom'))))
       .filter((a) => !q || JSON.stringify([a.fields?.name, a.category, a.ai?.keywords, a.ai?.materials]).toLowerCase().includes(q.toLowerCase()))
-      .sort((x, y) => fitScore(y, p) - fitScore(x, p)).slice(0, 200)
+      .sort((x, y) => fitScore(y, p) - fitScore(x, p)).slice(0, limit)
       .map((a) => { const s = A.summary(a, vm); return { ...s, fit: Math.round(fitScore(a, p) * 100) / 100, transport_inr: a.fields?.transport_charge_inr ?? null } })
   }
   function photos(sid, rid, n = 6) {
@@ -75,13 +75,13 @@ export function createMoodboards({ app, ROOT, h, upload, readJson, writeJson, en
     for (const g of want) for (const a of prods.filter((x) => x.category.startsWith(g) && x.thumb)) { if (pick.length >= 8) break; if (!pick.some((y) => y.category === a.category)) { pick.push(a); break } }
     for (const a of prods.filter((x) => x.thumb)) { if (pick.length >= 8) break; if (!pick.includes(a)) pick.push(a) }
     const items = [], id = () => 'i' + Math.random().toString(36).slice(2, 9)
-    items.push({ id: id(), type: 'text', x: 40, y: 28, w: 900, h: 60, text: `${t.name} · ${p.s.name} · ${r.name}${fr0 ? ' · ' + fr0.name : ''}`, size: 34 })
-    if (refs[0]) items.push({ id: id(), type: 'image', x: 40, y: 100, w: 620, h: 700, src: refs[0].url, file: path.relative(ROOT, refs[0].file).split(path.sep).join('/'), role: 'reference', label: 'Reference: how the final render should feel' })
-    refs.slice(1, 3).forEach((x, i) => items.push({ id: id(), type: 'image', x: 40 + i * 315, y: 815, w: 305, h: 170, src: x.url, file: path.relative(ROOT, x.file).split(path.sep).join('/'), role: 'reference' }))
-    pick.forEach((a, i) => items.push({ id: id(), type: 'product', assetId: a.id, x: 700 + (i % 4) * 222, y: 110 + Math.floor(i / 4) * 300, w: 210, h: 280, src: a.thumb, label: a.name, vendor: a.vendor, price_inr: a.price_inr, transport_inr: a.transport_inr }))
-    palette(sid, prods.slice(0, 12)).forEach((hex, i) => items.push({ id: id(), type: 'colour', x: 700 + i * 120, y: 720, w: 110, h: 110, hex }))
-    if (!pick.length) items.push({ id: id(), type: 'text', x: 700, y: 120, w: 840, h: 80, size: 18, text: 'No products in the vendor database fit this style and room yet. Add products to the Library (with style tags), then "Suggest again", or add images by hand.' })
-    return { version: 1, typology: tid, style: sid, room: rid, frame: fr0?.id || '', w: BOARD_W, h: BOARD_H, items, createdAt: now(), updatedAt: now(), madeBy: 'engine' }
+    // 1 Dec: laid out as nodes: reference nodes on the left, asset nodes in the middle, palette and notes below; all wired into the Scene node on the right
+    refs.slice(0, 3).forEach((x, i) => items.push({ id: id(), type: 'image', x: 40, y: 40 + i * 330, w: 240, h: 300, src: x.url, file: path.relative(ROOT, x.file).split(path.sep).join('/'), role: 'reference', label: i ? '' : 'Reference: how the final render should feel' }))
+    pick.forEach((a, i) => items.push({ id: id(), type: 'product', assetId: a.id, category: a.category, kind: (a.categoryNames || []).slice(-1)[0] || '', x: 340 + (i % 3) * 230, y: 40 + Math.floor(i / 3) * 290, w: 210, h: 260, src: a.thumb, label: a.name, vendor: a.vendor, price_inr: a.price_inr, transport_inr: a.transport_inr }))
+    const py = 40 + Math.max(1, Math.ceil(pick.length / 3)) * 290
+    palette(sid, prods.slice(0, 12)).forEach((hex, i) => items.push({ id: id(), type: 'colour', x: 340 + i * 120, y: py, w: 110, h: 110, hex }))
+    items.push({ id: id(), type: 'text', x: 340, y: py + 140, w: 450, h: 60, size: 16, text: pick.length ? `${t.name} · ${p.s.name} · ${r.name}${fr0 ? ' · ' + fr0.name : ''}` : 'No products in the vendor database fit this style and room yet. Add products to the Library (with style tags), then "Suggest again", or add assets by hand.' })
+    return { version: 2, typology: tid, style: sid, room: rid, frame: fr0?.id || '', w: BOARD_W, h: BOARD_H, items, links: items.map((x) => x.id), scene: { x: 1100, y: 220 }, createdAt: now(), updatedAt: now(), madeBy: 'engine' }
   }
   const read = (tid, sid, rid) => readJson(path.join(bDir(tid, sid, rid), 'board.json'))
   function get(tid, sid, rk, make = true) { let b = read(tid, sid, rk)
@@ -89,7 +89,7 @@ export function createMoodboards({ app, ROOT, h, upload, readJson, writeJson, en
       b = roomB ? { ...roomB, frame: fid, createdAt: now(), updatedAt: now(), madeBy: 'room board' } : compose(tid, sid, rk); ensure(bDir(tid, sid, rk)); writeJson(path.join(bDir(tid, sid, rk), 'board.json'), b) }
     return b }
   const cleanItem = (x) => { const n = (v, d = 0) => Math.max(-2000, Math.min(4000, Number(v) || d)), o = { id: String(x.id || '').slice(0, 20) || 'i' + Math.random().toString(36).slice(2, 9), type: ['image', 'product', 'colour', 'text'].includes(x.type) ? x.type : 'text', x: n(x.x), y: n(x.y), w: Math.max(20, n(x.w, 200)), h: Math.max(20, n(x.h, 200)) }
-    ;['file', 'assetId', 'label', 'vendor', 'role', 'text'].forEach((k) => { if (x[k] != null) o[k] = String(x[k]).slice(0, 600) })
+    ;['file', 'assetId', 'label', 'vendor', 'role', 'text', 'category', 'kind'].forEach((k) => { if (x[k] != null) o[k] = String(x[k]).slice(0, 600) })
     if (x.src && !x.file && !x.assetId && /^https?:\/\//.test(x.src) && !/[?&]k=/.test(x.src)) o.src = String(x.src).slice(0, 600)
     if (x.type === 'colour') o.hex = /^#[0-9a-f]{6}$/i.test(x.hex || '') ? x.hex.toUpperCase() : '#CCCCCC'
     ;['price_inr', 'transport_inr', 'size', 'z'].forEach((k) => { if (x[k] != null && x[k] !== '') o[k] = Number(x[k]) })
@@ -113,16 +113,18 @@ export function createMoodboards({ app, ROOT, h, upload, readJson, writeJson, en
     const abs = (it) => it.file ? path.join(ROOT, it.file) : it.assetId ? (() => { const a = A.byId(it.assetId); if (!a) return null; for (const k of ['std', 'images']) { const dd = path.join(a._dir, k); if (fs.existsSync(dd)) { const f = fs.readdirSync(dd).find((x) => IMGX.test(x)); if (f) return path.join(dd, f) } } return null })() : null
     if (base) imgs.push(['base render of this frame (keep this architecture and camera exactly)', base])
     if (last && (last.boxes?.length || last.note) && !last.final) { const lf = path.join(RDIR(tid, sid, rid), last.file), mf = last.marked && path.join(RDIR(tid, sid, rid), last.marked)
-      if (fs.existsSync(lf)) imgs.push([`previous render (round ${last.n})`, lf]); if (mf && fs.existsSync(mf)) imgs.push([`previous render with the team's numbered boxes`, mf]) }
-    const its = b.items.filter((x) => x.type === 'image' || x.type === 'product'), refs = its.filter((x) => x.role === 'reference'), prods = its.filter((x) => x.type === 'product')
+      if (fs.existsSync(lf)) imgs.push([`previous render (round ${last.n})`, lf]); if (mf && fs.existsSync(mf)) imgs.push([`previous render with the team's numbered boxes`, mf])
+      ;(last.boxes || []).forEach((bx, i) => { if (!bx.product) return; const f = abs(bx.product); if (f && fs.existsSync(f)) imgs.push([`product for box ${i + 1}: ${bx.product.name}${bx.product.vendor ? ' (' + bx.product.vendor + ')' : ''}`, f]) }) }
+    const on = (x) => !Array.isArray(b.links) || b.links.includes(x.id) // node view: only what is wired into the Scene node
+    const its = b.items.filter(on).filter((x) => x.type === 'image' || x.type === 'product'), refs = its.filter((x) => x.role === 'reference'), prods = its.filter((x) => x.type === 'product')
     refs.slice(0, 2).forEach((x) => { const f = abs(x); if (f && fs.existsSync(f)) imgs.push(['reference: how the final render should feel', f]) })
     prods.slice(0, 10).forEach((x) => { const f = abs(x); if (f && fs.existsSync(f)) imgs.push([`product to use: ${x.label || x.assetId}${x.vendor ? ' (' + x.vendor + ')' : ''}`, f]) })
     its.filter((x) => x.role !== 'reference' && x.type === 'image').slice(0, 3).forEach((x) => { const f = abs(x); if (f && fs.existsSync(f)) imgs.push([`mood board image${x.label ? ': ' + x.label : ''}`, f]) })
-    const fb = last && !last.final && (last.boxes?.length || last.note) ? [`The team's notes on round ${last.n} (fix these, keep everything else as it was):`, last.note && `- Overall: ${last.note}`, ...(last.boxes || []).map((bx, i) => `- Box ${i + 1} (${Math.round(bx.x * 100)}% from left, ${Math.round(bx.y * 100)}% from top, ${Math.round(bx.w * 100)}% × ${Math.round(bx.h * 100)}%): ${bx.note}`)].filter(Boolean).join('\n') : 'This is the first render of this board.'
+    const fb = last && !last.final && (last.boxes?.length || last.note) ? [`The team's notes on round ${last.n} (fix these, keep everything else as it was):`, last.note && `- Overall: ${last.note}`, ...(last.boxes || []).map((bx, i) => `- Box ${i + 1} (${Math.round(bx.x * 100)}% from left, ${Math.round(bx.y * 100)}% from top, ${Math.round(bx.w * 100)}% × ${Math.round(bx.h * 100)}%): ${bx.product ? `put THIS product here, replacing what is in the box: ${bx.product.name}${bx.product.vendor ? ' by ' + bx.product.vendor : ''} (${bx.product.kind}); copy its form, material and colour from the attached image "product for box ${i + 1}", at a real size for the room.${bx.note ? ' ' : ''}` : ''}${bx.note || ''}`)].filter(Boolean).join('\n') : 'This is the first render of this board.'
     const out = `renders/round-${String(n).padStart(2, '0')}.png`
     return { cwd: d, out, images: imgs, vars: { typology: t.name, room: r.name, frame: fr.name, style: p.s.name, blendNote: p.secondary ? `A BLEND: primarily ${style(p.primary).name} (about 70%), with an essence of ${style(p.secondary).name} (about 30%).` : '',
-      palette: b.items.filter((x) => x.type === 'colour').map((x) => x.hex).join(', ') || '(none)', products: prods.map((x) => `- ${x.label || x.assetId}${x.vendor ? ', ' + x.vendor : ''}`).join('\n') || '(none)',
-      notes: b.items.filter((x) => x.type === 'text').map((x) => x.text).join('\n'), feedback: fb, learning: learning(sid), output: out,
+      palette: b.items.filter(on).filter((x) => x.type === 'colour').map((x) => x.hex).join(', ') || '(none)', products: prods.map((x) => `- ${x.label || x.assetId}${x.vendor ? ', ' + x.vendor : ''}`).join('\n') || '(none)',
+      notes: b.items.filter(on).filter((x) => x.type === 'text').map((x) => x.text).join('\n'), feedback: fb, learning: learning(sid), output: out,
       language: lang.compile({ primary: p.primary, secondary: p.secondary, roomId: plain, frameName: fr.name, brief: lang.brief(b, p.primary) }),
       baseNote: base ? '' : 'There is NO base render for this frame yet: compose a believable view of this room yourself (camera level at about 1.2 m, a 28–35 mm lens, verticals straight, the room proportions of an Indian premium apartment, with the sea glazing on one side).' }, n }
   }
@@ -158,11 +160,21 @@ export function createMoodboards({ app, ROOT, h, upload, readJson, writeJson, en
     return { text: lang.compile({ primary: p.primary, secondary: p.secondary, roomId: split(r).rid, frameName: FR?.name || '', brief: lang.brief(b, p.primary) }) } }))
   app.put('/api/moodboards/:t/:s/:r', h((req) => { const [t, s, r] = P(req); room(t, r); style(s); const old = get(t, s, r)
     const items = (Array.isArray(req.body?.items) ? req.body.items : []).slice(0, 120).map(cleanItem)
-    const b = { ...old, items, updatedAt: now(), madeBy: 'team' }; writeJson(path.join(bDir(t, s, r), 'board.json'), b); return b }))
+    // 1 Dec, node view: which nodes are wired into the Scene node, and where the Scene node sits
+    const ids = new Set(items.map((x) => x.id)), links = Array.isArray(req.body?.links) ? [...new Set(req.body.links.map(String))].filter((x) => ids.has(x)) : old.links
+    const sc = req.body?.scene && typeof req.body.scene === 'object' ? { x: Math.round(Number(req.body.scene.x) || 0), y: Math.round(Number(req.body.scene.y) || 0) } : old.scene
+    const b = { ...old, items, ...(links ? { links } : {}), ...(sc ? { scene: sc } : {}), updatedAt: now(), madeBy: 'team' }; writeJson(path.join(bDir(t, s, r), 'board.json'), b); return b }))
   // start again from the engine's suggestion (the old board is kept as board-<time>.json)
   app.post('/api/moodboards/:t/:s/:r/suggest', h((req) => { const [t, s, r] = P(req), d = bDir(t, s, r), f = path.join(d, 'board.json'); ensure(d)
     if (fs.existsSync(f)) fs.copyFileSync(f, path.join(d, `board-${Date.now()}.json`)); const b = compose(t, s, r); writeJson(f, b); return b }))
-  app.get('/api/moodboards/:t/:s/:r/products', h((req) => { const [t, s, r] = P(req); return products(t, s, r, { q: req.query.q || '', group: req.query.group || '', all: req.query.all === '1' }) }))
+  app.get('/api/moodboards/:t/:s/:r/products', h((req) => { const [t, s, r] = P(req)
+    const like = req.query.like ? A.byId(String(req.query.like)) : null // "replace this product": the same kind of product
+    return products(t, s, r, { q: req.query.q || '', group: req.query.group || like?.category || '', all: req.query.all === '1' }) }))
+  // 1 Dec: the kinds of product (library categories) with how many products each has, for choosing a product for a box or a swap
+  app.get('/api/moodboards/:t/:s/:r/groups', h((req) => { const [t, s, r] = P(req), mine = products(t, s, r, { all: false, limit: Infinity }), every = A.scan().filter((a) => !a.aside)
+    const nodes = A.nodes().filter((n) => n.id)
+    return nodes.map((n) => ({ id: n.id, name: (n.names || [n.id]).slice(-1)[0], path: (n.names || [n.id]).join(' › '), depth: n.id.split('/').length - 1, leaf: !!n.leaf,
+      fit: mine.filter((a) => a.category === n.id || a.category.startsWith(n.id + '/')).length, all: every.filter((a) => a.category === n.id || a.category.startsWith(n.id + '/')).length })).filter((g) => g.all > 0) }))
   app.get('/api/moodboards/:t/:s/:r/photos', h((req) => { const [t, s, r] = P(req); return photos(s, r, 24).map((x) => ({ ...x, file: path.relative(ROOT, x.file).split(path.sep).join('/') })) }))
   app.post('/api/moodboards/:t/:s/:r/upload', upload.array('files', 10), h((req) => { const [t, s, r] = P(req); room(t, r); style(s); const d = path.join(bDir(t, s, r), 'uploads'); ensure(d)
     return (req.files || []).filter((f) => IMGX.test(f.originalname) || /^image\//.test(f.mimetype)).map((f) => { const ext = (path.extname(f.originalname).toLowerCase().match(IMGX) || ['.jpg'])[0], name = `u-${Date.now()}-${Math.random().toString(36).slice(2, 6)}${ext}`
@@ -172,11 +184,13 @@ export function createMoodboards({ app, ROOT, h, upload, readJson, writeJson, en
     return queue('render-board', { ext: key(t, s, r), frame: String(req.body?.frame || '') }) }))
   // the team's notes on a round: boxes (0–1 of the image) with a note each, an overall note, and the marked image (PNG data URL drawn in the browser)
   app.post('/api/moodboards/:t/:s/:r/rounds/:n/feedback', h((req) => { const [t, s, r] = P(req), d = bDir(t, s, r), R = rounds(t, s, r), x = R.rounds.find((y) => y.n === Number(req.params.n)); if (!x) throw new Error('Round not found')
-    x.boxes = (req.body?.boxes || []).slice(0, 20).map((b) => ({ x: +b.x || 0, y: +b.y || 0, w: +b.w || 0, h: +b.h || 0, note: String(b.note || '').slice(0, 400) })).filter((b) => b.note.trim())
+    // 1 Dec: a box can carry the product to put there (from the library): the next render gets its photo
+    const prodOf = (pp) => { const a = pp?.assetId && A.byId(String(pp.assetId)); if (!a) return null; const sm = A.summary(a); return { assetId: a.id, name: sm.name, vendor: sm.vendor, category: a.category, kind: (sm.categoryNames || []).slice(-1)[0] || a.category, thumb: sm.thumb, price_inr: sm.price_inr } }
+    x.boxes = (req.body?.boxes || []).slice(0, 20).map((b) => ({ x: +b.x || 0, y: +b.y || 0, w: +b.w || 0, h: +b.h || 0, note: String(b.note || '').slice(0, 400), product: prodOf(b.product) })).filter((b) => b.note.trim() || b.product)
     x.note = String(req.body?.note || '').slice(0, 1000); x.feedbackAt = now()
     const m = String(req.body?.marked || '').match(/^data:image\/png;base64,(.+)$/); if (m) { x.marked = x.file.replace('.png', '-marked.png'); fs.writeFileSync(path.join(RDIR(t, s, r), x.marked), Buffer.from(m[1], 'base64')) }
     writeJson(path.join(d, 'rounds.json'), R)
-    const { r: RR } = room(t, r); learn(s, [x.note && `Don't (${RR.name}, round ${x.n}): ${x.note}`, ...x.boxes.map((b) => `Don't (${RR.name}): ${b.note}`)].filter(Boolean))
+    const { r: RR } = room(t, r); learn(s, [x.note && `Don't (${RR.name}, round ${x.n}): ${x.note}`, ...x.boxes.filter((b) => b.note.trim()).map((b) => `Don't (${RR.name}): ${b.note}`), ...x.boxes.filter((b) => b.product).map((b) => `Do (${RR.name}): the team chose ${b.product.name} (${b.product.kind}) for this room`)].filter(Boolean))
     return { ok: true, round: x } }))
   app.post('/api/moodboards/:t/:s/:r/rounds/:n/final', h((req) => { const [t, s, r] = P(req), d = bDir(t, s, r), R = rounds(t, s, r), x = R.rounds.find((y) => y.n === Number(req.params.n)); if (!x) throw new Error('Round not found')
     R.rounds.forEach((y) => { y.final = y.n === x.n }); writeJson(path.join(d, 'rounds.json'), R)
